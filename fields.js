@@ -161,6 +161,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
         field('Location (optional)','location')
       }
     }
+    const outingFields=[]
     if(degree){
       field('School or institution','school','text',true)
       el(form,'small','Published credentials are public. Redact student IDs, signatures and verification codes before uploading.')
@@ -178,6 +179,23 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
         field('Transport link','routeUrl','url')
         field('Getting around','transportation','area')
         field('Things to do','body','area')
+        function addOuting(t={}){
+          const box=el(form,'fieldset')
+          el(box,'legend','Day trip')
+          const inputs={}
+          for(const [name,label,type] of [['title','Destination','text'],['date','Date','date'],['status','Timing or flexibility','text'],['notes','Travel and return notes','area'],['url','Planning link','url']]){
+            const input=field(label,'outing-'+outingFields.length+'-'+name,type,name==='title')
+            box.append(input.parentElement)
+            input.value=t[name]||''
+            input.removeAttribute('name')
+            inputs[name]=input
+          }
+          button(box,'Remove day trip',()=>box.remove())
+          outingFields.push({box,inputs})
+          return box
+        }
+        for(const t of item.outings||[])addOuting(t)
+        const more=button(form,'+ Add day trip',()=>more.before(addOuting()))
       }else field(event?'Details':'Full text','body','area')
       if(['personal','professional'].includes(key))field('Skills or tools','tags')
     }
@@ -210,6 +228,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       const fields=new FormData(form);fields.delete('media')
       if(event&&old?.visibility==='private'&&fields.get('visibility')==='public'&&!confirm('Make this private event public on your next publish?'))return
       Object.assign(item,Object.fromEntries(fields))
+      if(outingFields.length)item.outings=outingFields.filter(o=>o.box.isConnected).map(o=>Object.fromEntries(Object.entries(o.inputs).map(([name,input])=>[name,input.value.trim()])))
       const selected=file?.files[0]
       try{
         form.inert=true

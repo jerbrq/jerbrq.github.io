@@ -415,3 +415,21 @@ html:has(.diploma-view[open]){overflow:hidden}
 .phase-tabs{scroll-margin-top:20px}
 .route-note{opacity:.8}
 @media(max-width:550px){.leg-mode{flex-basis:100%}.travel-leg{padding-left:12px;padding-right:0}.leg-next{margin-left:0}}
+
+.outings{margin-top:14px;border-top:1px solid #8884}
+.outings h3{font-size:15px;margin:12px 0 4px}
+.outing+.outing{border-top:1px solid #8883}
+.outing>button{width:100%;display:grid;grid-template-columns:56px 1fr auto 16px;gap:10px;align-items:center;text-align:left;background:none;color:inherit;cursor:pointer;font:inherit;font-size:15px;border:0;padding:12px 0}
+.outing>button:after{content:'+';font-size:20px;text-align:center}
+.outing>button[aria-expanded=true]:after{content:'−'}
+.outing-status{font-size:13px;opacity:.8}
+.outing-date,.outing-info a,.outing>button:after{color:#a64317;font-size:14px;font-weight:600}
+.night :is(.outing-date,.outing-info a,.outing>button:after){color:#ffad7b}
+.outing-info{max-width:68ch;font-size:15px;padding:0 14px 14px 66px}
+.outing-info a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.outing strong{overflow-wrap:anywhere}
+@media(max-width:650px){
+ .outing>button{grid-template-columns:50px 1fr 16px;gap:2px 6px}
+ .outing-status{grid-area:2/2}
+ .outing-info{padding-left:0}
+}

@@ -645,7 +645,16 @@ window.siteContent = {
           "mode": "Overnight flight",
           "arrival": "LAX → OPO. Leave April 19 and arrive April 20. Check the connection and baggage allowance on the ticket before booking a separate transfer.",
           "operator": "Porto Airport",
-          "routeUrl": "https://www.portoairport.pt/en/taxonomy/term/23"
+          "routeUrl": "https://www.portoairport.pt/en/taxonomy/term/23",
+          "outings": [
+            {
+              "date": "2027-04-22",
+              "title": "Douro Valley",
+              "status": "Full day",
+              "notes": "Choose a guided wine tour with a Porto pickup, or take a CP train to Pinhão for river views. For a self-guided visit, book a tasting within reach of the station and check the last train back to Porto.",
+              "url": "https://www.cp.pt/"
+            }
+          ]
         },
         {
           "id": "europe-04-23",
@@ -660,7 +669,16 @@ window.siteContent = {
           "mode": "Train",
           "arrival": "Book a CP Alfa Pendular or Intercidades from Porto Campanhã to Lisboa Oriente or Santa Apolónia. Allow about three hours on the train. Leave time to reach Campanhã from central Porto.",
           "operator": "CP trains",
-          "routeUrl": "https://www.cp.pt/"
+          "routeUrl": "https://www.cp.pt/",
+          "outings": [
+            {
+              "date": "2027-04-24",
+              "title": "Sintra",
+              "status": "Full day",
+              "notes": "Take the train from Rossio to Sintra. Allow time for the uphill bus before your Pena Palace entry slot. Leave the afternoon for the old town or Quinta da Regaleira, then return to Rossio.",
+              "url": "https://www.parquesdesintra.pt/en/"
+            }
+          ]
         },
         {
           "id": "europe-04-27",
@@ -675,7 +693,16 @@ window.siteContent = {
           "mode": "Daytime coach",
           "arrival": "Choose a direct Lisbon–Seville coach. Check the exact Lisbon terminal and Seville drop-off on the ticket. Spain is one hour ahead, so use the arrival time printed on the ticket.",
           "operator": "FlixBus",
-          "routeUrl": "https://global.flixbus.com/bus-routes/bus-lisbon-seville"
+          "routeUrl": "https://global.flixbus.com/bus-routes/bus-lisbon-seville",
+          "outings": [
+            {
+              "date": "2027-04-28",
+              "title": "Ronda",
+              "status": "Full day",
+              "notes": "Compare a guided excursion with a Damas coach from Seville. Walk to Puente Nuevo and the gorge viewpoints. Confirm the return coach before buying the outbound ticket.",
+              "url": "https://damas-sa.es/"
+            }
+          ]
         },
         {
           "id": "europe-05-01",
@@ -720,7 +747,16 @@ window.siteContent = {
           "mode": "Flight",
           "arrival": "Look for a nonstop BCN → FLR on May 6. Check cabin bag limits and confirm Florence is the arrival airport. Pisa adds a separate transfer.",
           "operator": "Vueling",
-          "routeUrl": "https://www.vueling.com/en-us/flights-from-barcelona-to-florence"
+          "routeUrl": "https://www.vueling.com/en-us/flights-from-barcelona-to-florence",
+          "outings": [
+            {
+              "date": "2027-05-08",
+              "title": "Cinque Terre",
+              "status": "Guided tour",
+              "notes": "Compare Viator and GetYourGuide tours with round-trip transport from Florence. Look for free time in Manarola and Vernazza. Confirm the early meeting point, included train tickets and the alternative if boats cannot sail.",
+              "url": ""
+            }
+          ]
         },
         {
           "id": "europe-05-10",
@@ -735,7 +771,16 @@ window.siteContent = {
           "mode": "High-speed train",
           "arrival": "Book Firenze Santa Maria Novella → Roma Termini on Frecciarossa or Italo. Allow roughly 90 minutes aboard. Check the Rome station before buying.",
           "operator": "Trenitalia",
-          "routeUrl": "https://www.trenitalia.com/en/connections/rome-florence-with-frecciarossa.html"
+          "routeUrl": "https://www.trenitalia.com/en/connections/rome-florence-with-frecciarossa.html",
+          "outings": [
+            {
+              "date": "2027-05-12",
+              "title": "Vatican City",
+              "status": "Half to full day",
+              "notes": "Take Metro A to Ottaviano. Book the Vatican Museums for the Sistine Chapel and allow separate time for St. Peter’s Basilica. Return by metro or walk back across the Tiber.",
+              "url": "https://www.museivaticani.va/"
+            }
+          ]
         },
         {
           "id": "europe-05-14",
@@ -750,7 +795,16 @@ window.siteContent = {
           "mode": "Train via Naples",
           "arrival": "Book Roma Termini → Napoli Centrale. Allow at least 30 minutes to go downstairs to Napoli Piazza Garibaldi. Take the Circumvesuviana to Sorrento or reserve Campania Express if the timetable fits. Budget about three hours overall.",
           "operator": "Campania Express",
-          "routeUrl": "https://www.eavsrl.it/campania-express/"
+          "routeUrl": "https://www.eavsrl.it/campania-express/",
+          "outings": [
+            {
+              "date": "2027-05-15",
+              "title": "Capri",
+              "status": "Full day",
+              "notes": "Sail from Marina Piccola to Capri’s Marina Grande. Take the funicular up to Capri town for a walk toward the Faraglioni viewpoints. Book the return sailing and leave time to get back down to the port.",
+              "url": ""
+            }
+          ]
         },
         {
           "id": "europe-05-17",
@@ -765,7 +819,16 @@ window.siteContent = {
           "mode": "Ferry",
           "arrival": "Sail from Sorrento Marina Piccola to Positano’s Spiaggia Grande if conditions allow. Check luggage fees and ask the hotel about stairs or porter service. The SITA bus is the land alternative.",
           "operator": "Ferry options",
-          "routeUrl": "https://www.positano.com/en/t/sorrento/positano"
+          "routeUrl": "https://www.positano.com/en/t/sorrento/positano",
+          "outings": [
+            {
+              "date": "2027-05-18",
+              "title": "Path of the Gods or Amalfi & Ravello",
+              "status": "Choose one",
+              "notes": "For the hike, arrange a morning ride to Bomerano, walk toward Nocelle and check the local bus back to Positano. For a quieter day, take the ferry to Amalfi and a bus to Ravello. Work backward from the last boat or bus home.",
+              "url": "https://sitasudtrasporti.it/campania/orari/"
+            }
+          ]
         },
         {
           "id": "europe-05-19",
@@ -780,7 +843,16 @@ window.siteContent = {
           "mode": "Ferry or land transfer",
           "arrival": "Check for a direct Positano → Napoli Beverello sailing on May 19. If unavailable, take the bus to Sorrento and continue by train to Napoli Piazza Garibaldi. Keep this a flexible travel day.",
           "operator": "NLG ferries",
-          "routeUrl": "https://www.nlg.it/tratte/napolibeverello-positano/"
+          "routeUrl": "https://www.nlg.it/tratte/napolibeverello-positano/",
+          "outings": [
+            {
+              "date": "2027-05-20",
+              "title": "Pompeii",
+              "status": "Half to full day",
+              "notes": "From Napoli Piazza Garibaldi, take the Sorrento-bound Circumvesuviana to Pompei Scavi–Villa dei Misteri. Start early at Porta Marina, explore the Forum and return by train to Naples.",
+              "url": "https://pompeiisites.org/en/"
+            }
+          ]
         },
         {
           "id": "europe-05-21",
@@ -795,7 +867,16 @@ window.siteContent = {
           "mode": "Flight",
           "arrival": "Check May 21 NAP → SPU first. Direct flights are seasonal. If there is no suitable nonstop, look for a protected connection on one ticket before fixing hotels.",
           "operator": "Flight options",
-          "routeUrl": "https://flightconnections.easyjet.com/en/cheap-flights/naples-italy/split-croatia"
+          "routeUrl": "https://flightconnections.easyjet.com/en/cheap-flights/naples-italy/split-croatia",
+          "outings": [
+            {
+              "date": "2027-05-23",
+              "title": "Hvar Town or island hopping",
+              "status": "Optional",
+              "notes": "Choose a round-trip catamaran to Hvar Town for the harbor and fortress, or a guided island cruise from Split. Check the final sailing before heading up to the viewpoint. Keep this as a rest day if the sea is rough.",
+              "url": "https://www.jadrolinija.hr/en/travel/split-hvar"
+            }
+          ]
         },
         {
           "id": "europe-05-24",
@@ -810,7 +891,16 @@ window.siteContent = {
           "mode": "Coach",
           "arrival": "Take a direct bus from Split’s main bus station by the port to Dubrovnik’s Gruž station. Allow half a day. Compare a coastal catamaran if the sailing time and luggage rules suit.",
           "operator": "FlixBus",
-          "routeUrl": "https://global.flixbus.com/bus-routes/bus-split-dubrovnik"
+          "routeUrl": "https://global.flixbus.com/bus-routes/bus-split-dubrovnik",
+          "outings": [
+            {
+              "date": "2027-05-26",
+              "title": "Lokrum Island",
+              "status": "Optional",
+              "notes": "Take the boat from the Old City Port for the gardens, monastery and swimming spots. Check the last boat back when you arrive. Kayaking or a beach afternoon are alternatives.",
+              "url": "https://www.lokrum.hr/en"
+            }
+          ]
         },
         {
           "id": "europe-05-27",
@@ -825,7 +915,16 @@ window.siteContent = {
           "mode": "Flight",
           "arrival": "Check DBV → AMS for May 27. Prefer a nonstop if available. Otherwise book a single ticket with a connection. Confirm the airport shuttle against your departure time.",
           "operator": "Dubrovnik shuttle",
-          "routeUrl": "https://platanus.hr/dubrovnik-airport-shuttle/"
+          "routeUrl": "https://platanus.hr/dubrovnik-airport-shuttle/",
+          "outings": [
+            {
+              "date": "2027-05-29",
+              "title": "Utrecht",
+              "status": "Optional",
+              "notes": "Take the train to Utrecht Centraal. Walk to the Oudegracht for a waterside lunch and explore the Dom quarter. Return to Amsterdam whenever you feel ready.",
+              "url": "https://www.ns.nl/en"
+            }
+          ]
         },
         {
           "id": "europe-05-31",
@@ -840,7 +939,16 @@ window.siteContent = {
           "mode": "Train via Antwerp",
           "arrival": "Search Amsterdam → Gent-Sint-Pieters. Compare Eurocity Direct from Amsterdam Zuid with Eurostar from Centraal, changing at Antwerpen-Centraal. Check the departure station carefully.",
           "operator": "NS International",
-          "routeUrl": "https://www.nsinternational.com/nl/belgie/trein-gent"
+          "routeUrl": "https://www.nsinternational.com/nl/belgie/trein-gent",
+          "outings": [
+            {
+              "date": "2027-06-02",
+              "title": "Bruges",
+              "status": "Optional",
+              "notes": "Take a direct train from Gent-Sint-Pieters to Brugge. Walk through Minnewater toward the canals and Markt. Leave time for a café before the train back to Ghent.",
+              "url": "https://www.belgiantrain.be/en"
+            }
+          ]
         },
         {
           "id": "europe-06-03",
@@ -855,7 +963,16 @@ window.siteContent = {
           "mode": "Train via Brussels",
           "arrival": "Take an SNCB train from Gent-Sint-Pieters to Bruxelles-Midi, then Eurostar to Paris Gare du Nord. Reserve the Eurostar and leave a generous connection if using separate tickets.",
           "operator": "Eurostar",
-          "routeUrl": "https://www.eurostar.com/"
+          "routeUrl": "https://www.eurostar.com/",
+          "outings": [
+            {
+              "date": "2027-06-07",
+              "title": "Giverny",
+              "status": "Optional",
+              "notes": "Take a train from Paris Saint-Lazare to Vernon–Giverny, then the garden shuttle or a taxi. Match Monet’s garden entry to the shuttle and check the return to Vernon before booking.",
+              "url": "https://claudemonetgiverny.fr/informations-pratiques/"
+            }
+          ]
         },
         {
           "id": "europe-06-09",
@@ -870,7 +987,37 @@ window.siteContent = {
           "mode": "Train and mountain railway",
           "arrival": "Take an early TGV Lyria from Paris Gare de Lyon to Basel SBB. Continue via Interlaken Ost and Lauterbrunnen, then take the cable car to Grütschalp and train to Mürren. Allow a full travel day.",
           "operator": "SBB planner",
-          "routeUrl": "https://www.sbb.ch/en"
+          "routeUrl": "https://www.sbb.ch/en",
+          "outings": [
+            {
+              "date": "2027-06-10",
+              "title": "Via ferrata to Gimmelwald",
+              "status": "Weather dependent",
+              "notes": "Reserve a guided descent from Mürren and confirm equipment with the guide. This exposed K3 route requires dry conditions and no thunderstorm risk. Explore Gimmelwald and ride the cable car back. Swap days if needed.",
+              "url": "https://muerren.swiss/en/summer/via-ferrata.html"
+            },
+            {
+              "date": "2027-06-11",
+              "title": "Grindelwald First & Bachalpsee",
+              "status": "Full day",
+              "notes": "Descend to Lauterbrunnen and take the train via Zweilütschinen to Grindelwald. Ride the First gondola for the Cliff Walk. Add Bachalpsee only if the trail is open. Check the last gondola and onward connections to Mürren.",
+              "url": "https://www.jungfrau.ch/en-gb/grindelwaldfirst/lake-bachalpsee/"
+            },
+            {
+              "date": "2027-06-12",
+              "title": "Lauterbrunnen & Wengen",
+              "status": "Full day",
+              "notes": "Visit Staubbach Falls and take the valley bus toward Trümmelbach Falls. Return to Lauterbrunnen for the train to Wengen. Add Kleine Scheidegg only if time allows before the last connection to Mürren.",
+              "url": "https://www.sbb.ch/en"
+            },
+            {
+              "date": "2027-06-13",
+              "title": "Schilthorn & Birg",
+              "status": "Flexible",
+              "notes": "Check the summit webcam before riding up from Mürren. Stop at Birg for the Thrill Walk if open. Keep the afternoon for a meadow walk or use this day for the via ferrata if weather shifted the plan.",
+              "url": "https://schilthorn.ch/en/"
+            }
+          ]
         },
         {
           "id": "europe-06-14",
@@ -885,7 +1032,23 @@ window.siteContent = {
           "mode": "Train",
           "arrival": "Plan Mürren → Lauterbrunnen → Interlaken Ost → Spiez → Visp → Zermatt in SBB. Choose a connection with time for luggage and check which platforms require changes.",
           "operator": "SBB planner",
-          "routeUrl": "https://www.sbb.ch/en"
+          "routeUrl": "https://www.sbb.ch/en",
+          "outings": [
+            {
+              "date": "2027-06-15",
+              "title": "Gornergrat & Riffelsee",
+              "status": "Clearest day",
+              "notes": "Take the cog railway opposite Zermatt station. On the descent, stop at Rotenboden for Riffelsee only if the path is open and conditions allow. Return by rail. Swap with June 16 for better Matterhorn views.",
+              "url": "https://www.gornergrat.ch/en/stories/riffelsee-lake"
+            },
+            {
+              "date": "2027-06-16",
+              "title": "Glacier Paradise or Five Lakes Walk",
+              "status": "Choose one",
+              "notes": "Ride the lifts from the Matterhorn Express valley station for Glacier Paradise, or take the Sunnegga funicular and onward lift to Blauherd for the Five Lakes route. Check trail openings and the last descent before choosing.",
+              "url": "https://www.matterhornparadise.ch/en"
+            }
+          ]
         },
         {
           "id": "europe-06-17",
@@ -915,7 +1078,16 @@ window.siteContent = {
           "mode": "Train and bus",
           "arrival": "Take the train from Milano Centrale via Verona Porta Nuova to Rovereto. Continue by regional bus to Riva del Garda. Check the bus departure at Rovereto station before selecting your train.",
           "operator": "Lake ferries",
-          "routeUrl": "https://www.navigazionelaghi.it/en/tickets-and-timetables-lake-garda/"
+          "routeUrl": "https://www.navigazionelaghi.it/en/tickets-and-timetables-lake-garda/",
+          "outings": [
+            {
+              "date": "2027-06-19",
+              "title": "Limone & Malcesine",
+              "status": "Full day",
+              "notes": "Check the lake timetable from Riva to Limone. Walk the waterfront and visit the lemon gardens. Add Malcesine only if a connecting boat leaves enough time for the return to Riva.",
+              "url": "https://www.navigazionelaghi.it/en/tickets-and-timetables-lake-garda/"
+            }
+          ]
         },
         {
           "id": "europe-06-20",
@@ -930,7 +1102,23 @@ window.siteContent = {
           "mode": "Bus and train",
           "arrival": "From Riva take a bus to Rovereto or Trento, train to Bolzano, then bus 350 to Ortisei. Check Sunday service for June 20. Bolzano is a convenient family meeting point.",
           "operator": "Val Gardena buses",
-          "routeUrl": "https://www.valgardena.it/en/bus-schedule/"
+          "routeUrl": "https://www.valgardena.it/en/bus-schedule/",
+          "outings": [
+            {
+              "date": "2027-06-21",
+              "title": "Seceda & Pieralongia",
+              "status": "Flexible",
+              "notes": "Take the lifts from Ortisei via Furnes. Walk the ridge viewpoints and continue toward Pieralongia if trails are clear. Allow time to walk back before the last lift to Ortisei.",
+              "url": "https://www.seceda.it/en/summer"
+            },
+            {
+              "date": "2027-06-22",
+              "title": "Alpe di Siusi",
+              "status": "Full day",
+              "notes": "Take the Ortisei–Alpe di Siusi gondola to Mont Sëuc. Choose a meadow loop and a mountain hut lunch. Check summer lift hours before setting out and return to Ortisei on the same gondola.",
+              "url": "https://www.valgardena.it/en/"
+            }
+          ]
         },
         {
           "id": "europe-06-23",
@@ -945,7 +1133,30 @@ window.siteContent = {
           "mode": "Road transfer",
           "arrival": "If family has a car, ride together. Otherwise compare a shared or private transfer with public transit via Bressanone, the Puster Valley railway to Dobbiaco and bus 445 to Cortina. Allow most of the day by public transit.",
           "operator": "Dolomiti Bus",
-          "routeUrl": "https://dolomitibus.it/it/l/orario-dolomiti/index"
+          "routeUrl": "https://dolomitibus.it/it/l/orario-dolomiti/index",
+          "outings": [
+            {
+              "date": "2027-06-24",
+              "title": "Tre Cime & Cadini di Misurina",
+              "status": "Full day",
+              "notes": "Confirm access to Rifugio Auronzo by seasonal bus or reserved vehicle access. Prioritize the Tre Cime circuit. Add the exposed Cadini viewpoint only if conditions and experience allow. Check the last bus back before starting.",
+              "url": "https://www.dreizinnen.com/it/la-zona/gli-highlight/le-tre-cime%20estate"
+            },
+            {
+              "date": "2027-06-25",
+              "title": "Lago di Sorapis",
+              "status": "Weather dependent",
+              "notes": "Arrange a return trip to Passo Tre Croci by bus or car. Check local advice on snow and exposed sections before hiking. If conditions are poor, consider Lago di Braies instead, with separate transport arrangements.",
+              "url": "https://dolomitibus.it/it/l/orario-dolomiti/index"
+            },
+            {
+              "date": "2027-06-26",
+              "title": "Cinque Torri & Passo Giau",
+              "status": "Flexible",
+              "notes": "Check transport to the Bai de Dones chairlift and its opening dates. Explore the towers and open-air war museum. Add Passo Giau if you have a car or confirmed onward and return transport.",
+              "url": "https://dolomitibus.it/it/l/orario-dolomiti/index"
+            }
+          ]
         },
         {
           "id": "europe-06-27",
@@ -960,7 +1171,16 @@ window.siteContent = {
           "mode": "Coach",
           "arrival": "Look for a direct bus from Cortina to Venice Piazzale Roma. If it ends at Mestre station, take a regional train to Venezia Santa Lucia. Avoid ending at the airport unless meeting family there.",
           "operator": "Cortina coaches",
-          "routeUrl": "https://www.atvo.it/le-nostre-sedi-e-autostazioni/cortina"
+          "routeUrl": "https://www.atvo.it/le-nostre-sedi-e-autostazioni/cortina",
+          "outings": [
+            {
+              "date": "2027-06-29",
+              "title": "Burano & Murano",
+              "status": "Full day",
+              "notes": "Start at Fondamente Nove. Check ACTV line 12 toward Burano and visit Murano on the way back. Leave time for a final dinner in Venice and the next morning’s airport transfer.",
+              "url": "https://actv.avmspa.it/it/content/orari-servizio-di-navigazione-0"
+            }
+          ]
         }
       ],
       "title": "Europe Sabbatical",

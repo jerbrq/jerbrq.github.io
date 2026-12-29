@@ -210,6 +210,33 @@
           add(block,'h3',label)
           add(block,'p',value||'To plan')
         }
+        if(post.outings?.length){
+          const list=add(body,'div','','outings')
+          add(list,'h3','Day trips')
+          for(const trip of post.outings){
+            const row=add(list,'div','','outing')
+            const button=add(row,'button')
+            button.type='button'
+            button.setAttribute('aria-expanded','false')
+            const date=new Date(trip.date+'T12:00')
+            add(button,'span',Number.isNaN(+date)?'Flexible':date.toLocaleDateString('en-US',{month:'short',day:'numeric'}),'outing-date')
+            add(button,'strong',trip.title)
+            add(button,'span',trip.status,'outing-status')
+            const info=add(row,'div','','outing-info')
+            info.hidden=true
+            add(info,'p',trip.notes)
+            if(/^https:\/\//.test(trip.url)){
+              const a=add(info,'a',new URL(trip.url).hostname.replace(/^www\./,'')+' ↗')
+              a.href=trip.url
+              a.target='_blank'
+              a.rel='noopener noreferrer'
+            }
+            button.onclick=()=>{
+              info.hidden=!info.hidden
+              button.setAttribute('aria-expanded',String(!info.hidden))
+            }
+          }
+        }
       }else add(body,'p',post.body)
       if(post.tags)add(body,'small',post.tags)
   }
