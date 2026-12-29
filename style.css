@@ -445,3 +445,10 @@ html:has(.leg-popup[open]){overflow:hidden}
  .outing-status{grid-area:2/2}
  .outing-info{padding-left:0}
 }
+
+.leg-time{font-size:.9em;font-variant-numeric:tabular-nums;opacity:.68}
+.leg-popup .duration-note{font-size:14px;opacity:.78;margin:6px 0}
+@media(max-width:480px){
+ .travel-leg:has(.leg-time) .leg-mode span{display:none}
+ .travel-leg:has(.leg-time){gap:5px}
+}

@@ -57,13 +57,14 @@
     row.type='button'
     row.setAttribute('aria-haspopup','dialog')
     const when=day.toLocaleDateString('en-US',{month:'short',day:'numeric'})
-    row.setAttribute('aria-label',[when,route,leg.mode,'Travel details'].join(', '))
+    row.setAttribute('aria-label',[when,route,leg.mode,leg.duration&&'about '+leg.duration,'Travel details'].filter(Boolean).join(', '))
     add(row,'span',when,'leg-date')
     add(row,'span',short(from)+' → '+short(to),'leg-route')
     const badge=add(row,'span','','leg-mode')
     const vehicles=leg.mode.match(/flight|train|coach|bus|ferry|road/gi)||['road']
     for(const name of vehicles)vehicleIcon(badge,({flight:'plane',coach:'bus',road:'car'})[name.toLowerCase()]||name.toLowerCase())
     add(badge,'span',/^bus and train/i.test(leg.mode)?'Bus + rail':mode)
+    if(leg.duration)add(row,'span','~'+leg.duration,'leg-time')
     row.onclick=()=>{
       const modal=add(document.body,'dialog','','leg-popup')
       modal.setAttribute('aria-labelledby','leg-title')
@@ -73,7 +74,8 @@
       close.onclick=()=>modal.close()
       add(modal,'div',day.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}),'leg-when')
       add(modal,'h2',route).id='leg-title'
-      add(modal,'strong',leg.mode+(phase?'  ·  Next phase: '+phase:''))
+      add(modal,'strong',leg.mode+(leg.duration?'  ·  ~'+leg.duration:'')+(phase?'  ·  Next phase: '+phase:''))
+      if(leg.durationNote)add(modal,'p',leg.durationNote,'duration-note')
       if(leg.arrival)add(modal,'p',leg.arrival)
       if(leg.operator&&/^https:\/\//.test(leg.routeUrl)){
         const link=add(modal,'a',leg.operator+' ↗')

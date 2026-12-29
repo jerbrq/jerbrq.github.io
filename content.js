@@ -654,7 +654,9 @@ window.siteContent = {
               "notes": "Choose a guided wine tour with a Porto pickup, or take a CP train to Pinhão for river views. For a self-guided visit, book a tasting within reach of the station and check the last train back to Porto.",
               "url": "https://www.cp.pt/"
             }
-          ]
+          ],
+          "duration": "13–17h",
+          "durationNote": "One stop with a typical layover. Longer connections add time."
         },
         {
           "id": "europe-04-23",
@@ -678,7 +680,8 @@ window.siteContent = {
               "notes": "Take the train from Rossio to Sintra. Allow time for the uphill bus before your Pena Palace entry slot. Leave the afternoon for the old town or Quinta da Regaleira, then return to Rossio.",
               "url": "https://www.parquesdesintra.pt/en/"
             }
-          ]
+          ],
+          "duration": "3h"
         },
         {
           "id": "europe-04-27",
@@ -702,7 +705,8 @@ window.siteContent = {
               "notes": "Compare a guided excursion with a Damas coach from Seville. Walk to Puente Nuevo and the gorge viewpoints. Confirm the return coach before buying the outbound ticket.",
               "url": "https://damas-sa.es/"
             }
-          ]
+          ],
+          "duration": "6½–8h"
         },
         {
           "id": "europe-05-01",
@@ -717,7 +721,8 @@ window.siteContent = {
           "mode": "High-speed train",
           "arrival": "Take an early train from Sevilla Santa Justa to Córdoba Central, about 45 minutes. Ask the hotel to hold luggage before check-in for this one-night stay.",
           "operator": "Renfe",
-          "routeUrl": "https://www.renfe.com/es/en"
+          "routeUrl": "https://www.renfe.com/es/en",
+          "duration": "45m"
         },
         {
           "id": "europe-05-02",
@@ -732,7 +737,8 @@ window.siteContent = {
           "mode": "High-speed train",
           "arrival": "Look for a direct train from Córdoba to Barcelona Sants. Reserve a seat when sales open. If no direct departure fits, compare through tickets via Madrid and check the station names.",
           "operator": "Renfe",
-          "routeUrl": "https://www.renfe.com/es/es/inspirate/rutas/cordoba-barcelona"
+          "routeUrl": "https://www.renfe.com/es/es/inspirate/rutas/cordoba-barcelona",
+          "duration": "5–6h"
         },
         {
           "id": "europe-05-06",
@@ -756,7 +762,9 @@ window.siteContent = {
               "notes": "Compare Viator and GetYourGuide tours with round-trip transport from Florence. Look for free time in Manarola and Vernazza. Confirm the early meeting point, included train tickets and the alternative if boats cannot sail.",
               "url": ""
             }
-          ]
+          ],
+          "duration": "1h 50m",
+          "durationNote": "Nonstop flight only. Allow extra time for airport transfers and check-in."
         },
         {
           "id": "europe-05-10",
@@ -780,7 +788,8 @@ window.siteContent = {
               "notes": "Take Metro A to Ottaviano. Book the Vatican Museums for the Sistine Chapel and allow separate time for St. Peter’s Basilica. Return by metro or walk back across the Tiber.",
               "url": "https://www.museivaticani.va/"
             }
-          ]
+          ],
+          "duration": "1h 30m"
         },
         {
           "id": "europe-05-14",
@@ -804,7 +813,8 @@ window.siteContent = {
               "notes": "Sail from Marina Piccola to Capri’s Marina Grande. Take the funicular up to Capri town for a walk toward the Faraglioni viewpoints. Book the return sailing and leave time to get back down to the port.",
               "url": ""
             }
-          ]
+          ],
+          "duration": "3h"
         },
         {
           "id": "europe-05-17",
@@ -828,7 +838,8 @@ window.siteContent = {
               "notes": "For the hike, arrange a morning ride to Bomerano, walk toward Nocelle and check the local bus back to Positano. For a quieter day, take the ferry to Amalfi and a bus to Ravello. Work backward from the last boat or bus home.",
               "url": "https://sitasudtrasporti.it/campania/orari/"
             }
-          ]
+          ],
+          "duration": "40–60m"
         },
         {
           "id": "europe-05-19",
@@ -852,7 +863,9 @@ window.siteContent = {
               "notes": "From Napoli Piazza Garibaldi, take the Sorrento-bound Circumvesuviana to Pompei Scavi–Villa dei Misteri. Start early at Porta Marina, explore the Forum and return by train to Naples.",
               "url": "https://pompeiisites.org/en/"
             }
-          ]
+          ],
+          "duration": "1½–2h",
+          "durationNote": "Direct ferry only. Allow more time via Sorrento."
         },
         {
           "id": "europe-05-21",
@@ -876,7 +889,9 @@ window.siteContent = {
               "notes": "Choose a round-trip catamaran to Hvar Town for the harbor and fortress, or a guided island cruise from Split. Check the final sailing before heading up to the viewpoint. Keep this as a rest day if the sea is rough.",
               "url": "https://www.jadrolinija.hr/en/travel/split-hvar"
             }
-          ]
+          ],
+          "duration": "1h 05m",
+          "durationNote": "Nonstop flight only. Allow extra time for airport transfers and check-in."
         },
         {
           "id": "europe-05-24",
@@ -900,7 +915,8 @@ window.siteContent = {
               "notes": "Take the boat from the Old City Port for the gardens, monastery and swimming spots. Check the last boat back when you arrive. Kayaking or a beach afternoon are alternatives.",
               "url": "https://www.lokrum.hr/en"
             }
-          ]
+          ],
+          "duration": "4–5h"
         },
         {
           "id": "europe-05-27",
@@ -924,7 +940,9 @@ window.siteContent = {
               "notes": "Take the train to Utrecht Centraal. Walk to the Oudegracht for a waterside lunch and explore the Dom quarter. Return to Amsterdam whenever you feel ready.",
               "url": "https://www.ns.nl/en"
             }
-          ]
+          ],
+          "duration": "2h 35m",
+          "durationNote": "Nonstop flight only. Allow extra time for airport transfers and check-in."
         },
         {
           "id": "europe-05-31",
@@ -948,7 +966,8 @@ window.siteContent = {
               "notes": "Take a direct train from Gent-Sint-Pieters to Brugge. Walk through Minnewater toward the canals and Markt. Leave time for a café before the train back to Ghent.",
               "url": "https://www.belgiantrain.be/en"
             }
-          ]
+          ],
+          "duration": "2¾–3½h"
         },
         {
           "id": "europe-06-03",
@@ -972,7 +991,8 @@ window.siteContent = {
               "notes": "Take a train from Paris Saint-Lazare to Vernon–Giverny, then the garden shuttle or a taxi. Match Monet’s garden entry to the shuttle and check the return to Vernon before booking.",
               "url": "https://claudemonetgiverny.fr/informations-pratiques/"
             }
-          ]
+          ],
+          "duration": "2–3h"
         },
         {
           "id": "europe-06-09",
@@ -1017,7 +1037,8 @@ window.siteContent = {
               "notes": "Check the summit webcam before riding up from Mürren. Stop at Birg for the Thrill Walk if open. Keep the afternoon for a meadow walk or use this day for the via ferrata if weather shifted the plan.",
               "url": "https://schilthorn.ch/en/"
             }
-          ]
+          ],
+          "duration": "7–9h"
         },
         {
           "id": "europe-06-14",
@@ -1048,7 +1069,8 @@ window.siteContent = {
               "notes": "Ride the lifts from the Matterhorn Express valley station for Glacier Paradise, or take the Sunnegga funicular and onward lift to Blauherd for the Five Lakes route. Check trail openings and the last descent before choosing.",
               "url": "https://www.matterhornparadise.ch/en"
             }
-          ]
+          ],
+          "duration": "3½–4h"
         },
         {
           "id": "europe-06-17",
@@ -1063,7 +1085,8 @@ window.siteContent = {
           "mode": "Train via Brig",
           "arrival": "Search Zermatt → Milano Centrale via Brig or Visp. Prefer a through EuroCity across the border where available. Recheck Simplon line engineering works and any replacement buses before departure.",
           "operator": "SBB planner",
-          "routeUrl": "https://www.sbb.ch/en"
+          "routeUrl": "https://www.sbb.ch/en",
+          "duration": "4½–6h"
         },
         {
           "id": "europe-06-18",
@@ -1087,7 +1110,8 @@ window.siteContent = {
               "notes": "Check the lake timetable from Riva to Limone. Walk the waterfront and visit the lemon gardens. Add Malcesine only if a connecting boat leaves enough time for the return to Riva.",
               "url": "https://www.navigazionelaghi.it/en/tickets-and-timetables-lake-garda/"
             }
-          ]
+          ],
+          "duration": "4–5h"
         },
         {
           "id": "europe-06-20",
@@ -1118,7 +1142,8 @@ window.siteContent = {
               "notes": "Take the Ortisei–Alpe di Siusi gondola to Mont Sëuc. Choose a meadow loop and a mountain hut lunch. Check summer lift hours before setting out and return to Ortisei on the same gondola.",
               "url": "https://www.valgardena.it/en/"
             }
-          ]
+          ],
+          "duration": "4–5½h"
         },
         {
           "id": "europe-06-23",
@@ -1156,7 +1181,9 @@ window.siteContent = {
               "notes": "Check transport to the Bai de Dones chairlift and its opening dates. Explore the towers and open-air war museum. Add Passo Giau if you have a car or confirmed onward and return transport.",
               "url": "https://dolomitibus.it/it/l/orario-dolomiti/index"
             }
-          ]
+          ],
+          "duration": "2h",
+          "durationNote": "By car or arranged transfer. Allow at least half a day by public transport."
         },
         {
           "id": "europe-06-27",
@@ -1180,7 +1207,8 @@ window.siteContent = {
               "notes": "Start at Fondamente Nove. Check ACTV line 12 toward Burano and visit Murano on the way back. Leave time for a final dinner in Venice and the next morning’s airport transfer.",
               "url": "https://actv.avmspa.it/it/content/orari-servizio-di-navigazione-0"
             }
-          ]
+          ],
+          "duration": "3h"
         }
       ],
       "title": "Europe Sabbatical",
@@ -1210,7 +1238,9 @@ window.siteContent = {
         "mode": "Airport bus + flight",
         "arrival": "Take an ATVO airport coach or ACTV line 5 from Piazzale Roma to Venice Marco Polo (VCE). Check the first bus against your flight. For an early departure, arrange a taxi from Piazzale Roma if needed. Fly VCE → LAX.",
         "operator": "Venice Airport",
-        "routeUrl": "https://www.veneziaairport.it/en/"
+        "routeUrl": "https://www.veneziaairport.it/en/",
+        "duration": "15–19h",
+        "durationNote": "One-stop flight including a typical layover. Add about 20–30 minutes for the airport bus, plus check-in time."
       }
     },
     {

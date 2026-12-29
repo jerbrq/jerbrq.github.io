@@ -174,6 +174,8 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       if(key==='days'&&trip?.phases){
         field('Accommodations','accommodations','area')
         field('Arrival mode','mode')
+        field('Estimated travel time','duration')
+        field('Travel time assumptions','durationNote')
         field('Travel to this stop','arrival','area')
         field('Transport link label','operator')
         field('Transport link','routeUrl','url')
