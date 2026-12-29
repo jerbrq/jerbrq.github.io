@@ -58,8 +58,8 @@
     privateBase=structuredClone(privateDraft)
   }
   function mediaItems(data){
-    const records=['photos','trips','personal','professional','journal','education'].flatMap(key=>data[key].flatMap(item=>[item,...(item.days||[])]))
-    return records.flatMap(item=>[item,item.previewPhoto,...(item.inserts||[]),...(item.outings||[]).flatMap(t=>t.inserts||[])].filter(Boolean))
+    const records=['events','photos','trips','personal','professional','journal','education'].flatMap(key=>data[key].flatMap(item=>[item,...(item.days||[])]))
+    return [...(data.inserts||[]),...records.flatMap(item=>[item,item.previewPhoto,...(item.inserts||[]),...(item.outings||[]).flatMap(t=>t.inserts||[])].filter(Boolean))]
   }
   function paths(data){
     const files=new Set()

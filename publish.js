@@ -30,7 +30,21 @@
     parent.append(el)
     return el
   }
-  find('#life p').textContent=data.bio
+  function photoArea(after,record,field,fallback=''){
+    const area=document.createElement('div')
+    area.className='photo-area'
+    area.dataset.area=field
+    after.after(area)
+    if(record[field]||fallback||record.inserts?.some(p=>p.field===field))storyText(area,record,field,fallback)
+    return area
+  }
+  photoArea(find('#desk>p'),data,'deskNotes')
+  find('#life>p').remove()
+  for(const [id,field] of Object.entries({life:'bio',contact:'contact',travel:'travelIntro',engineering:'engineeringIntro',timeline:'calendarIntro',photography:'photoIntro'})){
+    photoArea(find('#'+id+'>h1'),data,field)
+  }
+  window.renderEventBody=(parent,event)=>storyText(parent,event,'body')
+
   const blank='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1000"><rect width="100%" height="100%" fill="white"/></svg>')
   function projectImage(post){
     return document.documentElement.classList.contains('night')&&post.darkImage?post.darkImage:post.image||blank
@@ -203,15 +217,13 @@
           const index=post.previewPhoto?0:chosen||key==='days'?post.previewIndex:preview?.previewIndex
           const flag=post.flag||post.days?.[0]?.flag
           if(trip&&post.flagGrid&&!preview){
-            photo.classList.add('flag-grid')
-            const flags=[...new Set(post.days.map(day=>day.flag).filter(Boolean))]
-            flags.splice(3,0,null)
-            for(const src of flags){
-              if(!src){add(photo,'span','🇻🇦');continue}
-              const icon=add(photo,'img')
-              icon.alt=''
-              icon.src=src
-            }
+            const icon=add(photo,'img')
+            icon.alt='European Union flag'
+            const stars=Array.from({length:12},(_,i)=>{
+              const angle=i*Math.PI/6
+              return '<path transform="translate('+(90+40*Math.sin(angle))+' '+(60-40*Math.cos(angle))+')" d="M0 -6.67 3.92 5.39 -6.34 -2.06 6.34 -2.06 -3.92 5.39Z"/>'
+            }).join('')
+            icon.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 0 120 120" fill="#fc0"><path fill="#039" d="M0 0H180V120H0Z"/>'+stars+'</svg>')
           }else if(!preview&&flag){
             photo.classList.add('country-flag')
             const img=add(photo,'img')
@@ -240,7 +252,7 @@
         routes.set(summary.hash.slice(1),panel)
         add(panel,'a','← All trips','all-trips').href='#travel'
         add(panel,'h1',post.title)
-        if(post.body||post.summary)add(panel,'p',post.body||post.summary)
+        photoArea(panel.querySelector('h1'),post,'body',post.summary)
         if(post.image){
           const cover=add(panel,'img','','trip-cover')
           cover.loading='lazy'
@@ -380,9 +392,10 @@
       const land=svg(canvas,'g',{class:'land'})
       const pins=svg(canvas,'g',{})
       let selected
-      const places=us?window.stateLand:{...window.travelLand,VAT:{name:'Vatican City',d:''}}
-      for(const [code,{name,d}] of Object.entries(places)){
-        const path=svg(land,'path',{d})
+      const places=us?window.stateLand:{...window.travelLand,VAT:{name:'Vatican City',d:''},HKG:{name:'Hong Kong',d:'',point:[114.17,22.32]}}
+      for(const [code,{name,d,point}] of Object.entries(places)){
+        // Small places need their own target even when a visit is unchecked.
+        const path=point?svg(pins,'circle',{cx:500+point[0]*25/9,cy:(84-point[1])*25/9,r:mode===3?4:7}):svg(land,'path',{d})
         const [lon,lat,id]=us?(code==='HI'?[0,0,'trips0']:[]):countries[code]||[]
         const trips=[data.trips.find(t=>t.id===id),!us&&lon!=null&&(!id||id==='trips3')&&europe].filter(Boolean)
         const visited=trips.some(trip=>trip.days?.some(stop=>{
@@ -398,7 +411,7 @@
         const marked=manual.has(place)
         const tone=visited||marked?'visited':''
         if(!us)path.dataset.country=code
-        if(saveVisits&&d){
+        if(saveVisits&&(d||point)){
           path.setAttribute('role','button')
           path.setAttribute('tabindex','0')
           path.setAttribute('aria-label',name)
@@ -410,7 +423,7 @@
             }
           }
         }
-        path.setAttribute('class',tone)
+        path.setAttribute('class',tone||(point?'unvisited-point':''))
         let dot
         if(tone&&lon!=null){
           dot=svg(pins,'circle',{cx:us?254:500+lon*25/9,cy:us?495:(84-lat)*25/9,r:close?1.2:us?10:mode===3?4:lon>30||lon< -30?9:4.6,class:tone})
@@ -475,6 +488,7 @@
     if(map)map.hidden=routes.has(route)
     const current=routes.get(route)
     find('#travel>h1').hidden=!!current
+    find('#travel>.photo-area').hidden=!!current
     find('#travel>.trips').hidden=!!current
     for(const panel of routes.values())panel.hidden=panel!==current
   }
@@ -550,8 +564,8 @@
     const caption=add(figure,'figcaption')
     add(caption,'span',degree.title,'project-title')
     add(caption,'span',degree.school,'project-description')
+    photoArea(caption,degree,'description')
   }
-  if(data.contact)find('#contact h1').after(add(document.createDocumentFragment(),'p',data.contact,'contact-copy'))
   if(data.resume){
     find('#resume p').textContent='Résumé'
     const link=find('#resume a')
@@ -562,4 +576,5 @@
     preview.src=data.resume
     find('#resume img').replaceWith(preview)
   }
+  photoArea(find('#resume').lastElementChild,data,'resumeNotes')
 })(window.siteContent)

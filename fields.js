@@ -1,7 +1,7 @@
 function editingFields({privateReady=false,data,el,button,apply,send,changed}){
   const $=s=>document.querySelector(s)
   const mirrors=new WeakMap()
-  const hints={bio:'Write about yourself',contact:'Add your public contact details',title:'Title',summary:'Short preview',body:'Write here',tags:'Skills or tools',school:'School',notes:'Notes',status:'Timing',accommodations:'Where to stay',transportation:'Getting around'}
+  const hints={deskNotes:'Optional note below the desk',description:'Add a note',resumeNotes:'Add a note below your résumé',engineeringIntro:'Introduce your engineering work',calendarIntro:'Add a calendar introduction',photoIntro:'Introduce your portfolio',travelIntro:'Introduce your trips',bio:'Write about yourself',contact:'Add your public contact details',title:'Title',summary:'Short preview',body:'Write here',tags:'Skills or tools',school:'School',notes:'Notes',status:'Timing',accommodations:'Where to stay',transportation:'Getting around'}
   function inline(node,key,record=data){
     if(!node)return
     node.textContent=record[key]||''
@@ -31,13 +31,6 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     }
   }
   $('.travel-map')?.enableVisitEditing?.(changed)
-  inline($('#life>p'),'bio')
-  if(!$('.contact-copy')){
-    const p=document.createElement('p')
-    p.className='contact-copy'
-    $('#contact h1').after(p)
-  }
-  inline($('.contact-copy'),'contact')
   const modal=el(document.body,'div','','cms-modal inline-panel')
   modal.hidden=true
   modal.close=()=>{
@@ -382,7 +375,8 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       if(event){
         const privacy=field('Visibility','visibility','text',true,[['public','Public'],['private','Private']])
         privacy.value=old?.visibility||(old||!privateReady?'public':'private')
-        privacy.options[1].disabled=!privateReady
+        privacy.options[1].disabled=!privateReady||!!item.inserts?.length
+        if(item.inserts?.length)el(form,'small','Remove public event photos before switching to private. Past versions remain public in Git history.')
         const info=el(form,'small')
         function explain(){
           info.textContent=!privateReady?'Public only. Sign in online with access to website-private for private events.':
@@ -498,7 +492,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       e.preventDefault()
       const fields=new FormData(form);fields.delete('media')
       if(event&&old?.visibility==='private'&&fields.get('visibility')==='public'&&!confirm('Make this private event public on your next publish?'))return
-      if(direct)for(const k of ['title','summary','body','accommodations','transportation','tags','school','links','outings'])if(k in old)item[k]=old[k]
+      if(direct)for(const k of ['description','inserts','previewPhoto','title','summary','body','accommodations','transportation','tags','school','links','outings'])if(k in old)item[k]=old[k]
       Object.assign(item,Object.fromEntries(fields))
       if(outingFields.length)item.outings=outingFields.filter(o=>o.box.isConnected).map(o=>Object.fromEntries(Object.entries(o.inputs).map(([name,input])=>[name,input.value.trim()])))
       const selected=file?.files[0]
@@ -591,6 +585,11 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       render(link).focus()
     })
   }
+  function editArea(area,record,preview){
+    area.replaceChildren()
+    photoText(el(area,'p'),record,area.dataset.area,preview)
+  }
+  document.querySelectorAll('section > .photo-area,#resume > .photo-area').forEach(area=>editArea(area,data))
   function story(entry,post,key,settings,trip,cover){
     const body=entry.querySelector('.project-body')
     inline(entry.querySelector('.project-title'),'title',post)
@@ -653,12 +652,15 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     inline(anchor.querySelector('.project-title'),'title',trip)
     inline(anchor.querySelector('.trip-preview'),'summary',trip)
     inline(panel.querySelector('h1'),'title',trip)
-    const intro=panel.querySelector(':scope > p')||el(panel,'p')
-    panel.querySelector('h1').after(intro)
-    inline(intro,'body',trip)
+    const intro=panel.querySelector(':scope > .photo-area')
     const cover=previewEditor(anchor,trip)
+    editArea(intro,trip,cover)
     const hero=panel.querySelector('.trip-cover')
-    if(hero)replaceOnClick(hero,pic=>{Object.assign(trip,pic);apply()})
+    if(hero){
+      replaceOnClick(hero,pic=>{Object.assign(trip,pic);apply()})
+      const remove=button(panel,'Remove cover',()=>{delete trip.image;delete trip.thumb;apply()})
+      hero.after(remove)
+    }
     const controls=el(panel,'div','','cms-row edit-tools')
     intro.after(controls)
     links(panel,controls,trip)
@@ -684,7 +686,13 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     tile.className='edit-photo-tile'
     b.before(tile)
     tile.append(b)
-    button(tile,'Settings',()=>edit('photos',Number(b.dataset.photo)))
+    const actions=el(tile,'div','','image-actions')
+    button(actions,'Settings',()=>edit('photos',Number(b.dataset.photo)))
+    button(actions,'Remove',()=>{
+      if(!confirm('Remove this photograph from the portfolio?'))return
+      data.photos.splice(Number(b.dataset.photo),1)
+      apply()
+    })
   }
   $('.gallery').addEventListener('click',e=>{
     const b=e.target.closest('button[data-photo]')
@@ -699,10 +707,20 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     const caption=tile.closest('figure').querySelector('figcaption')
     inline(caption.querySelector('.project-title'),'title',data.education[i])
     inline(caption.querySelector('.project-description'),'school',data.education[i])
+    editArea(tile.closest('figure').querySelector('.photo-area'),data.education[i])
+    if(data.education[i].image)button(tile.parentElement,'Remove photo',()=>{
+      delete data.education[i].image
+      delete data.education[i].thumb
+      delete data.education[i].ratio
+      apply()
+    })
     tile.disabled=false
     replaceOnClick(tile,pic=>{Object.assign(data.education[i],pic);apply()})
     tool(tile.parentElement,'settings','Settings',()=>edit('education',i))
     el(tile,'span',data.education[i].image?'Edit photo':'+ Upload photo')
   })
-  calendarEditor((index,date)=>edit('events',index,date),inline)
+  calendarEditor((index,date)=>edit('events',index,date),(node,key,event)=>{
+    if(key==='body'&&event.visibility!=='private')photoText(node,event,key)
+    else inline(node,key,event)
+  })
 }

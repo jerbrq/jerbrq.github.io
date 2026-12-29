@@ -1693,7 +1693,7 @@ window.siteContent = {
   "visitedPlaces": [
     "AUT",
     "BEL",
-    "CHN",
+    "HKG",
     "DEU",
     "ESP",
     "ITA",

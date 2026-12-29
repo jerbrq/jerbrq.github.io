@@ -72,7 +72,7 @@ const calendarEditor=(()=>{
       }else{
         node(card,'h3',event.title)
         if(event.location)node(card,'p',event.location)
-        if(event.body)node(card,'p',event.body)
+        if(event.body||event.inserts?.length)window.renderEventBody(card,event)
       }
       if(edit)action(card,'Date & settings',()=>{dialog.close();edit(events.indexOf(event),date)})
     }

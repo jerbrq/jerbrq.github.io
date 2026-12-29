@@ -796,7 +796,7 @@ function buildStudio(root) {
    g.fillText(life.querySelector('h1').textContent,64,397,w-128);
    g.font='37px system-ui';
    let line='',y=489;
-   for(const word of life.querySelector('p').textContent.split(/\s+/)){
+   for(const word of (window.siteContent.bio||'').split(/\s+/)){
      if(g.measureText(line+word).width>w-140){g.fillText(line,68,y);y+=56;line=''}
      line+=word+' '
    }
