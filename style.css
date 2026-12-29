@@ -226,9 +226,9 @@ html:has(#viewer[open]){overflow:hidden}
 .journal summary span{margin:0}
 .journal .project-toggle{margin-left:auto}
 #resume iframe{grid-column:1/-1;width:100%;height:80vh;border:none;margin-top:18px}
-footer nav .edit-site{display:inline-flex;align-items:center;justify-content:center;background:#c34a0b;color:white;padding:7px 18px;border-radius:7px;font-size:14px;font-weight:600;line-height:1.5;transition:background-color .18s}
-footer nav .edit-site:is(:hover,:focus-visible){background:#a53b06;color:white}
-footer nav .edit-site:focus-visible{outline:2px solid #ed843e;outline-offset:3px}
+footer .edit-site{display:inline-flex;align-items:center;justify-content:center;background:#c34a0b;color:white;padding:7px 18px;border-radius:7px;font-size:14px;font-weight:600;line-height:1.5;transition:background-color .18s}
+footer .edit-site:is(:hover,:focus-visible){background:#a53b06;color:white}
+footer .edit-site:focus-visible{outline:2px solid #ed843e;outline-offset:3px}
 @media(max-width:420px){
   body:has(#desk:not([hidden])) header{gap:6px}
   body:has(#desk:not([hidden])) header nav{gap:clamp(5px,1.8vw,8px);font-size:clamp(10px,3.05vw,12px)}
@@ -451,4 +451,50 @@ html:has(.leg-popup[open]){overflow:hidden}
 @media(max-width:480px){
  .travel-leg:has(.leg-time) .leg-mode span{display:none}
  .travel-leg:has(.leg-time){gap:5px}
+}
+
+footer .edit-site{display:flex;width:fit-content;margin:9px auto}
+.story-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}
+.story-links a{font-size:14px;color:#bc470f;overflow-wrap:anywhere}
+.night .story-links a{color:#ffa36e}
+
+/* Editing controls only appear during an authenticated or local editing session. */
+body .writable{display:block;min-width:0;box-sizing:border-box;outline:1px solid transparent;border-radius:6px;background:#de732009;padding:4px 7px;cursor:text;overflow-wrap:anywhere;white-space:pre-wrap;transition:background .16s,outline-color .16s}
+body .writable:hover{outline-color:#de73205e}
+body .writable:focus{outline-color:#dd652b;background:#de732012}
+body .writable:empty::before{content:attr(data-hint);opacity:.55;font-weight:400}
+body .writable,.inline-panel{scroll-margin:20px 0 160px}
+body .cms-modal.inline-panel,.day-panel.event-editor{position:static;box-sizing:border-box;width:100%;max-width:100%;max-height:none;grid-column:1/-1;border:1px solid #8884;border-radius:14px;margin:14px auto;padding:clamp(12px,2vw,22px);background:#8881;color:inherit;overflow-wrap:anywhere}
+.inline-panel form,.inline-panel label,.inline-panel fieldset{min-width:0}
+.inline-panel form{max-width:740px;margin:auto}
+.inline-panel h2{margin-right:auto}
+.editing-photo{max-height:220px;object-fit:contain}
+.editable-trip{display:grid;grid-template-columns:clamp(52px,16vw,96px) minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px}
+.edit-open{font-size:14px;font-weight:600;color:#c65319}
+.night .edit-open{color:#ff995e}
+.edit-tools{margin:14px 0}
+body button.cms:has(svg){display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:8px 11px}
+button.cms svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.edit-link,.edit-outing{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;border-top:1px solid #8884}
+.edit-list input{font:inherit;color:inherit;min-width:0;box-sizing:border-box;max-width:100%;flex:1 1 170px;padding:7px 9px;border-radius:7px;background:transparent;border:1px solid #8886}
+.edit-list input:invalid{border-color:#d43f19}
+.edit-outing .writable{flex:1 1 200px}
+.edit-outing p.writable{flex-basis:100%}
+.edit-list:empty{display:none}
+@media(max-width:580px){
+ .editable-trip{gap:6px;padding:8px}
+ .editable-trip .edit-open{grid-column:2;margin-left:7px}
+ .editable-trip>span:nth-child(2){grid-column:2/-1}
+ body .edit-tools{gap:6px}
+ body .edit-tools button.cms{padding:8px}
+}
+.edit-tools.cms-row{justify-content:flex-start;gap:7px}
+.edit-outing>small{flex-basis:100%;font-weight:600}
+.media-controls{display:grid;gap:12px;min-width:0}
+.edit-tools button.cms:hover{background:#de73202b}
+body .cms-modal.inline-panel form{grid-template-columns:minmax(0,1fr)}
+@media(max-width:480px){
+ body .edit-tools button.cms:has(svg){padding:8px 6px;gap:4px;font-size:12px}
+ body .edit-tools.cms-row{gap:5px}
+ body .edit-tools button.cms svg{width:14px;height:14px}
 }

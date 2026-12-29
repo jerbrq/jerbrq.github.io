@@ -13,13 +13,17 @@
     return b
   }
   const css=el(document.head,'link')
-  css.rel='stylesheet';css.href='online.css'
+  css.rel='stylesheet';css.href='online.css?v=inline1'
   const data=window.siteContent
   if(session.tab)selectTab(document.getElementById(session.tab))
+  if(session.phase)document.getElementById(session.phase)?.click()
+  for(const day of document.querySelectorAll('details[data-day-id]'))if(session.expanded?.includes(day.dataset.dayId))day.open=true
   if(session.scroll)requestAnimationFrame(()=>scrollTo(0,session.scroll))
   function refresh(){
     session.tab=$('.eng-tabs [aria-selected=true]').id
     session.scroll=scrollY
+    session.phase=$('.trip-detail:not([hidden]) .phase-tabs [aria-selected=true]')?.id
+    session.expanded=[...document.querySelectorAll('details[open][data-day-id]')].map(d=>d.dataset.dayId)
     location.reload()
   }
   if(!session.privateReady){

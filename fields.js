@@ -1,11 +1,33 @@
 function editingFields({privateReady=false,data,el,button,apply,send,changed}){
   const $=s=>document.querySelector(s)
-  function inline(node,key){
+  const mirrors=new WeakMap()
+  const hints={bio:'Write about yourself',contact:'Add your public contact details',title:'Title',summary:'Short preview',body:'Write here',tags:'Skills or tools',school:'School',notes:'Notes',status:'Timing',accommodations:'Where to stay',transportation:'Getting around'}
+  function inline(node,key,record=data){
+    if(!node)return
+    node.textContent=record[key]||''
     node.contentEditable='plaintext-only'
     node.classList.add('writable')
+    node.dataset.hint=hints[key]||key
+    node.setAttribute('aria-label',node.dataset.hint)
+    node.setAttribute('role','textbox')
+    const peers=mirrors.get(record)||[]
+    mirrors.set(record,peers)
+    peers.push({node,key})
+    node.onclick=e=>{e.stopPropagation();if(node.closest('summary'))e.preventDefault()}
+    node.onkeydown=e=>{
+      e.stopPropagation()
+      if(e.key==='Enter'&&['title','school','tags'].includes(key)){e.preventDefault();node.blur()}
+    }
     node.oninput=()=>{
-      data[key]=node.innerText
+      record[key]=node.innerText.replace(/\n$/,'')
+      for(const other of peers)if(other.key===key&&other.node!==node)other.node.textContent=record[key]
       changed()
+    }
+    node.onblur=()=>{
+      if(key==='title'&&!record[key]?.trim()){
+        node.textContent='Untitled'
+        node.oninput()
+      }
     }
   }
   $('.travel-map')?.enableVisitEditing?.(changed)
@@ -16,7 +38,16 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     $('#contact h1').after(p)
   }
   inline($('.contact-copy'),'contact')
-  const modal=el(document.body,'dialog','','cms-modal')
+  const modal=el(document.body,'div','','cms-modal inline-panel')
+  modal.hidden=true
+  modal.close=()=>{
+    modal.dispatchEvent(new Event('close'))
+    modal.replaceChildren()
+    modal.hidden=true
+  }
+  let trigger
+  document.addEventListener('click',e=>{trigger=e.target.closest('.edit-tools,.degree-open,.cms,.gallery button')},true)
+  window.addEventListener('hashchange',()=>modal.close())
   const names={education:'education entry',photos:'photograph',trips:'trip',days:'day',events:'event',journal:'journal entry',personal:'personal project',professional:'professional project',resume:'résumé'}
   async function upload(file){
     if(file.size>=40*1024*1024)throw Error('Choose a file smaller than 40 MB.')
@@ -110,7 +141,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     const label=trip?.stops?'stop':names[key]
     const degree=key==='education',pdf=key==='resume',photo=key==='photos',event=key==='events'
     const old=!pdf&&list[index],item=old?{...old}:{id:crypto.randomUUID()}
-    modal.replaceChildren()
+    if(!modal.hidden)modal.close()
     const form=el(modal,'form')
     const head=el(form,'div','','cms-row')
     el(head,'h2',(pdf?'Replace ':old?'Edit ':'Add ')+label)
@@ -124,7 +155,13 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       if(type!=='file')input.value=item[name]??(choices?choices[0][0]:'')
       return input
     }
-    if(!pdf)field(degree?'Degree or credential':photo?'Photo title':'Title','title','text',true)
+    const direct=old&&!photo&&!event
+    if(direct)head.querySelector('h2').textContent=label[0].toUpperCase()+label.slice(1)+' settings'
+    if(photo&&old){
+      const thumb=el(form,'img','','editing-photo')
+      thumb.src=item.thumb||item.image||$('.gallery [data-photo="'+index+'"] img')?.src
+    }
+    if(!pdf&&!direct)field(degree?'Degree or credential':photo?'Photo title':'Title','title','text',true)
     if(event||key==='journal'||key==='days'){
       const d=field('Date','date','date',true)
       if(date&&!old)d.value=date
@@ -163,24 +200,24 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     }
     const outingFields=[]
     if(degree){
-      field('School or institution','school','text',true)
+      if(!direct)field('School or institution','school','text',true)
       el(form,'small','Published credentials are public. Redact student IDs, signatures and verification codes before uploading.')
     }else if(photo){
       field('Category','category','text',true,['Landscape','Street','Travel','Portrait'].map(s=>[s,s]))
       field('Caption or camera settings','caption')
       field('Related trip','trip','text',false,[['','None'],...data.trips.map(t=>[t.id,t.title])])
     }else if(!pdf){
-      if(!event)field('Short preview','summary')
+      if(!event&&!direct)field('Short preview','summary')
       if(key==='days'&&trip?.phases){
-        field('Accommodations','accommodations','area')
+        if(!direct)field('Accommodations','accommodations','area')
         field('Arrival mode','mode')
         field('Estimated travel time','duration')
         field('Travel time assumptions','durationNote')
         field('Travel to this stop','arrival','area')
         field('Transport link label','operator')
         field('Transport link','routeUrl','url')
-        field('Getting around','transportation','area')
-        field('Things to do','body','area')
+        if(!direct)field('Getting around','transportation','area')
+        if(!direct)field('Things to do','body','area')
         function addOuting(t={}){
           const box=el(form,'fieldset')
           el(box,'legend','Day trip')
@@ -196,13 +233,17 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
           outingFields.push({box,inputs})
           return box
         }
-        for(const t of item.outings||[])addOuting(t)
-        const more=button(form,'+ Add day trip',()=>more.before(addOuting()))
-      }else field(event?'Details':'Full text','body','area')
-      if(['personal','professional'].includes(key))field('Skills or tools','tags')
+        if(!direct)for(const t of item.outings||[])addOuting(t)
+        if(!direct){const more=button(form,'+ Add day trip',()=>more.before(addOuting()))}
+      }else if(!direct)field(event?'Details':'Full text','body','area')
+      if(!direct&&['personal','professional'].includes(key))field('Skills or tools','tags')
     }
     let file,savePhotos
-    if(key==='days')savePhotos=dayPhotos(form,item,trip)
+    if(key==='days'){
+      const photos=el(form,'div','','media-controls')
+      savePhotos=dayPhotos(photos,item,trip)
+      if(old)head.after(photos)
+    }
     else if(!event){
       file=field(degree?'Credential photo':pdf?'PDF file':'Drop a photo here or choose a file','media','file',pdf||photo&&!old)
       file.accept=pdf?'application/pdf':'image/jpeg,image/png,image/webp'
@@ -229,6 +270,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       e.preventDefault()
       const fields=new FormData(form);fields.delete('media')
       if(event&&old?.visibility==='private'&&fields.get('visibility')==='public'&&!confirm('Make this private event public on your next publish?'))return
+      if(direct)for(const k of ['title','summary','body','accommodations','transportation','tags','school','links','outings'])if(k in old)item[k]=old[k]
       Object.assign(item,Object.fromEntries(fields))
       if(outingFields.length)item.outings=outingFields.filter(o=>o.box.isConnected).map(o=>Object.fromEntries(Object.entries(o.inputs).map(([name,input])=>[name,input.value.trim()])))
       const selected=file?.files[0]
@@ -252,29 +294,152 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
         apply()
       }catch(err){message.textContent=err.message;form.inert=false}
     }
-    modal.showModal()
+    const target=trigger||document.activeElement
+    const section=$('main section:not([hidden])')
+    const anchor=target.closest('.edit-tools,.degree-open,.cms,.gallery button')
+    if(event)$('#timeline .year-grid').before(modal)
+    else if(photo)$('#photography .gallery').before(modal)
+    else if(anchor&&section.contains(anchor))anchor.after(modal)
+    else section.querySelector('h1').after(modal)
+    modal.hidden=false
+    modal.scrollIntoView({block:'start'})
+    form.querySelector('input:not([type=file]),textarea,select')?.focus({preventScroll:true})
+  }
+  const icons={
+    photo:'M3 4H21V20H3Z M3 17L9 11 13 15 16 12 21 17 M16 8a1 1 0 1 0 2 0a1 1 0 1 0-2 0',
+    link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2 M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
+    pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z M9 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+    settings:'M3 6H8M12 6H21M3 18H12M16 18H21M8 4V8H12V4ZM12 16V20H16V16Z',
+    plus:'M4 12H20M12 4V20',remove:'M6 6L18 18M6 18L18 6'
+  }
+  function tool(row,icon,label,run){
+    const b=button(row,label,run)
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.setAttribute('viewBox','0 0 24 24')
+    svg.setAttribute('aria-hidden','true')
+    const path=document.createElementNS(svg.namespaceURI,'path')
+    path.setAttribute('d',icons[icon])
+    svg.append(path)
+    b.prepend(svg)
+    return b
+  }
+  function input(row,record,key,label,type){
+    const field=el(row,'input')
+    field.type=type
+    field.placeholder=label
+    field.ariaLabel=label
+    field.value=record[key]||''
+    field.oninput=()=>{
+      const url=field.value.trim()
+      if(type==='url'&&url&&(!URL.canParse(url)||!/^https?:\/\//i.test(url))){
+        field.setCustomValidity('Enter a full link starting with https:// or http://')
+        return
+      }
+      field.setCustomValidity('')
+      record[key]=field.value
+      changed()
+    }
+    field.onblur=()=>field.reportValidity()
+    return field
+  }
+  function links(parent,bar,post){
+    parent.querySelector(':scope > .story-links')?.remove()
+    const list=el(parent,'div','','edit-list')
+    bar.after(list)
+    function render(link){
+      const row=el(list,'div','','edit-link')
+      const title=input(row,link,'title','Link text','text')
+      input(row,link,'url','https://…','url')
+      tool(row,'remove','Remove',()=>{
+        post.links.splice(post.links.indexOf(link),1)
+        row.remove();changed()
+      })
+      return title
+    }
+    post.links?.forEach(render)
+    tool(bar,'link','Link',()=>{
+      const link={}
+      ;(post.links??=[]).push(link)
+      render(link).focus()
+    })
+  }
+  function story(entry,post,key,settings,trip){
+    const body=entry.querySelector('.project-body')
+    inline(entry.querySelector('.project-title'),'title',post)
+    inline(entry.querySelector('.trip-preview,.project-description'),'summary',post)
+    const plan=body.querySelector('.stop-plan')
+    if(plan)plan.querySelectorAll('p').forEach((p,i)=>inline(p,['accommodations','transportation','body'][i],post))
+    else inline(body.querySelector(':scope > p'),'body',post)
+    if(['professional','personal'].includes(key))inline(body.querySelector('small')||el(body,'small'),'tags',post)
+    const bar=el(body,'div','','cms-row edit-tools')
+    tool(bar,'photo',key==='days'?'Photos':'Photo',settings)
+    tool(bar,'settings','Settings',()=>{settings();const control=modal.querySelector('[name=date]')||modal.querySelector('.cms-row:last-child');control?.scrollIntoView({block:'center'})})
+    links(body,bar,post)
+    if(key!=='days')return
+    body.querySelector('.outings')?.remove()
+    const list=el(body,'div','','edit-list')
+    function outing(t){
+      const box=el(list,'div','','edit-outing')
+      el(box,'small','Day trip')
+      const name=el(box,'strong')
+      inline(name,'title',t)
+      input(box,t,'date','Day trip date','date')
+      inline(el(box,'span'),'status',t)
+      inline(el(box,'p'),'notes',t)
+      input(box,t,'url','Planning link (https://…)','url')
+      tool(box,'remove','Remove day trip',()=>{
+        if(!confirm('Remove this day trip?'))return
+        post.outings.splice(post.outings.indexOf(t),1)
+        box.remove();changed()
+      })
+      return name
+    }
+    post.outings?.forEach(outing)
+    tool(bar,'pin','Day trip',()=>{
+      const t={title:'',notes:'',status:'',date:'',url:''}
+      ;(post.outings??=[]).push(t)
+      outing(t).focus()
+    })
   }
   for(const [key,selector] of Object.entries({journal:'.journal',trips:'.trips',professional:'#professional',personal:'#personal'})){
     const parent=$(selector)
-    const add=button(parent,'+ Add '+names[key],()=>edit(key))
+    const add=tool(parent,'plus','Add '+names[key],()=>edit(key))
     parent.prepend(add)
     parent.querySelectorAll('details').forEach((entry,i)=>{
-      button(entry.querySelector('.project-body'),'Edit or remove',()=>edit(key,i))
+      story(entry,data[key][i],key,()=>edit(key,i))
     })
   }
   document.querySelectorAll('.trip-detail').forEach((panel,i)=>{
     const trip=data.trips[i]
-    const controls=el(panel,'div','','cms-row')
-    panel.querySelector('.days').before(controls)
-    button(controls,'Edit or remove trip',()=>edit('trips',i))
-    button(controls,trip.stops?'+ Add stop':'+ Add day',()=>edit('days',-1,'',trip.days??=[],trip))
+    const card=document.querySelectorAll('#travel>.trips article')[i]
+    const original=card.querySelector('a')
+    const url=original.getAttribute('href')
+    const anchor=el(card,'div','','editable-trip')
+    anchor.append(...original.childNodes)
+    original.remove()
+    const open=el(anchor,'a','Open →','edit-open')
+    open.href=url
+    anchor.querySelector('.project-toggle').remove()
+    inline(anchor.querySelector('.project-title'),'title',trip)
+    inline(anchor.querySelector('.trip-preview'),'summary',trip)
+    inline(panel.querySelector('h1'),'title',trip)
+    const intro=panel.querySelector(':scope > p')||el(panel,'p')
+    panel.querySelector('h1').after(intro)
+    inline(intro,'body',trip)
+    const controls=el(panel,'div','','cms-row edit-tools')
+    intro.after(controls)
+    links(panel,controls,trip)
+    tool(controls,'photo','Cover & settings',()=>edit('trips',i))
+    tool(controls,'plus',trip.stops?'Add stop':'Add day',()=>edit('days',-1,'',trip.days??=[],trip))
     panel.querySelectorAll('details').forEach((entry,j)=>{
-      button(entry.querySelector('.project-body'),trip.stops?'Edit or remove stop':'Edit or remove day',()=>edit('days',j,'',trip.days,trip))
+      const index=trip.days.findIndex(day=>day.id===entry.dataset.dayId)
+      const n=index<0?j:index
+      story(entry,trip.days[n],'days',()=>edit('days',n,'',trip.days,trip),trip)
     })
   })
   const resume=button($('#resume'),'Replace résumé PDF',()=>edit('resume'))
   $('#resume').prepend(resume)
-  const addPhoto=button($('#photography'),'+ Add photograph',()=>edit('photos'))
+  const addPhoto=tool($('#photography'),'photo','Add photograph',()=>edit('photos'))
   $('.filters').before(addPhoto)
   $('.gallery').addEventListener('click',e=>{
     const b=e.target.closest('button')
@@ -283,11 +448,14 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     edit('photos',Number(b.dataset.photo))
   },true)
   const education=$('#education')
-  education.prepend(button(education,'+ Add education',()=>edit('education')))
+  education.prepend(tool(education,'plus','Add education',()=>edit('education')))
   education.querySelectorAll('.degree-open').forEach((tile,i)=>{
+    const caption=tile.closest('figure').querySelector('figcaption')
+    inline(caption.querySelector('.project-title'),'title',data.education[i])
+    inline(caption.querySelector('.project-description'),'school',data.education[i])
     tile.disabled=false
     tile.onclick=()=>edit('education',i)
     el(tile,'span',data.education[i].image?'Edit photo':'+ Upload photo')
   })
-  calendarEditor((index,date)=>edit('events',index,date))
+  calendarEditor((index,date)=>edit('events',index,date),inline)
 }

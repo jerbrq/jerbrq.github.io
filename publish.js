@@ -48,7 +48,9 @@
     for(const post of data[key])renderStory(parent,key,post,compact)
   }
   function travelLeg(parent,from,to,leg,date,phase){
+    if(window.localEditor?.travelBookings?.[leg.id])leg={...leg,...window.localEditor.travelBookings[leg.id]}
     if(!leg.mode)return
+    const duration=leg.duration?(leg.booked?'':'~')+leg.duration:''
     const day=new Date(date+'T12:00')
     const route=from+' → '+to
     const short=name=>({'Cortina d’Ampezzo':'Cortina','Riva del Garda':'Riva','Los Angeles':'LAX'})[name]||name
@@ -57,14 +59,15 @@
     row.type='button'
     row.setAttribute('aria-haspopup','dialog')
     const when=day.toLocaleDateString('en-US',{month:'short',day:'numeric'})
-    row.setAttribute('aria-label',[when,route,leg.mode,leg.duration&&'about '+leg.duration,'Travel details'].filter(Boolean).join(', '))
+    row.setAttribute('aria-label',[when,route,leg.mode,leg.booked?'Booked':null,duration,'Travel details'].filter(Boolean).join(', '))
     add(row,'span',when,'leg-date')
     add(row,'span',short(from)+' → '+short(to),'leg-route')
+    if(leg.booked)add(row,'span','✓','leg-booked').title='Booked'
     const badge=add(row,'span','','leg-mode')
     const vehicles=leg.mode.match(/flight|train|coach|bus|ferry|road/gi)||['road']
     for(const name of vehicles)vehicleIcon(badge,({flight:'plane',coach:'bus',road:'car'})[name.toLowerCase()]||name.toLowerCase())
     add(badge,'span',/^bus and train/i.test(leg.mode)?'Bus + rail':mode)
-    if(leg.duration)add(row,'span','~'+leg.duration,'leg-time')
+    if(leg.duration)add(row,'span',duration,'leg-time')
     row.onclick=()=>{
       const modal=add(document.body,'dialog','','leg-popup')
       modal.setAttribute('aria-labelledby','leg-title')
@@ -74,7 +77,7 @@
       close.onclick=()=>modal.close()
       add(modal,'div',day.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}),'leg-when')
       add(modal,'h2',route).id='leg-title'
-      add(modal,'strong',leg.mode+(leg.duration?'  ·  ~'+leg.duration:'')+(phase?'  ·  Next phase: '+phase:''))
+      add(modal,'strong',(leg.booked?'Booked  ·  ':'')+leg.mode+(duration?'  ·  '+duration:'')+(phase?'  ·  Next phase: '+phase:''))
       if(leg.durationNote)add(modal,'p',leg.durationNote,'duration-note')
       if(leg.arrival)add(modal,'p',leg.arrival)
       if(leg.operator&&/^https:\/\//.test(leg.routeUrl)){
@@ -83,7 +86,7 @@
         link.target='_blank'
         link.rel='noopener noreferrer'
       }
-      add(modal,'small','Suggested route. Confirm schedules and seasonal service before booking.')
+      add(modal,'small',leg.booked?(leg.bookingNote||'Booked'): 'Suggested route. Confirm schedules and seasonal service before booking.')
       modal.onclick=e=>{
         const r=modal.getBoundingClientRect()
         if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()
@@ -144,9 +147,23 @@
     }
     show(0)
   }
+  function showLinks(parent,post){
+    if(!post.links?.length)return
+    const list=add(parent,'div','','story-links')
+    for(const link of post.links){
+      let url
+      try{url=new URL(link.url)}catch{continue}
+      if(!['http:','https:'].includes(url.protocol))continue
+      const a=add(list,'a',(link.title||url.hostname)+' ↗')
+      a.href=url.href
+      a.target='_blank'
+      a.rel='noopener noreferrer'
+    }
+  }
   function renderStory(parent,key,post,compact,planned=false){
       const trip=key==='trips'
       const item=add(parent,trip?'article':'details','','project')
+      if(key==='days')item.dataset.dayId=post.id
       const summary=add(item,trip?'a':'summary')
       if(trip)summary.href='#travel/'+encodeURIComponent(post.id)
       if(post.image||key!=='journal'){
@@ -211,6 +228,7 @@
           cover.src=post.image
           cover.alt=post.title
         }
+        showLinks(panel,post)
         if(post.phases?.length&&post.days?.length)return renderPhases(panel,post)
         const days=add(panel,'div','','trips days')
         if(!post.days?.length)add(days,'p','Day-by-day notes coming soon.')
@@ -260,7 +278,8 @@
           add(block,'h3',label)
           add(block,'p',value||'To plan')
         }
-        if(post.outings?.length){
+      }else add(body,'p',post.body)
+      if(key==='days'&&post.outings?.length){
           const list=add(body,'div','','outings')
           add(list,'h3','Day trips')
           for(const trip of post.outings){
@@ -275,7 +294,7 @@
             const info=add(row,'div','','outing-info')
             info.hidden=true
             add(info,'p',trip.notes)
-            if(/^https:\/\//.test(trip.url)){
+            if(/^https?:\/\/[^/\s]+/i.test(trip.url)&&URL.canParse(trip.url)){
               const a=add(info,'a',new URL(trip.url).hostname.replace(/^www\./,'')+' ↗')
               a.href=trip.url
               a.target='_blank'
@@ -287,8 +306,8 @@
             }
           }
         }
-      }else add(body,'p',post.body)
       if(post.tags)add(body,'small',post.tags)
+      showLinks(body,post)
   }
   function travelMap(){
     const map=add(find('#travel'),'div','','travel-map')

@@ -21,7 +21,7 @@ const calendarEditor=(()=>{
   }
   const toolbar=node(grid.parentElement,'div','','cal-tools')
   grid.before(toolbar)
-  let edit,filter='',month=-1
+  let writeEvent,edit,filter='',month=-1
   function remember(){
     try{sessionStorage.setItem('calendarView',JSON.stringify({month,filter}))}catch{}
   }
@@ -65,13 +65,23 @@ const calendarEditor=(()=>{
       const card=node(dialog,'div','','day-event')
       card.style.setProperty('--event',color)
       node(card,'small',(event.visibility==='private'?'Private · ':'')+name+' · '+timing(event))
-      node(card,'h3',event.title)
-      if(event.location)node(card,'p',event.location)
-      if(event.body)node(card,'p',event.body)
-      if(edit)action(card,'Edit or remove',()=>{dialog.close();edit(events.indexOf(event),date)})
+      if(writeEvent){
+        writeEvent(node(card,'h3'),'title',event)
+        writeEvent(node(card,'p'),'location',event)
+        writeEvent(node(card,'p'),'body',event)
+      }else{
+        node(card,'h3',event.title)
+        if(event.location)node(card,'p',event.location)
+        if(event.body)node(card,'p',event.body)
+      }
+      if(edit)action(card,'Date & settings',()=>{dialog.close();edit(events.indexOf(event),date)})
     }
     if(edit)action(dialog,'+ Add event',()=>{dialog.close();edit(-1,date)})
-    dialog.showModal()
+    if(edit){
+      grid.before(dialog)
+      dialog.open=true
+      dialog.scrollIntoView({block:'nearest'})
+    }else dialog.showModal()
     dialog.scrollTop=0
   }
   for(let m=0;m<12;m++){
@@ -131,8 +141,10 @@ const calendarEditor=(()=>{
     if(state && calendarGroups.some(([name])=>name===state.filter))filter=state.filter
   }catch{}
   view(month)
-  return handler=>{
+  return (handler,inline)=>{
+    writeEvent=inline
     edit=handler
+    dialog.classList.add('event-editor')
     action(toolbar,'+ Add event',()=>edit(-1,'')).className='cal-new'
   }
 })()
