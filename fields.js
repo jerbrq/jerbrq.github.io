@@ -662,7 +662,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     const controls=el(panel,'div','','cms-row edit-tools')
     intro.after(controls)
     links(panel,controls,trip)
-    tool(controls,'photo','Cover & settings',()=>edit('trips',i))
+    tool(controls,'settings','Trip settings',()=>edit('trips',i))
     tool(controls,'plus',trip.stops?'Add stop':'Add day',()=>edit('days',-1,'',trip.days??=[],trip))
     panel.querySelectorAll('details').forEach((entry,j)=>{
       const index=trip.days.findIndex(day=>day.id===entry.dataset.dayId)
@@ -680,14 +680,17 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
   $('.filters').before(addPhoto)
   for(const b of $('.gallery').querySelectorAll('[data-photo]')){
     b.title='Replace photo'
-    el(b,'span','Settings','photo-options')
+    const tile=document.createElement('div')
+    tile.className='edit-photo-tile'
+    b.before(tile)
+    tile.append(b)
+    button(tile,'Settings',()=>edit('photos',Number(b.dataset.photo)))
   }
   $('.gallery').addEventListener('click',e=>{
-    const b=e.target.closest('button')
+    const b=e.target.closest('button[data-photo]')
     if(!b)return
     e.stopPropagation()
     const i=Number(b.dataset.photo)
-    if(e.target.closest('.photo-options'))return edit('photos',i)
     pickPhotos(b,([pic])=>{Object.assign(data.photos[i],pic,{sample:false});apply()})
   },true)
   const education=$('#education')

@@ -23,7 +23,7 @@
       const n=mobile.matches?(remaining[0].ratio>=1.8||(remaining.length%2===1&&remaining[0].ratio>=1.5)?1:2):remaining.length===5?2:3
       const group=remaining.splice(0,n), row=document.createElement('div')
       row.style.gridTemplateColumns=group.map(p=>p.ratio*2+"fr").join(' ')
-      row.append(...group.map(p=>p.button))
+      row.append(...group.map(p=>p.button.closest(".edit-photo-tile")||p.button))
       rows.push(row)
     }
     gallery.replaceChildren(...rows)

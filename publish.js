@@ -185,7 +185,7 @@
       if(key==='days')item.dataset.dayId=post.id
       const summary=add(item,trip?'a':'summary')
       if(trip)summary.href='#travel/'+encodeURIComponent(post.id)
-      if(post.image||post.previewPhoto||key!=='journal'||window.localEditor||location.search==='?editing'){
+      if(post.image||post.previewPhoto||key!=='journal'||window.localEditor||new URLSearchParams(location.search).has('editing')){
         const photo=add(summary,compact?'span':'button','',compact?'trip-photo':'project-photo'+(post.sample?'':' website'))
         if(!compact){
           photo.type='button'

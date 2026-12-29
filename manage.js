@@ -169,7 +169,7 @@
       document.querySelector('main').hidden=true
       const frame=document.createElement('iframe')
       frame.title='Website editor'
-      frame.src='./index.html?editing#desk'
+      frame.src='./index.html?editing&session='+crypto.randomUUID()+'#desk'
       document.body.append(frame)
     }catch(error){clear();status.textContent=error.message;button.disabled=false}
   }
