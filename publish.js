@@ -24,6 +24,23 @@
     }
     for(const post of data[key])renderStory(parent,key,post,compact)
   }
+  function travelLeg(parent,from,to,leg,date,phase){
+    if(!leg.mode)return
+    const wrap=add(parent,'div','','travel-leg')
+    const when=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric'}).format(new Date(date+'T12:00'))
+    const row=add(wrap,'div','','leg-line')
+    add(row,'span',when,'leg-date')
+    add(row,'strong',from+' → '+to)
+    add(row,'span',leg.mode,'leg-mode')
+    if(phase)add(row,'span','Next · '+phase,'leg-next')
+    if(leg.arrival)add(wrap,'p',leg.arrival)
+    if(leg.operator&&/^https:\/\//.test(leg.routeUrl)){
+      const link=add(wrap,'a',leg.operator+' ↗')
+      link.href=leg.routeUrl
+      link.target='_blank'
+      link.rel='noopener noreferrer'
+    }
+  }
   function renderPhases(panel,trip){
     const bar=add(panel,'div','','phase-tabs')
     bar.role='tablist'
@@ -45,7 +62,21 @@
       const fmt=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric'})
       const end=trip.phases[i+1]?.[1]||new Date(Date.parse(days.at(-1)?.endDate||days.at(-1)?.date||start)+86400000).toISOString().slice(0,10)
       add(group,'div',fmt.formatRange(new Date(start+'T12:00'),new Date(end+'T12:00'))+'  ·  '+nights+' nights','phase-range')
-      for(const day of days)renderStory(group,'days',day,true,true)
+      const city=d=>d.title.split(' · ')[0]
+      if(trip.returnLeg)add(group,'small','Suggested routes. Confirm 2027 schedules and seasonal services before booking.','route-note')
+      for(const day of days){
+        const j=trip.days.indexOf(day)
+        travelLeg(group,j?city(trip.days[j-1]):'Los Angeles',city(day),day,j?day.date:start)
+        renderStory(group,'days',day,true,true)
+      }
+      if(days.length){
+        const last=days.at(-1), next=trip.days[trip.days.indexOf(last)+1]
+        if(next){
+          travelLeg(group,city(last),city(next),next,next.date,trip.phases[i+1]?.[0])
+          const go=add(group,'button','Continue to '+trip.phases[i+1][0]+' →','phase-forward')
+          go.onclick=()=>{show(i+1);groups[i+1].tab.focus();bar.scrollIntoView({block:'start'})}
+        }else if(trip.returnLeg)travelLeg(group,city(last),'Los Angeles',trip.returnLeg,trip.returnLeg.date)
+      }
       tab.onclick=()=>show(i)
       tab.onkeydown=e=>{
         const n=trip.phases.length
@@ -174,7 +205,7 @@
       }
       if(planned){
         const plan=add(body,'div','','stop-plan')
-        for(const [label,value] of [['Accommodations',post.accommodations||'No lodging added yet.'],['Transportation',post.transportation],['Things to do',post.body]]){
+        for(const [label,value] of [['Accommodations',post.accommodations||'No lodging added yet.'],[post.mode?'Getting around':'Transportation',post.transportation],['Things to do',post.body]]){
           const block=add(plan,'div')
           add(block,'h3',label)
           add(block,'p',value||'To plan')

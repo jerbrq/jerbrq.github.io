@@ -172,7 +172,11 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       if(!event)field('Short preview','summary')
       if(key==='days'&&trip?.phases){
         field('Accommodations','accommodations','area')
-        field('Transportation','transportation','area')
+        field('Arrival mode','mode')
+        field('Travel to this stop','arrival','area')
+        field('Transport link label','operator')
+        field('Transport link','routeUrl','url')
+        field('Getting around','transportation','area')
         field('Things to do','body','area')
       }else field(event?'Details':'Full text','body','area')
       if(['personal','professional'].includes(key))field('Skills or tools','tags')

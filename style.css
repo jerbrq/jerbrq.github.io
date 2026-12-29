@@ -401,3 +401,17 @@ html:has(.diploma-view[open]){overflow:hidden}
  .phase-tabs small{font-size:10px}
 }
 @media(max-width:460px){.phase-tabs{grid-template-columns:1fr 1fr}.phase-tabs button{font-size:14px}}
+
+.travel-leg{border-left:2px solid #b467405c;margin:5px 0 5px clamp(12px,4vw,34px);padding:4px 12px 4px 18px;position:relative;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.travel-leg:before{content:'';position:absolute;left:-5px;top:12px;width:8px;height:8px;border-radius:50%;background:#ba5624}
+.leg-line{display:flex;align-items:baseline;gap:3px 12px;flex-wrap:wrap}
+.leg-date,.leg-mode,.travel-leg a,.phase-forward,.leg-next{color:#a64317;font-weight:600}
+.night :is(.leg-date,.leg-mode,.travel-leg a,.phase-forward,.leg-next){color:#ffad7b}
+.leg-line strong{font-size:16px}
+.leg-next{margin-left:auto}
+.travel-leg p{max-width:78ch}
+.travel-leg a{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.phase-forward{background:none;border:0;font-size:15px;cursor:pointer;justify-self:end;padding:10px}
+.phase-tabs{scroll-margin-top:20px}
+.route-note{opacity:.8}
+@media(max-width:550px){.leg-mode{flex-basis:100%}.travel-leg{padding-left:12px;padding-right:0}.leg-next{margin-left:0}}
