@@ -24,7 +24,46 @@
     }
     for(const post of data[key])renderStory(parent,key,post,compact)
   }
-  function renderStory(parent,key,post,compact){
+  function renderPhases(panel,trip){
+    const bar=add(panel,'div','','phase-tabs')
+    bar.role='tablist'
+    bar.setAttribute('aria-label','Trip phases')
+    const groups=trip.phases.map(([name,start],i)=>{
+      const tab=add(bar,'button')
+      tab.type='button'
+      tab.role='tab'
+      tab.id='phase-'+trip.id+'-'+i
+      add(tab,'small','Phase '+(i+1))
+      add(tab,'span',name)
+      const group=add(panel,'div','','trips days phase-days')
+      group.role='tabpanel'
+      group.id=tab.id+'-panel'
+      tab.setAttribute('aria-controls',group.id)
+      group.setAttribute('aria-labelledby',tab.id)
+      const days=trip.days.filter(d=>(!i||d.date>=start)&&(!trip.phases[i+1]||d.date<trip.phases[i+1][1]))
+      const nights=days.reduce((n,d)=>n+1+(Date.parse(d.endDate||d.date)-Date.parse(d.date))/86400000,0)
+      const fmt=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric'})
+      const end=trip.phases[i+1]?.[1]||new Date(Date.parse(days.at(-1)?.endDate||days.at(-1)?.date||start)+86400000).toISOString().slice(0,10)
+      add(group,'div',fmt.formatRange(new Date(start+'T12:00'),new Date(end+'T12:00'))+'  ·  '+nights+' nights','phase-range')
+      for(const day of days)renderStory(group,'days',day,true,true)
+      tab.onclick=()=>show(i)
+      tab.onkeydown=e=>{
+        const n=trip.phases.length
+        const next={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key]
+        if(next!==undefined){e.preventDefault();show(next);groups[next].tab.focus()}
+      }
+      return {tab,group}
+    })
+    function show(active){
+      groups.forEach(({tab,group},i)=>{
+        tab.setAttribute('aria-selected',String(i===active))
+        tab.tabIndex=i===active?0:-1
+        group.hidden=i!==active
+      })
+    }
+    show(0)
+  }
+  function renderStory(parent,key,post,compact,planned=false){
       const trip=key==='trips'
       const item=add(parent,trip?'article':'details','','project')
       const summary=add(item,trip?'a':'summary')
@@ -91,6 +130,7 @@
           cover.src=post.image
           cover.alt=post.title
         }
+        if(post.phases?.length&&post.days?.length)return renderPhases(panel,post)
         const days=add(panel,'div','','trips days')
         if(!post.days?.length)add(days,'p','Day-by-day notes coming soon.')
         else for(const day of post.days)renderStory(days,'days',day,true)
@@ -132,7 +172,14 @@
           night.src=post.darkImage
         }
       }
-      add(body,'p',post.body)
+      if(planned){
+        const plan=add(body,'div','','stop-plan')
+        for(const [label,value] of [['Accommodations',post.accommodations||'No lodging added yet.'],['Transportation',post.transportation],['Things to do',post.body]]){
+          const block=add(plan,'div')
+          add(block,'h3',label)
+          add(block,'p',value||'To plan')
+        }
+      }else add(body,'p',post.body)
       if(post.tags)add(body,'small',post.tags)
   }
   function travelMap(){

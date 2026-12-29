@@ -157,11 +157,11 @@ window.siteContent = {
     },
     {
       "id": "plan-2027-04-20",
-      "date": "2027-04-20",
+      "date": "2027-04-19",
       "title": "Europe Sabbatical",
       "category": "Travel",
       "body": "",
-      "endDate": "2027-06-29"
+      "endDate": "2027-06-30"
     },
     {
       "id": "off-work-2027-04-23",
@@ -611,226 +611,270 @@ window.siteContent = {
       "flagGrid": true,
       "days": [
         {
-          "id": "europe-04-19",
-          "date": "2027-04-19",
-          "endDate": "2027-04-21",
+          "id": "europe-04-20",
+          "date": "2027-04-20",
+          "endDate": "2027-04-22",
           "title": "Porto · Portugal",
-          "summary": "Arrival from Los Angeles.",
-          "body": "Spend April 20 in Porto and take a day trip to the Douro Valley on April 21.",
-          "flag": "uploads/187f44dc-4424-4ac7-b280-b6d92ebe6a16.jpg"
+          "summary": "3 nights · Check out Apr 23",
+          "body": "Explore Porto on April 21 and take a Douro Valley day trip April 22.",
+          "flag": "uploads/187f44dc-4424-4ac7-b280-b6d92ebe6a16.jpg",
+          "accommodations": "",
+          "transportation": "Fly from LAX on April 19 and arrive in Porto April 20."
         },
         {
-          "id": "europe-04-22",
-          "date": "2027-04-22",
-          "endDate": "2027-04-25",
+          "id": "europe-04-23",
+          "date": "2027-04-23",
+          "endDate": "2027-04-26",
           "title": "Lisbon · Portugal",
-          "summary": "Train from Porto and a day trip to Sintra.",
-          "body": "Explore Lisbon on April 23 and 25, with April 24 set aside for Sintra.",
-          "flag": "uploads/187f44dc-4424-4ac7-b280-b6d92ebe6a16.jpg"
+          "summary": "4 nights · Check out Apr 27",
+          "body": "Visit Sintra April 24 and keep April 25–26 for Lisbon.",
+          "flag": "uploads/187f44dc-4424-4ac7-b280-b6d92ebe6a16.jpg",
+          "accommodations": "",
+          "transportation": "Train from Porto."
         },
         {
-          "id": "europe-04-26",
-          "date": "2027-04-26",
-          "endDate": "2027-04-29",
+          "id": "europe-04-27",
+          "date": "2027-04-27",
+          "endDate": "2027-04-30",
           "title": "Seville · Spain",
-          "summary": "The first Spanish stop, with a day in Ronda.",
-          "body": "Travel from Lisbon on April 26. Spend April 27 and 29 in Seville and visit Ronda on April 28.",
-          "flag": "uploads/3d6d3999-7a70-4279-8285-e6c5f939d188.jpg"
+          "summary": "4 nights · Check out May 1",
+          "body": "Day trip to Ronda April 28, then two full days in Seville.",
+          "flag": "uploads/3d6d3999-7a70-4279-8285-e6c5f939d188.jpg",
+          "accommodations": "",
+          "transportation": "Take the daytime bus from Lisbon."
         },
         {
-          "id": "europe-04-30",
-          "date": "2027-04-30",
+          "id": "europe-05-01",
+          "date": "2027-05-01",
           "endDate": "2027-05-01",
           "title": "Córdoba · Spain",
-          "summary": "Two nights in Córdoba.",
-          "body": "Travel from Seville on April 30 and spend May 1 in Córdoba before the train to Barcelona.",
-          "flag": "uploads/3d6d3999-7a70-4279-8285-e6c5f939d188.jpg"
+          "summary": "1 night · Check out May 2",
+          "body": "Visit the Mezquita and walk across the Roman Bridge at sunset.",
+          "flag": "uploads/3d6d3999-7a70-4279-8285-e6c5f939d188.jpg",
+          "accommodations": "",
+          "transportation": "Morning train from Seville."
         },
         {
           "id": "europe-05-02",
           "date": "2027-05-02",
           "endDate": "2027-05-05",
           "title": "Barcelona · Spain",
-          "summary": "Four nights in Barcelona before heading to Italy.",
-          "body": "Take the train from Córdoba on May 2. Spend May 3 through 5 in Barcelona before leaving for Florence on May 6.",
-          "flag": "uploads/3d6d3999-7a70-4279-8285-e6c5f939d188.jpg"
+          "summary": "4 nights · Check out May 6",
+          "body": "Three full days in Barcelona before flying to Florence.",
+          "flag": "uploads/3d6d3999-7a70-4279-8285-e6c5f939d188.jpg",
+          "accommodations": "",
+          "transportation": "Train from Córdoba."
         },
         {
           "id": "europe-05-06",
           "date": "2027-05-06",
           "endDate": "2027-05-09",
           "title": "Florence · Italy",
-          "summary": "Four nights in Florence, including a Cinque Terre day trip.",
-          "body": "Arrive from Barcelona on May 6. Set aside one of the next three days for a guided tour of Cinque Terre and spend the other two exploring Florence.",
-          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg"
+          "summary": "4 nights · Check out May 10",
+          "body": "Plan a guided Cinque Terre day trip May 8, returning to Florence that evening.",
+          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg",
+          "accommodations": "",
+          "transportation": "Fly from Barcelona."
         },
         {
-          "id": "europe-05-12",
+          "id": "europe-05-10",
           "date": "2027-05-10",
           "endDate": "2027-05-13",
           "title": "Rome · Italy",
-          "summary": "Rome and a day trip to Vatican City.",
-          "body": "Take the train from Florence on May 10. Spend the next three days exploring Rome, including a day trip to Vatican City.",
-          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg"
+          "summary": "4 nights · Check out May 14",
+          "body": "Visit Vatican City May 12 and leave May 13 open for Rome.",
+          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg",
+          "accommodations": "",
+          "transportation": "Train from Florence."
         },
         {
-          "id": "europe-05-16",
+          "id": "europe-05-14",
           "date": "2027-05-14",
           "endDate": "2027-05-16",
-          "title": "Naples · Italy",
-          "summary": "Three nights in Naples, including a day trip to Pompeii.",
-          "body": "Take the train south from Rome on May 14. Spend May 15 exploring Naples and visit Pompeii on May 16 before heading to the coast.",
-          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg"
+          "title": "Sorrento · Italy",
+          "summary": "3 nights · Check out May 17",
+          "body": "Take a day trip to Capri May 15 and spend May 16 in Sorrento.",
+          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg",
+          "accommodations": "",
+          "transportation": "Train via Naples."
         },
         {
           "id": "europe-05-17",
           "date": "2027-05-17",
           "endDate": "2027-05-18",
-          "title": "Sorrento · Italy",
-          "summary": "Two days on the Sorrento Peninsula.",
-          "body": "Travel from Naples to Sorrento on May 17. Keep May 18 open to explore Sorrento before continuing to Positano.",
-          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg"
+          "title": "Positano · Italy",
+          "summary": "2 nights · Check out May 19",
+          "body": "Choose the Path of the Gods or Amalfi and Ravello on May 18.",
+          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg",
+          "accommodations": "",
+          "transportation": "Ferry from Sorrento."
         },
         {
           "id": "europe-05-19",
           "date": "2027-05-19",
           "endDate": "2027-05-20",
-          "title": "Positano · Italy",
-          "summary": "Two days on the Amalfi Coast.",
-          "body": "Head from Sorrento to Positano on May 19. Spend May 20 in Positano and allow time to return to Naples for the May 21 flight to Split.",
-          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg"
+          "title": "Naples · Italy",
+          "summary": "2 nights · Check out May 21",
+          "body": "Visit Pompeii May 20.",
+          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg",
+          "accommodations": "",
+          "transportation": "Travel from Positano by ferry if available."
         },
         {
           "id": "europe-05-21",
           "date": "2027-05-21",
-          "endDate": "2027-05-22",
+          "endDate": "2027-05-23",
           "title": "Split · Croatia",
-          "summary": "The first two nights on the Croatian coast.",
-          "body": "Fly from Naples on May 21 and spend May 22 in Split.",
-          "flag": "uploads/010e5540-d5c8-4cd2-a25a-ab404183b663.jpg"
+          "summary": "3 nights · Check out May 24",
+          "body": "Explore the old town May 22. Keep May 23 open for Hvar or a rest day.",
+          "flag": "uploads/010e5540-d5c8-4cd2-a25a-ab404183b663.jpg",
+          "accommodations": "",
+          "transportation": "Fly from Naples."
         },
         {
-          "id": "europe-05-23",
-          "date": "2027-05-23",
-          "endDate": "2027-05-25",
+          "id": "europe-05-24",
+          "date": "2027-05-24",
+          "endDate": "2027-05-26",
           "title": "Dubrovnik · Croatia",
-          "summary": "Three nights on the Adriatic.",
-          "body": "Travel from Split and spend May 24 and 25 in Dubrovnik before flying north.",
-          "flag": "uploads/010e5540-d5c8-4cd2-a25a-ab404183b663.jpg"
+          "summary": "3 nights · Check out May 27",
+          "body": "Walk the city walls May 25. Choose Lokrum, kayaking or a beach day May 26.",
+          "flag": "uploads/010e5540-d5c8-4cd2-a25a-ab404183b663.jpg",
+          "accommodations": "",
+          "transportation": "Bus from Split."
         },
         {
-          "id": "europe-05-26",
-          "date": "2027-05-26",
+          "id": "europe-05-27",
+          "date": "2027-05-27",
           "endDate": "2027-05-30",
           "title": "Amsterdam · Netherlands",
-          "summary": "Five nights in Amsterdam.",
-          "body": "Fly from Dubrovnik to Amsterdam on May 26. Stay in Amsterdam through Sunday, May 30, before heading to Belgium.",
-          "flag": "uploads/99d17979-b467-4fef-89bd-bf811548e5bf.jpg"
+          "summary": "4 nights · Check out May 31",
+          "body": "Take an optional Utrecht day trip May 29 and leave time for cafés and canal walks.",
+          "flag": "uploads/99d17979-b467-4fef-89bd-bf811548e5bf.jpg",
+          "accommodations": "",
+          "transportation": "Fly from Dubrovnik."
         },
         {
           "id": "europe-05-31",
           "date": "2027-05-31",
           "endDate": "2027-06-02",
-          "title": "Brussels · Belgium",
-          "summary": "A short stay in Brussels between Amsterdam and Paris.",
-          "body": "Travel from Amsterdam to Brussels on May 31. Spend June 1 and 2 in the city before continuing to France.",
-          "flag": "uploads/8ecbc69e-46ae-4c90-81fa-5c1d3ec244fe.jpg"
+          "title": "Ghent · Belgium",
+          "summary": "3 nights · Check out Jun 3",
+          "body": "Keep June 1 for Ghent and June 2 for an optional trip to Bruges.",
+          "flag": "uploads/8ecbc69e-46ae-4c90-81fa-5c1d3ec244fe.jpg",
+          "accommodations": "",
+          "transportation": "Train from Amsterdam."
         },
         {
           "id": "europe-06-03",
           "date": "2027-06-03",
           "endDate": "2027-06-08",
           "title": "Paris · France",
-          "summary": "Paris for six nights before the Swiss Alps.",
-          "body": "Head to Paris from Brussels on June 3. Keep June 4 through 8 for Paris, then leave for Interlaken the next morning.",
-          "flag": "uploads/54348fba-1af5-4af6-985e-8d83b04827aa.jpg"
+          "summary": "6 nights · Check out Jun 9",
+          "body": "Spend five full days exploring cafés, markets and neighborhood bistros. Giverny is optional on June 7.",
+          "flag": "uploads/54348fba-1af5-4af6-985e-8d83b04827aa.jpg",
+          "accommodations": "",
+          "transportation": "Train from Ghent."
         },
         {
           "id": "europe-06-09",
           "date": "2027-06-09",
-          "endDate": "2027-06-09",
-          "title": "Interlaken · Switzerland",
-          "summary": "Arrival in Switzerland.",
-          "body": "Travel from Paris on June 9 before continuing into the Lauterbrunnen Valley.",
-          "flag": "uploads/c053e861-1b32-48d0-9dbd-172a4bb20f9e.jpg"
-        },
-        {
-          "id": "europe-06-10",
-          "date": "2027-06-10",
-          "endDate": "2027-06-11",
-          "title": "Lauterbrunnen · Switzerland",
-          "summary": "Two days in the valley.",
-          "body": "Spend June 10 and 11 in Lauterbrunnen before heading up to Mürren.",
-          "flag": "uploads/c053e861-1b32-48d0-9dbd-172a4bb20f9e.jpg"
-        },
-        {
-          "id": "europe-06-12",
-          "date": "2027-06-12",
-          "endDate": "2027-06-12",
+          "endDate": "2027-06-13",
           "title": "Mürren · Switzerland",
-          "summary": "A stop above the valley.",
-          "body": "Spend June 12 in Mürren and leave for Zermatt the following morning.",
-          "flag": "uploads/c053e861-1b32-48d0-9dbd-172a4bb20f9e.jpg"
+          "summary": "5 nights · Check out Jun 14",
+          "body": "Aim for the guided via ferrata June 10, Grindelwald June 11, Lauterbrunnen and Wengen June 12 and Schilthorn June 13. Swap days for weather.",
+          "flag": "uploads/c053e861-1b32-48d0-9dbd-172a4bb20f9e.jpg",
+          "accommodations": "",
+          "transportation": "Travel via Interlaken and Lauterbrunnen."
         },
         {
-          "id": "europe-06-13",
-          "date": "2027-06-13",
-          "endDate": "2027-06-15",
+          "id": "europe-06-14",
+          "date": "2027-06-14",
+          "endDate": "2027-06-16",
           "title": "Zermatt · Switzerland",
-          "summary": "The last three nights in Switzerland.",
-          "body": "Travel from Mürren on June 13. Keep June 14 and 15 for Zermatt before crossing into Italy.",
-          "flag": "uploads/c053e861-1b32-48d0-9dbd-172a4bb20f9e.jpg"
+          "summary": "3 nights · Check out Jun 17",
+          "body": "Prioritize Gornergrat on the clearest day for Matterhorn views. Check trail conditions before heading to Riffelsee.",
+          "flag": "uploads/c053e861-1b32-48d0-9dbd-172a4bb20f9e.jpg",
+          "accommodations": "",
+          "transportation": "Take the train from Mürren via Lauterbrunnen."
         },
         {
-          "id": "europe-06-16",
-          "date": "2027-06-16",
-          "endDate": "2027-06-19",
+          "id": "europe-06-17",
+          "date": "2027-06-17",
+          "endDate": "2027-06-17",
           "title": "Milan · Italy",
-          "summary": "Back into Italy for Milan and two days on Lake Como.",
-          "body": "Leave Zermatt for Milan on June 16. Spend June 17 in the city, then make day trips to Lake Como on June 18 and 19.",
-          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg"
+          "summary": "1 night · Check out Jun 18",
+          "body": "Visit the Duomo and spend the evening in Navigli.",
+          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg",
+          "accommodations": "",
+          "transportation": "Train from Zermatt."
+        },
+        {
+          "id": "europe-06-18",
+          "date": "2027-06-18",
+          "endDate": "2027-06-19",
+          "title": "Riva del Garda · Italy",
+          "summary": "2 nights · Check out Jun 20",
+          "body": "Visit Limone on June 19 and add Malcesine if the ferry times work.",
+          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg",
+          "accommodations": "",
+          "transportation": "Train via Verona to Rovereto, then bus to Riva."
         },
         {
           "id": "europe-06-20",
           "date": "2027-06-20",
-          "endDate": "2027-06-21",
-          "title": "Ortisei · Italy",
-          "summary": "Two days in the Dolomites.",
-          "body": "Arrive after the Lake Como excursions and spend June 20 and 21 in Ortisei.",
-          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg"
-        },
-        {
-          "id": "europe-06-22",
-          "date": "2027-06-22",
           "endDate": "2027-06-22",
-          "title": "Selva · Italy",
-          "summary": "A day in Val Gardena.",
-          "body": "Visit Selva on June 22 before the transfer from Ortisei to Cortina.",
-          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg"
+          "title": "Ortisei · Italy",
+          "summary": "3 nights · Check out Jun 23",
+          "body": "Meet up with family if confirmed. Plan Seceda June 21 and Alpe di Siusi June 22.",
+          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg",
+          "accommodations": "",
+          "transportation": "Travel by bus and train via Bolzano."
         },
         {
           "id": "europe-06-23",
           "date": "2027-06-23",
           "endDate": "2027-06-26",
           "title": "Cortina d’Ampezzo · Italy",
-          "summary": "Four nights in the eastern Dolomites.",
-          "body": "Travel from Ortisei on June 23 and spend June 24–26 in Cortina.",
-          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg"
+          "summary": "4 nights · Check out Jun 27",
+          "body": "Aim for Tre Cime June 24, Lago di Sorapis June 25 and Cinque Torri with Passo Giau June 26, subject to trail access.",
+          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg",
+          "accommodations": "",
+          "transportation": "Transfer from Ortisei June 23. Confirm transport once family plans are settled."
         },
         {
           "id": "europe-06-27",
           "date": "2027-06-27",
-          "endDate": "2027-06-30",
+          "endDate": "2027-06-29",
           "title": "Venice · Italy",
-          "summary": "The last stop before flying home to Los Angeles.",
-          "body": "Leave Cortina for Venice on June 27. June 28 is set aside for Venice, with June 29 still open. Fly from Venice to Los Angeles on June 30.",
-          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg"
+          "summary": "3 nights · Check out Jun 30",
+          "body": "Explore Venice June 28 and visit Burano and Murano June 29.",
+          "flag": "uploads/a2f0c9ac-6813-4398-b718-204468c3b5b6.jpg",
+          "accommodations": "",
+          "transportation": "Travel from Cortina June 27. Fly VCE to LAX June 30."
         }
       ],
       "title": "Europe Sabbatical",
-      "summary": "70 Days off of work, 9 countries in Europe.",
-      "body": "",
-      "sample": false
+      "summary": "April 19 – June 30, 2027 · 71 nights · 22 stops",
+      "body": "April 19 – June 30, 2027   ·   71 nights   ·   22 stops",
+      "sample": false,
+      "phases": [
+        [
+          "Portugal & Spain",
+          "2027-04-19"
+        ],
+        [
+          "Italy & Croatia",
+          "2027-05-06"
+        ],
+        [
+          "City & Slow",
+          "2027-05-27"
+        ],
+        [
+          "Alps & Dolomites",
+          "2027-06-09"
+        ]
+      ]
     },
     {
       "id": "trips3",

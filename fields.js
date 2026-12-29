@@ -170,7 +170,11 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       field('Related trip','trip','text',false,[['','None'],...data.trips.map(t=>[t.id,t.title])])
     }else if(!pdf){
       if(!event)field('Short preview','summary')
-      field(event?'Details':'Full text','body','area')
+      if(key==='days'&&trip?.phases){
+        field('Accommodations','accommodations','area')
+        field('Transportation','transportation','area')
+        field('Things to do','body','area')
+      }else field(event?'Details':'Full text','body','area')
       if(['personal','professional'].includes(key))field('Skills or tools','tags')
     }
     let file,savePhotos
