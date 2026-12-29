@@ -160,28 +160,47 @@
       a.rel='noopener noreferrer'
     }
   }
+  function storyText(parent,post,key,fallback=''){
+    const text=post[key]||''
+    const entries=(post.inserts||[]).filter(p=>p.field===key).sort((a,b)=>a.offset-b.offset)
+    if(!entries.length)return add(parent,'p',text||fallback)
+    const wrap=add(parent,'div','','inserted-text')
+    let start=0
+    for(const pic of entries){
+      if(pic.offset>start)add(wrap,'p',text.slice(start,pic.offset))
+      const b=add(wrap,'button','','inserted-photo')
+      b.type='button'
+      const img=add(b,'img')
+      img.loading='lazy'
+      img.src=pic.thumb||pic.image
+      img.alt=post.title||'View photo'
+      b.onclick=()=>openImage(img,pic.image,img.alt)
+      start=pic.offset
+    }
+    if(start<text.length)add(wrap,'p',text.slice(start))
+  }
   function renderStory(parent,key,post,compact,planned=false){
       const trip=key==='trips'
       const item=add(parent,trip?'article':'details','','project')
       if(key==='days')item.dataset.dayId=post.id
       const summary=add(item,trip?'a':'summary')
       if(trip)summary.href='#travel/'+encodeURIComponent(post.id)
-      if(post.image||key!=='journal'){
+      if(post.image||post.previewPhoto||key!=='journal'||window.localEditor||location.search==='?editing'){
         const photo=add(summary,compact?'span':'button','',compact?'trip-photo':'project-photo'+(post.sample?'':' website'))
         if(!compact){
           photo.type='button'
           photo.ariaLabel='Enlarge image for '+post.title
           const thumb=add(photo,'img')
-          thumb.src=post.thumb||post.image||blank
+          thumb.src=post.previewPhoto?.thumb||post.previewPhoto?.image||post.thumb||post.image||blank
           photo.onclick=e=>{
             e.preventDefault()
             e.stopPropagation()
-            openImage(thumb,projectImage(post),post.title)
+            openImage(thumb,post.previewPhoto?.image||projectImage(post),post.title)
           }
         }else{
           const chosen=trip&&post.days?.find(day=>day.id===post.previewDay&&day.image)
-          const preview=chosen||(post.image?post:!post.flagGrid&&post.days?.find(day=>day.image))
-          const index=chosen||key==='days'?post.previewIndex:preview?.previewIndex
+          const preview=post.previewPhoto||chosen||(post.image?post:!post.flagGrid&&post.days?.find(day=>day.image))
+          const index=post.previewPhoto?0:chosen||key==='days'?post.previewIndex:preview?.previewIndex
           const flag=post.flag||post.days?.[0]?.flag
           if(trip&&post.flagGrid&&!preview){
             photo.classList.add('flag-grid')
@@ -262,6 +281,7 @@
       }
       if(post.darkImage){
         for(const image of item.querySelectorAll('img')){
+          if(post.previewPhoto&&image.closest('summary'))continue
           const stack=document.createElement('span')
           stack.className='project-shots'
           image.replaceWith(stack)
@@ -276,9 +296,9 @@
         for(const [label,value] of [['Accommodations',post.accommodations||'No lodging added yet.'],[post.mode?'Getting around':'Transportation',post.transportation],['Things to do',post.body]]){
           const block=add(plan,'div')
           add(block,'h3',label)
-          add(block,'p',value||'To plan')
+          storyText(block,post,['accommodations','transportation','body'][plan.children.length-1],value||'To plan')
         }
-      }else add(body,'p',post.body)
+      }else storyText(body,post,'body')
       if(key==='days'&&post.outings?.length){
           const list=add(body,'div','','outings')
           add(list,'h3','Day trips')
@@ -293,7 +313,7 @@
             add(button,'span',trip.status,'outing-status')
             const info=add(row,'div','','outing-info')
             info.hidden=true
-            add(info,'p',trip.notes)
+            storyText(info,trip,'notes')
             if(/^https?:\/\/[^/\s]+/i.test(trip.url)&&URL.canParse(trip.url)){
               const a=add(info,'a',new URL(trip.url).hostname.replace(/^www\./,'')+' ↗')
               a.href=trip.url

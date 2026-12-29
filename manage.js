@@ -57,9 +57,13 @@
     fileSha=result.content.sha
     privateBase=structuredClone(privateDraft)
   }
+  function mediaItems(data){
+    const records=['photos','trips','personal','professional','journal','education'].flatMap(key=>data[key].flatMap(item=>[item,...(item.days||[])]))
+    return records.flatMap(item=>[item,item.previewPhoto,...(item.inserts||[]),...(item.outings||[]).flatMap(t=>t.inserts||[])].filter(Boolean))
+  }
   function paths(data){
     const files=new Set()
-    for(const name of [data.resume,...['photos','trips','personal','professional','journal','education'].flatMap(k=>data[k].flatMap(x=>[x.image,x.thumb,x.darkImage,...(x.days||[]).flatMap(day=>[day.flag,day.image,day.thumb,...(day.extras||[]),...(day.extraThumbs||[])])]))]){
+    for(const name of [data.resume,...mediaItems(data).flatMap(item=>[item.flag,item.image,item.thumb,item.darkImage,...(item.extras||[]),...(item.extraThumbs||[])])]){
       if(!name)continue
       if(!/^uploads\/[a-f0-9-]{36}\.(jpg|pdf)$/.test(name))throw Error('Unexpected media path.')
       files.add(name)
@@ -72,7 +76,7 @@
   }
   function read(){
     const view=structuredClone(draft)
-    for(const key of ['photos','trips','personal','professional','journal','education'])for(const item of view[key].flatMap(entry=>[entry,...(entry.days||[])])){
+    for(const item of mediaItems(view)){
       for(const field of ['extras','extraThumbs'])if(item[field])item[field]=item[field].map(path=>media.get(path)?.url||path)
       for(const field of ['image','thumb'])if(media.has(item[field]))item[field]=media.get(item[field]).url
     }

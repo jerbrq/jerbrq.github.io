@@ -80,33 +80,51 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     file.multiple=true
     file.accept='image/jpeg,image/png,image/webp'
     file.ariaLabel='Add photos'
-    el(form,'small','Add one or more photos. Choose a preview for this card. Trip preview appears on the Travel page.')
-    const grid=el(form,'div','','photo-choices')
+    file.hidden=true
+    let selected=primary
+    const add=tool(form,'plus','Add photos',()=>file.click())
+    const grid=el(form,'div','','photo-strip')
+    const actions=el(form,'div','','photo-actions')
+    const label=trip.stops?'Stop':'Day'
     function render(){
       grid.replaceChildren()
+      actions.replaceChildren()
       pictures.forEach((pic,i)=>{
-        const tile=el(grid,'div')
+        const tile=el(grid,'button')
+        tile.type='button'
+        tile.setAttribute('aria-pressed',String(selected===pic))
         const img=el(tile,'img')
         img.src=pic.thumb
         img.alt=pic.file?.name||'Photo '+(i+1)
-        function choice(label,active,select){
-          const b=button(tile,label,()=>{select();render()},active?'accent':'')
-          b.setAttribute('aria-pressed',String(active))
-        }
-        choice(trip.stops?'Stop preview':'Day preview',primary===pic,()=>primary=pic)
-        choice('Trip preview',cover===pic,()=>cover=pic)
-        button(tile,'Remove',()=>{
-          pictures.splice(i,1)
-          if(primary===pic)primary=pictures[0]
-          if(cover===pic)cover=pictures[0]
-          if(pic.file)URL.revokeObjectURL(pic.thumb)
-          render()
-        })
+        const badges=[primary===pic&&label,cover===pic&&'Trip'].filter(Boolean)
+        if(badges.length)el(tile,'span',badges.join(' + '))
+        tile.onclick=()=>{selected=pic;render();grid.children[i].focus({preventScroll:true})}
+      })
+      if(!selected){
+        el(actions,'small','Choose one or more photos from your device.')
+        return
+      }
+      function choice(title,active,select){
+        const b=button(actions,active?'✓ '+title:title,()=>{select();render()},active?'accent':'')
+        b.setAttribute('aria-pressed',String(active))
+      }
+      choice(label+' preview',selected===primary,()=>primary=selected)
+      choice('Trip preview',selected===cover,()=>cover=selected)
+      button(actions,'Remove',()=>{
+        const i=pictures.indexOf(selected)
+        pictures.splice(i,1)
+        if(primary===selected)primary=pictures[0]
+        if(cover===selected)cover=pictures[0]
+        if(selected.file)URL.revokeObjectURL(selected.thumb)
+        selected=pictures[Math.min(i,pictures.length-1)]
+        render()
       })
     }
     file.onchange=()=>{
+      const start=pictures.length
       for(const f of file.files)pictures.push({file:f,thumb:URL.createObjectURL(f)})
       primary??=pictures[0]
+      selected=pictures[start]||selected
       file.value=''
       render()
     }
@@ -136,6 +154,197 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
         delete trip.previewIndex
       }
     }
+  }
+  function pickPhotos(target,commit,multiple=false){
+    const picker=document.createElement('input')
+    picker.type='file'
+    picker.accept='image/jpeg,image/png,image/webp'
+    picker.multiple=multiple
+    picker.onchange=async()=>{
+      if(!picker.files.length)return
+      const status=el(document.body,'div','Adding photos…','photo-progress')
+      status.role='status'
+      const results=[]
+      document.body.inert=true
+      try{
+        for(const file of picker.files){
+          if(!file.type.startsWith('image/'))throw Error('Choose a photo.')
+          const result=await upload(file)
+          results.push(result)
+        }
+        commit(results)
+      }catch(error){
+        status.textContent=error.message
+        setTimeout(()=>status.remove(),4500)
+        return
+      }finally{document.body.inert=false}
+      status.remove()
+    }
+    picker.click()
+  }
+  function replaceOnClick(node,commit){
+    node.classList.add('replace-photo')
+    node.title='Choose a new photo'
+    node.setAttribute('aria-label',node.title)
+    node.tabIndex=0
+    node.setAttribute('role','button')
+    node.onclick=e=>{
+      e.preventDefault()
+      e.stopPropagation()
+      pickPhotos(node,([pic])=>commit(pic))
+    }
+    node.onkeydown=e=>{
+      if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();node.click()}
+    }
+  }
+  function previewEditor(container,post){
+    const node=container.querySelector('.trip-photo,.project-photo')
+    if(!node)return
+    const initial=node.cloneNode(true)
+    const custom=!!post.previewPhoto
+    function show(pic){
+      post.previewPhoto={image:pic.image,thumb:pic.thumb}
+      node.classList.remove('flag-grid','country-flag')
+      node.replaceChildren()
+      const img=el(node,'img')
+      img.src=pic.thumb||pic.image
+      img.alt=''
+      reset.hidden=false
+      changed()
+    }
+    const reset=button(node.parentElement,'×',e=>{
+      e.stopPropagation();e.preventDefault()
+      delete post.previewPhoto
+      if(custom)return apply()
+      node.className=initial.className+' replace-photo'
+      node.replaceChildren(...initial.cloneNode(true).childNodes)
+      reset.hidden=true
+      changed()
+    },'reset-preview')
+    reset.title='Restore original preview'
+    reset.ariaLabel=reset.title
+    reset.hidden=!custom
+    const frame=document.createElement('span')
+    frame.className='preview-frame'
+    node.before(frame)
+    frame.append(node,reset)
+    replaceOnClick(node,show)
+    return show
+  }
+  function photoText(node,record,key,preview,cover){
+    const block=document.createElement('div')
+    block.className='photo-text'
+    node.replaceWith(block)
+    const label=hints[key]||key
+    function paint(){
+      block.replaceChildren()
+      const images=(record.inserts||[]).filter(p=>p.field===key).sort((a,b)=>a.offset-b.offset)
+      let start=0
+      for(let i=0;i<=images.length;i++){
+        const next=images[i]
+        const part=el(block,'p',(record[key]||'').slice(start,next?.offset),'writable')
+        part.dataset.hint=images.length?'Continue writing…':label
+        part.contentEditable='plaintext-only'
+        part.role='textbox'
+        part.ariaLabel=label
+        part.oninput=()=>{
+          const offset=i?images[i-1].offset:0
+          const text=record[key]||''
+          const end=next?.offset??text.length
+          const value=part.innerText.replace(/\n$/,'')
+          record[key]=text.slice(0,offset)+value+text.slice(end)
+          for(const pic of images.slice(i))pic.offset+=offset+value.length-end
+          changed()
+        }
+        let caret
+        function remember(){
+          const sel=getSelection()
+          if(!sel.rangeCount||!part.contains(sel.focusNode))return
+          const range=document.createRange()
+          range.selectNodeContents(part)
+          range.setEnd(sel.focusNode,sel.focusOffset)
+          const prefix=range.cloneContents()
+          const mirror=document.createElement('div')
+          mirror.style.cssText='position:absolute;left:-10000px;white-space:pre-wrap'
+          mirror.append(prefix,'|')
+          document.body.append(mirror)
+          caret=mirror.innerText.length-1
+          mirror.remove()
+        }
+        part.onkeyup=part.onpointerup=part.onblur=remember
+        const insert=tool(block,'photo','Add photo',()=>{
+          const offset=i?images[i-1].offset:0
+          const end=next?.offset??(record[key]||'').length
+          const at=Math.min(end,offset+(caret??end))
+          pickPhotos(insert,pics=>{
+            const list=record.inserts??=[]
+            list.splice(next?list.indexOf(next):list.length,0,...pics.map(pic=>({...pic,field:key,offset:at})))
+            changed();paint()
+          },true)
+        })
+        insert.classList.add('insert-photo')
+        if(!next)break
+        start=next.offset
+        const box=el(block,'div','','editable-image')
+        const image=el(box,'img')
+        image.src=next.thumb||next.image
+        image.alt=''
+        replaceOnClick(image,pic=>{
+          Object.assign(next,pic)
+          image.src=pic.thumb
+          changed()
+        })
+        imageActions(box,()=>next,preview,cover,()=>{
+          record.inserts.splice(record.inserts.indexOf(next),1)
+          changed();paint()
+        })
+      }
+    }
+    paint()
+  }
+  function imageActions(box,get,preview,cover,remove){
+    const row=el(box,'div','','image-actions')
+    if(preview)button(row,'Use as preview',()=>preview(get()))
+    if(cover)button(row,'Trip cover',()=>cover(get()))
+    button(row,'Remove',remove)
+  }
+  function originalPhotos(body,post,trip,preview,cover){
+    const grid=body.querySelector('.day-gallery')
+    const nodes=grid?[...grid.children]:[...body.querySelectorAll(':scope > img,:scope > .project-shots')]
+    nodes.forEach((node,i)=>{
+      const box=document.createElement('div')
+      box.className='editable-image'
+      node.before(box)
+      box.append(node)
+      const get=()=>i?{image:post.extras[i-1],thumb:post.extraThumbs?.[i-1]}:post
+      replaceOnClick(node,pic=>{
+        if(!i){delete post.darkImage;Object.assign(post,pic)}
+        else{
+          post.extraThumbs??=[...post.extras]
+          post.extras[i-1]=pic.image
+          post.extraThumbs[i-1]=pic.thumb
+        }
+        apply()
+      })
+      imageActions(box,get,preview,cover,()=>{
+        const photos=[post.image,...(post.extras||[])]
+        const thumbs=photos.map((src,j)=>(j?post.extraThumbs?.[j-1]:post.thumb)||src)
+        photos.splice(i,1);thumbs.splice(i,1)
+        const adjust=n=>n>i?n-1:n===i?0:n||0
+        delete post.darkImage
+        post.image=photos.shift()
+        post.thumb=thumbs.shift()
+        if(trip){
+          post.extras=photos;post.extraThumbs=thumbs
+          post.previewIndex=adjust(post.previewIndex)
+          if(trip.previewDay===post.id){
+            trip.previewIndex=adjust(trip.previewIndex)
+            if(!post.image)delete trip.previewDay
+          }
+        }
+        apply()
+      })
+    })
   }
   function edit(key,index=-1,date='',list=data[key],trip){
     const label=trip?.stops?'stop':names[key]
@@ -239,17 +448,36 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       if(!direct&&['personal','professional'].includes(key))field('Skills or tools','tags')
     }
     let file,savePhotos
-    if(key==='days'){
+    if(key==='days'&&!old){
       const photos=el(form,'div','','media-controls')
       savePhotos=dayPhotos(photos,item,trip)
       if(old)head.after(photos)
     }
-    else if(!event){
+    else if(!event&&(!direct||degree||key==='trips')){
       file=field(degree?'Credential photo':pdf?'PDF file':'Drop a photo here or choose a file','media','file',pdf||photo&&!old)
       file.accept=pdf?'application/pdf':'image/jpeg,image/png,image/webp'
       if(item.image&&!photo)button(form,degree?'Remove diploma':'Remove picture',e=>{
         delete item.darkImage;delete item.extras;delete item.image;delete item.thumb;delete item.diplomaPDF;e.target.textContent=degree?'Diploma removed':'Picture removed'
       })
+    }
+    if(photo){
+      const details=el(form,'details','','photo-details')
+      el(details,'summary','Caption & related trip')
+      for(const name of ['caption','trip'])details.append(form.elements[name].parentElement)
+      const title=form.elements.title
+      const thumb=form.querySelector('.editing-photo')||el(form,'img','','editing-photo')
+      if(!old)thumb.hidden=true
+      head.after(thumb,file.parentElement)
+      let url
+      file.onchange=()=>{
+        const f=file.files[0]
+        if(!f)return
+        if(url)URL.revokeObjectURL(url)
+        thumb.src=url=URL.createObjectURL(f)
+        thumb.hidden=false
+        if(!old&&!title.value)title.value=f.name.replace(/\.[^.]+$/,'')
+      }
+      modal.addEventListener('close',()=>{if(url)URL.revokeObjectURL(url)},{once:true})
     }
     const message=el(form,'small',window.localEditor?'Apply to preview, then save changes on this Mac.':'Apply to your draft. Publish before leaving this tab.')
     const row=el(form,'div','','cms-row')
@@ -363,17 +591,19 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       render(link).focus()
     })
   }
-  function story(entry,post,key,settings,trip){
+  function story(entry,post,key,settings,trip,cover){
     const body=entry.querySelector('.project-body')
     inline(entry.querySelector('.project-title'),'title',post)
     inline(entry.querySelector('.trip-preview,.project-description'),'summary',post)
+    for(const wrap of body.querySelectorAll('.inserted-text'))wrap.replaceWith(document.createElement('p'))
+    const preview=previewEditor(entry,post)
+    originalPhotos(body,post,trip,preview,cover)
     const plan=body.querySelector('.stop-plan')
-    if(plan)plan.querySelectorAll('p').forEach((p,i)=>inline(p,['accommodations','transportation','body'][i],post))
-    else inline(body.querySelector(':scope > p'),'body',post)
+    if(plan)plan.querySelectorAll('p').forEach((p,i)=>photoText(p,post,['accommodations','transportation','body'][i],preview,cover))
+    else photoText(body.querySelector(':scope > p'),post,'body',preview,cover)
     if(['professional','personal'].includes(key))inline(body.querySelector('small')||el(body,'small'),'tags',post)
     const bar=el(body,'div','','cms-row edit-tools')
-    tool(bar,'photo',key==='days'?'Photos':'Photo',settings)
-    tool(bar,'settings','Settings',()=>{settings();const control=modal.querySelector('[name=date]')||modal.querySelector('.cms-row:last-child');control?.scrollIntoView({block:'center'})})
+    tool(bar,'settings','Settings',settings)
     links(body,bar,post)
     if(key!=='days')return
     body.querySelector('.outings')?.remove()
@@ -385,7 +615,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       inline(name,'title',t)
       input(box,t,'date','Day trip date','date')
       inline(el(box,'span'),'status',t)
-      inline(el(box,'p'),'notes',t)
+      photoText(el(box,'p'),t,'notes',preview,cover)
       input(box,t,'url','Planning link (https://…)','url')
       tool(box,'remove','Remove day trip',()=>{
         if(!confirm('Remove this day trip?'))return
@@ -426,6 +656,9 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     const intro=panel.querySelector(':scope > p')||el(panel,'p')
     panel.querySelector('h1').after(intro)
     inline(intro,'body',trip)
+    const cover=previewEditor(anchor,trip)
+    const hero=panel.querySelector('.trip-cover')
+    if(hero)replaceOnClick(hero,pic=>{Object.assign(trip,pic);apply()})
     const controls=el(panel,'div','','cms-row edit-tools')
     intro.after(controls)
     links(panel,controls,trip)
@@ -434,18 +667,28 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     panel.querySelectorAll('details').forEach((entry,j)=>{
       const index=trip.days.findIndex(day=>day.id===entry.dataset.dayId)
       const n=index<0?j:index
-      story(entry,trip.days[n],'days',()=>edit('days',n,'',trip.days,trip),trip)
+      story(entry,trip.days[n],'days',()=>edit('days',n,'',trip.days,trip),trip,cover)
     })
   })
   const resume=button($('#resume'),'Replace résumé PDF',()=>edit('resume'))
   $('#resume').prepend(resume)
-  const addPhoto=tool($('#photography'),'photo','Add photograph',()=>edit('photos'))
+  const addPhoto=tool($('#photography'),'photo','Add photos',()=>pickPhotos(addPhoto,pics=>{
+    const category=$('.filters [aria-pressed=true]')?.textContent
+    data.photos.unshift(...pics.map(pic=>({...pic,id:crypto.randomUUID(),title:'Untitled',category:category&&category!=='All'?category:'',caption:'',sample:false})))
+    apply()
+  },true))
   $('.filters').before(addPhoto)
+  for(const b of $('.gallery').querySelectorAll('[data-photo]')){
+    b.title='Replace photo'
+    el(b,'span','Settings','photo-options')
+  }
   $('.gallery').addEventListener('click',e=>{
     const b=e.target.closest('button')
     if(!b)return
     e.stopPropagation()
-    edit('photos',Number(b.dataset.photo))
+    const i=Number(b.dataset.photo)
+    if(e.target.closest('.photo-options'))return edit('photos',i)
+    pickPhotos(b,([pic])=>{Object.assign(data.photos[i],pic,{sample:false});apply()})
   },true)
   const education=$('#education')
   education.prepend(tool(education,'plus','Add education',()=>edit('education')))
@@ -454,7 +697,8 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     inline(caption.querySelector('.project-title'),'title',data.education[i])
     inline(caption.querySelector('.project-description'),'school',data.education[i])
     tile.disabled=false
-    tile.onclick=()=>edit('education',i)
+    replaceOnClick(tile,pic=>{Object.assign(data.education[i],pic);apply()})
+    tool(tile.parentElement,'settings','Settings',()=>edit('education',i))
     el(tile,'span',data.education[i].image?'Edit photo':'+ Upload photo')
   })
   calendarEditor((index,date)=>edit('events',index,date),inline)

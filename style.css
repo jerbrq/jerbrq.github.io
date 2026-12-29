@@ -498,3 +498,36 @@ body .cms-modal.inline-panel form{grid-template-columns:minmax(0,1fr)}
  body .edit-tools.cms-row{gap:5px}
  body .edit-tools button.cms svg{width:14px;height:14px}
 }
+
+.photo-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(116px,42%),1fr));gap:9px}
+.photo-strip button{position:relative;padding:0;background:none;border:none;border-radius:9px;overflow:hidden;cursor:pointer}
+.photo-strip button[aria-pressed=true]{outline:3px solid #dc6022;outline-offset:2px}
+.photo-strip button img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;margin:0}
+.photo-strip span{position:absolute;bottom:5px;left:5px;background:#171717c9;color:white;padding:2px 7px;border-radius:8px;font:600 11px system-ui}
+.photo-actions{display:flex;gap:6px;flex-wrap:wrap}
+.photo-actions button.cms{font-size:13px;padding:8px}
+.photo-actions button.cms:last-child{background:none;border-color:transparent;color:inherit}
+.photo-details summary{font-size:15px}
+.photo-details label{margin-top:10px}
+.inline-panel [hidden]{display:none!important}
+
+.preview-frame{position:relative;display:grid;min-width:0;grid-row:1/4}
+.trips .preview-frame,.journal .preview-frame{grid-row:auto}
+.preview-frame>.trip-photo{display:block;width:100%;box-sizing:border-box}
+.replace-photo{cursor:pointer!important;position:relative}
+.replace-photo:hover,.replace-photo:focus-visible{outline:2px solid #dd6728;outline-offset:2px}
+.preview-frame button.cms.reset-preview{position:absolute;top:-6px;right:-6px;background:#282828;color:white;border-radius:50%;padding:0;width:25px;height:25px;border:2px solid white;z-index:1}
+.photo-text,.editable-image,.inserted-text,.stop-plan>div{min-width:0}
+.photo-text{flex-basis:100%}
+.photo-text .writable:empty:not(:first-child):not(:focus){min-height:16px;font-size:13px}
+body button.cms.insert-photo{margin:5px 0 9px;background:none;border:0;font-weight:500;padding:6px 5px;color:#b34412}
+.night button.cms.insert-photo{color:#ffa873}
+.editable-image img,.project-body .inserted-photo img{margin:0;border-radius:8px;max-height:65vh;object-fit:contain}
+.inserted-photo,.editable-image>button{display:block;width:100%;background:none;padding:0;border:0;cursor:zoom-in;margin:8px auto}
+.image-actions{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 10px}
+.image-actions button.cms{padding:6px;font-size:12px}
+.image-actions button:last-child{color:inherit;background:none;border-color:transparent}
+.day-gallery .editable-image>button img{aspect-ratio:4/3;object-fit:cover}
+.gallery button[data-photo]:has(.photo-options){position:relative}
+.photo-options{position:absolute;right:5px;bottom:5px;border-radius:8px;padding:7px;background:#222d;color:white;font:12px system-ui}
+.photo-progress{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 18px;border-radius:12px;z-index:500}
