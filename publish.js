@@ -1,4 +1,27 @@
 (function render(data){
+  const vehiclePaths={
+    plane:'M21 3Q20 2 17 4L13 8 3 6 1 8 10 12 6 17 2 16 1 17 5 20 7 23 8 22 7 18 12 14 16 23 18 21 16 11 20 7Q22 4 21 3Z',
+    train:'M5 5Q5 2 12 2T19 5V16Q19 19 16 19H8Q5 19 5 16ZM5 12H19M12 5V12M5 5H19M9 19L6 22M15 19L18 22M8.5 15.5H9M15 15.5H15.5',
+    bus:'M3 17V7Q3 4 6 4H18Q21 4 21 7V17Q21 19 19 19H5Q3 19 3 17ZM3 7H21M3 13H21M6 16H7M17 16H18M6 19V21M18 19V21M1 9V12M23 9V12',
+    ferry:'M3 18L1 13 12 9 23 13 21 18M12 9V17M5 11V6H19V11M9 6V3H15V6M2 21Q4.5 18 7 21Q9.5 23 12 20Q14.5 23 17 21Q19.5 18 22 21',
+    car:'M3 18V13L6 6Q7 5 9 5H15Q17 5 18 6L21 13V18ZM4 11H20M6 15H8M16 15H18M5 18V20M19 18V20'
+  }
+  function vehicleIcon(parent,type){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.setAttribute('viewBox','0 0 24 24')
+    svg.setAttribute('aria-hidden','true')
+    svg.setAttribute('width','17')
+    svg.setAttribute('height','17')
+    const path=document.createElementNS(svg.namespaceURI,'path')
+    path.setAttribute('d',vehiclePaths[type])
+    path.setAttribute('fill',type==='plane'?'currentColor':'none')
+    path.setAttribute('stroke','currentColor')
+    path.setAttribute('stroke-width',type==='plane'?'0.8':'1.85')
+    path.setAttribute('stroke-linecap','round')
+    path.setAttribute('stroke-linejoin','round')
+    svg.append(path)
+    parent.append(svg)
+  }
   const find=s=>document.querySelector(s)
   function add(parent,tag,text='',cls=''){
     const el=document.createElement(tag)
@@ -37,7 +60,10 @@
     row.setAttribute('aria-label',[when,route,leg.mode,'Travel details'].join(', '))
     add(row,'span',when,'leg-date')
     add(row,'span',short(from)+' → '+short(to),'leg-route')
-    add(row,'span',mode,'leg-mode')
+    const badge=add(row,'span','','leg-mode')
+    const vehicles=leg.mode.match(/flight|train|coach|bus|ferry|road/gi)||['road']
+    for(const name of vehicles)vehicleIcon(badge,({flight:'plane',coach:'bus',road:'car'})[name.toLowerCase()]||name.toLowerCase())
+    add(badge,'span',/^bus and train/i.test(leg.mode)?'Bus + rail':mode)
     row.onclick=()=>{
       const modal=add(document.body,'dialog','','leg-popup')
       modal.setAttribute('aria-labelledby','leg-title')
