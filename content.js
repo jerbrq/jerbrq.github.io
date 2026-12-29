@@ -1,5 +1,5 @@
 window.siteContent = {
-  "bio": "Insert text here",
+  "bio": "Jeremy Bourque was born in Indianapolis, Indiana and quickly moved to Ann Arbor, Michigan before turning one. ",
   "education": [
     {
       "title": "B.S. in Mechanical Engineering",
@@ -10,7 +10,25 @@ window.siteContent = {
       "school": "Purdue University"
     }
   ],
-  "journal": [],
+  "journal": [
+    {
+      "id": "985bc9ba-69bc-429d-9ecb-a7b0f46d592e",
+      "title": "Test Entry 2",
+      "date": "2026-12-25",
+      "summary": "Temp",
+      "body": "Temp",
+      "sample": false
+    },
+    {
+      "id": "dced7d69-ba96-42ca-b3c8-efba305134c4",
+      "title": "Test Entry",
+      "date": "2026-12-24",
+      "summary": "Test",
+      "body": "Test",
+      "sample": false,
+      "ratio": 1.5
+    }
+  ],
   "events": [
     {
       "id": "us-federal-2027-01-01",
@@ -536,14 +554,20 @@ window.siteContent = {
     {
       "title": "Isle of Skye, Scotland",
       "category": "Landscape",
-      "ratio": 1.5,
-      "trip": "trips2"
+      "ratio": 0.6666666666666666,
+      "trip": "trips2",
+      "caption": "",
+      "image": "uploads/706476ac-c01f-4fda-bd6d-15e5f7eba300.jpg",
+      "thumb": "uploads/8f0c00d1-b6fd-48d9-9b83-61edefa47eba.jpg",
+      "sample": false
     },
     {
       "title": "Jiufen, Taiwan",
       "category": "Street",
       "ratio": 0.67,
-      "trip": "trips1"
+      "trip": "trips1",
+      "caption": "",
+      "sample": false
     },
     {
       "title": "Oʻahu, Hawaii",
@@ -554,14 +578,12 @@ window.siteContent = {
     {
       "title": "Portrait study",
       "category": "Portrait",
-      "ratio": 0.8,
-      "trip": ""
-    },
-    {
-      "title": "Chamonix, French Alps",
-      "category": "Landscape",
-      "ratio": 2,
-      "trip": "trips3"
+      "ratio": 0.6666666666666666,
+      "trip": "",
+      "caption": "",
+      "image": "uploads/c69b4ede-29a5-47a8-b34e-804df9ecad55.jpg",
+      "thumb": "uploads/b92a7f48-c5eb-49aa-972b-e560161c57a1.jpg",
+      "sample": false
     },
     {
       "title": "Scotland",
@@ -1092,7 +1114,9 @@ window.siteContent = {
         {
           "id": "taiwan-0",
           "image": "uploads/81dd917a-072c-4977-97b6-07affbf43fdd.jpg",
-          "extras": ["uploads/c01b8b89-9c79-4c64-9c8d-860e16414740.jpg"],
+          "extras": [
+            "uploads/c01b8b89-9c79-4c64-9c8d-860e16414740.jpg"
+          ],
           "date": "2026-03-19",
           "title": "Day 0 · Los Angeles to Taipei",
           "summary": "The overnight flight from LAX to Taiwan.",
@@ -1101,7 +1125,11 @@ window.siteContent = {
         {
           "id": "taiwan-1",
           "image": "uploads/76a0b4f9-c277-4514-af59-9dc1e1bb3d3f.jpg",
-          "extras": ["uploads/9de9c2b3-6bf8-4ab3-ab2b-b51748061afe.jpg","uploads/438eca39-5685-43ed-97ee-37260d633746.jpg","uploads/86c85607-f7c7-422e-bdb4-f96771c19cab.jpg"],
+          "extras": [
+            "uploads/9de9c2b3-6bf8-4ab3-ab2b-b51748061afe.jpg",
+            "uploads/438eca39-5685-43ed-97ee-37260d633746.jpg",
+            "uploads/86c85607-f7c7-422e-bdb4-f96771c19cab.jpg"
+          ],
           "date": "2026-03-20",
           "title": "Day 1 · Ximending, Taipei",
           "summary": "A first walk through Ximending, then dinner at Ningxia Night Market.",
@@ -1110,7 +1138,10 @@ window.siteContent = {
         {
           "id": "taiwan-2",
           "image": "uploads/d928cfe8-4ab1-4a12-9ecf-b3505752c307.jpg",
-          "extras": ["uploads/95e6e809-5108-4973-bec3-26470a597c47.jpg","uploads/48d164fe-d453-434e-b4fc-59ac3f6177c8.jpg"],
+          "extras": [
+            "uploads/95e6e809-5108-4973-bec3-26470a597c47.jpg",
+            "uploads/48d164fe-d453-434e-b4fc-59ac3f6177c8.jpg"
+          ],
           "date": "2026-03-21",
           "title": "Day 2 · Xinyi and Elephant Mountain",
           "summary": "Two views of Taipei, one from Taipei 101 and one looking back at it.",
@@ -1119,7 +1150,10 @@ window.siteContent = {
         {
           "id": "taiwan-3",
           "image": "uploads/4ecc5de0-0b97-4360-81e9-d6cf46acc87d.jpg",
-          "extras": ["uploads/6af91cfb-acc0-49f4-95ea-26ddbe5f121d.jpg","uploads/bd408482-8985-45d2-8bc5-db92e1e0e282.jpg"],
+          "extras": [
+            "uploads/6af91cfb-acc0-49f4-95ea-26ddbe5f121d.jpg",
+            "uploads/bd408482-8985-45d2-8bc5-db92e1e0e282.jpg"
+          ],
           "date": "2026-03-22",
           "title": "Day 3 · Beitou and Yangmingshan",
           "summary": "Hot springs, calla lilies and the grasslands above Taipei.",
@@ -1128,7 +1162,10 @@ window.siteContent = {
         {
           "id": "taiwan-4",
           "image": "uploads/5952bdcd-2dc5-4686-83a5-56aed73ccdac.jpg",
-          "extras": ["uploads/a90f88d4-2424-4812-98eb-1343f77e3bd5.jpg","uploads/1c13cedd-051c-4e2d-80da-1d4ec6248729.jpg"],
+          "extras": [
+            "uploads/a90f88d4-2424-4812-98eb-1343f77e3bd5.jpg",
+            "uploads/1c13cedd-051c-4e2d-80da-1d4ec6248729.jpg"
+          ],
           "date": "2026-03-23",
           "title": "Day 4 · The north coast and Jiufen",
           "summary": "From the rock formations at Yehliu to lanterns on Shifen Old Street.",
@@ -1137,7 +1174,9 @@ window.siteContent = {
         {
           "id": "taiwan-5",
           "image": "uploads/9af907cb-b0da-4e15-9997-371de8c2a648.jpg",
-          "extras": ["uploads/7b323d13-5a91-401d-85c8-2b4683cb2841.jpg"],
+          "extras": [
+            "uploads/7b323d13-5a91-401d-85c8-2b4683cb2841.jpg"
+          ],
           "date": "2026-03-24",
           "title": "Day 5 · Sun Moon Lake",
           "summary": "An early bus south and a sunset photo stop on the lake.",
@@ -1146,7 +1185,9 @@ window.siteContent = {
         {
           "id": "taiwan-6",
           "image": "uploads/15f1c2dd-9c39-4ca8-89b4-569dbf8ef289.jpg",
-          "extras": ["uploads/7b323d13-5a91-401d-85c8-2b4683cb2841.jpg"],
+          "extras": [
+            "uploads/7b323d13-5a91-401d-85c8-2b4683cb2841.jpg"
+          ],
           "date": "2026-03-25",
           "title": "Day 6 · Into Alishan",
           "summary": "Leave the lake for an afternoon in the mountain forest.",
@@ -1155,7 +1196,9 @@ window.siteContent = {
         {
           "id": "taiwan-7",
           "image": "uploads/b5e15bf1-a5e3-430a-b2a1-edcec3ac9388.jpg",
-          "extras": ["uploads/15f1c2dd-9c39-4ca8-89b4-569dbf8ef289.jpg"],
+          "extras": [
+            "uploads/15f1c2dd-9c39-4ca8-89b4-569dbf8ef289.jpg"
+          ],
           "date": "2026-03-26",
           "title": "Day 7 · Sunrise in Alishan",
           "summary": "A full day in the mountains, from first light to sunset.",
@@ -1164,7 +1207,9 @@ window.siteContent = {
         {
           "id": "taiwan-8",
           "image": "uploads/ff0d924f-fe6b-46a3-bdd1-9e06524e0cca.jpg",
-          "extras": ["uploads/0959e8e4-7597-41f3-a57e-aaac3b5ff2d0.jpg"],
+          "extras": [
+            "uploads/0959e8e4-7597-41f3-a57e-aaac3b5ff2d0.jpg"
+          ],
           "date": "2026-03-27",
           "title": "Day 8 · Chiayi to Tainan",
           "summary": "Ride the forest railway down from Alishan and continue south.",
@@ -1173,7 +1218,9 @@ window.siteContent = {
         {
           "id": "taiwan-9",
           "image": "uploads/1d5297b1-7b35-4f6b-8154-c4668251fd2a.jpg",
-          "extras": ["uploads/0959e8e4-7597-41f3-a57e-aaac3b5ff2d0.jpg"],
+          "extras": [
+            "uploads/0959e8e4-7597-41f3-a57e-aaac3b5ff2d0.jpg"
+          ],
           "date": "2026-03-28",
           "title": "Day 9 · Old streets of Tainan",
           "summary": "A morning in Anping and an afternoon on Shennong Street.",
@@ -1182,7 +1229,10 @@ window.siteContent = {
         {
           "id": "taiwan-10",
           "image": "uploads/3d4fc308-6f5b-4b9b-9c4c-fa222e4d0d24.jpg",
-          "extras": ["uploads/824418b0-01fa-4e27-92b4-20bd97cc8ade.jpg","uploads/66e357a4-156f-4476-8350-d13f361a93bf.jpg"],
+          "extras": [
+            "uploads/824418b0-01fa-4e27-92b4-20bd97cc8ade.jpg",
+            "uploads/66e357a4-156f-4476-8350-d13f361a93bf.jpg"
+          ],
           "date": "2026-03-29",
           "title": "Day 10 · Kaohsiung",
           "summary": "Harbor art, lakeside pagodas and lanterns after dark.",
@@ -1191,7 +1241,9 @@ window.siteContent = {
         {
           "id": "taiwan-11",
           "image": "uploads/c01b8b89-9c79-4c64-9c8d-860e16414740.jpg",
-          "extras": ["uploads/81dd917a-072c-4977-97b6-07affbf43fdd.jpg"],
+          "extras": [
+            "uploads/81dd917a-072c-4977-97b6-07affbf43fdd.jpg"
+          ],
           "date": "2026-03-30",
           "title": "Day 11 · Back to Taipei and LAX",
           "summary": "High-speed rail north for the flight home.",
@@ -1276,6 +1328,51 @@ window.siteContent = {
         }
       ],
       "previewDay": "trips0-1"
+    },
+    {
+      "id": "1117cc25-08fa-43b2-9748-388d13a220c4",
+      "title": "Japan & Hong Kong",
+      "summary": "Temp",
+      "body": "Temp",
+      "sample": false,
+      "days": []
+    },
+    {
+      "id": "52d02544-7db8-443a-9fcd-47676db53716",
+      "title": "Europe Study Abroad",
+      "summary": "Temp",
+      "body": "Temp",
+      "sample": false
     }
+  ],
+  "visitedPlaces": [
+    "AUT",
+    "BEL",
+    "CHN",
+    "DEU",
+    "ESP",
+    "ITA",
+    "JPN",
+    "MEX",
+    "NLD",
+    "PRT",
+    "US-AZ",
+    "US-CA",
+    "US-FL",
+    "US-GA",
+    "US-IN",
+    "US-KS",
+    "US-KY",
+    "US-MA",
+    "US-MI",
+    "US-MT",
+    "US-NC",
+    "US-NV",
+    "US-OH",
+    "US-SC",
+    "US-TN",
+    "US-UT",
+    "US-VA",
+    "US-WA"
   ]
 };
