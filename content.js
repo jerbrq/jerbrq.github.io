@@ -881,19 +881,19 @@ window.siteContent = {
       "sample": false,
       "phases": [
         [
-          "Portugal & Spain",
+          "Iberian",
           "2027-04-19"
         ],
         [
-          "Italy & Croatia",
+          "Mediterranean",
           "2027-05-06"
         ],
         [
-          "City & Slow",
+          "Metropolitan",
           "2027-05-27"
         ],
         [
-          "Alps & Dolomites",
+          "Alpine",
           "2027-06-09"
         ]
       ]
