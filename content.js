@@ -570,6 +570,66 @@ window.siteContent = {
   "resume": "uploads/a28b775a-712a-4cda-8853-b6a81d533891.pdf",
   "photos": [
     {
+      "ratio": 1.471264367816092,
+      "image": "uploads/e7fdc5e7-4d4e-466c-a927-17a9368bbd46.jpg",
+      "thumb": "uploads/1bcd652f-318f-4b41-ad4e-3810a82b9cf3.jpg",
+      "id": "63433ebf-72e2-4a07-9574-e4277fae8bd8",
+      "title": "Untitled",
+      "category": "Street",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 1.4759803921568628,
+      "image": "uploads/c83570a8-731b-482c-a8d6-0e78edf775fd.jpg",
+      "thumb": "uploads/680cafab-1265-4264-9be0-8482fe92743c.jpg",
+      "id": "dbb8b622-e74e-4316-a84c-299676f411b6",
+      "title": "Untitled",
+      "category": "Street",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 0.6432692307692308,
+      "image": "uploads/147403f7-c813-4e37-b510-d6a0e4cc358d.jpg",
+      "thumb": "uploads/d2375ade-9b1e-4c0b-a37a-79c000d18656.jpg",
+      "id": "328bb0ed-1ff0-4a80-91a3-dbeac4f3082f",
+      "title": "Untitled",
+      "category": "Street",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 0.6667214731996054,
+      "image": "uploads/62d2e8a7-e504-4519-9a26-911159d55342.jpg",
+      "thumb": "uploads/448f7781-b7ec-4981-be62-ea0e5a38cda8.jpg",
+      "id": "e6ef1d86-7ba9-4d16-a9b4-b3fd7e091bb0",
+      "title": "Untitled",
+      "category": "Street",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 1.5,
+      "image": "uploads/993fda83-208d-4cb2-9eec-edddef750e5e.jpg",
+      "thumb": "uploads/e276d4c9-2f73-49a8-b3b1-217174f5c41d.jpg",
+      "id": "a90011a8-aebf-44af-8212-f96517fc0f34",
+      "title": "Untitled",
+      "category": "Portrait",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 0.6666666666666666,
+      "image": "uploads/cc5aed93-94a7-4ce6-a00f-1c51589f51f8.jpg",
+      "thumb": "uploads/2dd19814-8c53-4c0b-b04b-b861f413f7fa.jpg",
+      "id": "2713d540-cf54-45b8-ac10-90c5e566fe18",
+      "title": "Untitled",
+      "category": "Portrait",
+      "caption": "",
+      "sample": false
+    },
+    {
       "title": "O'ahu, Hawaii",
       "category": "Landscape",
       "ratio": 0.6666666666666666,
@@ -613,12 +673,6 @@ window.siteContent = {
       "title": "Street study",
       "category": "Street",
       "ratio": 1,
-      "trip": ""
-    },
-    {
-      "title": "Portrait study II",
-      "category": "Portrait",
-      "ratio": 0.67,
       "trip": ""
     }
   ],
