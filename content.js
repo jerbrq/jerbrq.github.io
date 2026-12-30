@@ -1,5 +1,5 @@
 window.siteContent = {
-  "bio": "Jeremy Bourque was born in Indianapolis, Indiana and quickly moved to Ann Arbor, Michigan before turning one. ",
+  "bio": "The goal of this website is to further document my life and centralize things I'm interested in and working on all into one place. This will consist of an Engineering Portfolio, Travel Blog, and Photography Portfolio. \n\n- The engineering portfolio will have details on my education, work experience, and personal projects I am working on.\n- The Travel Blog will consist of full on trip plans that I have completed and I am planning. \n- The photography page will consist of photos I've taken locally in Los Angeles or from my travels abroad.",
   "education": [
     {
       "id": "a2406123-f445-43b7-92a7-59b11b655940",
@@ -31,18 +31,18 @@ window.siteContent = {
   "journal": [
     {
       "id": "985bc9ba-69bc-429d-9ecb-a7b0f46d592e",
-      "title": "Test Entry 2",
+      "title": "Test Entry",
       "date": "2026-12-25",
-      "summary": "Temp",
+      "summary": "Test",
       "body": "Temp",
       "sample": false
     },
     {
       "id": "dced7d69-ba96-42ca-b3c8-efba305134c4",
-      "title": "Test Entry",
+      "title": "Test Entry 2",
       "date": "2026-12-24",
-      "summary": "Test",
-      "body": "Test",
+      "summary": "Test 2",
+      "body": "Test 2",
       "sample": false,
       "ratio": 1.5
     }
@@ -657,7 +657,20 @@ window.siteContent = {
       "summary": "",
       "body": "",
       "tags": "",
-      "sample": false
+      "sample": false,
+      "inserts": [
+        {
+          "ratio": 1.6140350877192982,
+          "image": "uploads/ffdcb49f-f795-47f1-b1ba-3aaf4fba961f.jpg",
+          "thumb": "uploads/f0180b66-7bd8-4fc5-9673-26db5f86f132.jpg",
+          "field": "body",
+          "offset": 0
+        }
+      ],
+      "previewPhoto": {
+        "image": "uploads/ffdcb49f-f795-47f1-b1ba-3aaf4fba961f.jpg",
+        "thumb": "uploads/f0180b66-7bd8-4fc5-9673-26db5f86f132.jpg"
+      }
     }
   ],
   "trips": [
