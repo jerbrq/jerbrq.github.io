@@ -571,16 +571,6 @@ window.siteContent = {
   "photos": [
     {
       "ratio": 1.5,
-      "image": "uploads/9705e6d2-744c-48b8-835c-03c2b31d9343.jpg",
-      "thumb": "uploads/3d28cc41-e677-4ae3-b999-07c256cbe564.jpg",
-      "id": "cf39940f-3f1d-47eb-9d3d-8571e775bf4c",
-      "title": "Untitled",
-      "category": "Landscape",
-      "caption": "",
-      "sample": false
-    },
-    {
-      "ratio": 1.5,
       "image": "uploads/3f488fac-993d-4f24-8975-9d3c8703cf92.jpg",
       "thumb": "uploads/f4976dc3-ebe5-4d15-812d-caf22ddc30b5.jpg",
       "id": "1f139305-78e5-4038-bab6-bc3cb90bab3a",
