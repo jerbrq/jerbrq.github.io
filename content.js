@@ -570,6 +570,56 @@ window.siteContent = {
   "resume": "uploads/a28b775a-712a-4cda-8853-b6a81d533891.pdf",
   "photos": [
     {
+      "ratio": 1.4998756528226809,
+      "image": "uploads/7b51b26c-fcfe-4024-bf6f-83d94f039ea5.jpg",
+      "thumb": "uploads/a904f713-2cba-4216-bc9c-2ff8cca8d208.jpg",
+      "id": "fcbb981a-72ae-4437-9d7b-0b181ee5b521",
+      "title": "Untitled",
+      "category": "Landscape",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 1.5,
+      "image": "uploads/d3a73bb8-86e7-4b8f-acfc-0e3c22fb0d59.jpg",
+      "thumb": "uploads/12b33102-58b8-488c-ab09-ac0092c4b422.jpg",
+      "id": "48cb3ac4-ce24-40cc-aec0-64f9259e27ba",
+      "title": "Untitled",
+      "category": "Landscape",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 1.5,
+      "image": "uploads/0e7a1e9f-97c8-43e2-ad7a-3b3bb9b6dd3a.jpg",
+      "thumb": "uploads/6dfcc27f-1790-49db-81f4-a43ae559a0d0.jpg",
+      "id": "cf36ad10-2b2c-49a3-bcf4-9309b9d1d3cc",
+      "title": "Untitled",
+      "category": "Travel",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 1.5002452182442374,
+      "image": "uploads/8e19fa21-cccd-4934-ac7e-b9691f67f480.jpg",
+      "thumb": "uploads/9ada0cac-bfe1-4d37-a953-7b0673d6d562.jpg",
+      "id": "a4271e71-d7d0-4927-bb0c-fe61b3a17938",
+      "title": "Untitled",
+      "category": "Travel",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 1.4998766954377312,
+      "image": "uploads/b644c9a2-e5fa-47e9-a590-55f91bc22654.jpg",
+      "thumb": "uploads/c53613c3-6a44-4179-a7c6-bd570d2d8ad4.jpg",
+      "id": "fecfe1a1-ce44-4112-bb57-a720226c0d06",
+      "title": "Untitled",
+      "category": "Travel",
+      "caption": "",
+      "sample": false
+    },
+    {
       "ratio": 1.471264367816092,
       "image": "uploads/e7fdc5e7-4d4e-466c-a927-17a9368bbd46.jpg",
       "thumb": "uploads/1bcd652f-318f-4b41-ad4e-3810a82b9cf3.jpg",
@@ -627,16 +677,6 @@ window.siteContent = {
       "title": "Untitled",
       "category": "Portrait",
       "caption": "",
-      "sample": false
-    },
-    {
-      "title": "O'ahu, Hawaii",
-      "category": "Landscape",
-      "ratio": 0.6666666666666666,
-      "trip": "trips0",
-      "caption": "",
-      "image": "uploads/706476ac-c01f-4fda-bd6d-15e5f7eba300.jpg",
-      "thumb": "uploads/8f0c00d1-b6fd-48d9-9b83-61edefa47eba.jpg",
       "sample": false
     },
     {
