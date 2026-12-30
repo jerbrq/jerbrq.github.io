@@ -2,12 +2,30 @@ window.siteContent = {
   "bio": "Jeremy Bourque was born in Indianapolis, Indiana and quickly moved to Ann Arbor, Michigan before turning one. ",
   "education": [
     {
+      "id": "a2406123-f445-43b7-92a7-59b11b655940",
+      "title": "Purdue University",
+      "school": "West Lafayette, Main Campus",
+      "ratio": 2.046908315565032,
+      "image": "uploads/08a3898d-249f-4e6a-81ba-5befd6237555.jpg",
+      "thumb": "uploads/93bdd4ca-d354-4419-a0b4-ae8abade9413.jpg",
+      "sample": false,
+      "description": "GPA: 3.77\nDean's List: 8x\nSemester Honors: 7x"
+    },
+    {
       "title": "B.S. in Mechanical Engineering",
-      "school": "Purdue University"
+      "school": "Purdue University",
+      "ratio": 3.964028776978417,
+      "image": "uploads/0b262341-5eb4-4370-9c2d-3750f7c6c555.jpg",
+      "thumb": "uploads/0b262341-5eb4-4370-9c2d-3750f7c6c555.jpg",
+      "description": "https://engineering.purdue.edu/ME"
     },
     {
       "title": "Certificate in Entrepreneurship and Innovation",
-      "school": "Purdue University"
+      "school": "Purdue University",
+      "ratio": 3.3649635036496353,
+      "image": "uploads/2ee01f7d-6822-4f19-bd95-16a4fc2f7a4b.jpg",
+      "thumb": "uploads/2ee01f7d-6822-4f19-bd95-16a4fc2f7a4b.jpg",
+      "description": "https://www.purdue.edu/entr/"
     }
   ],
   "journal": [
@@ -549,13 +567,13 @@ window.siteContent = {
     }
   ],
   "contact": "",
-  "resume": "",
+  "resume": "uploads/a28b775a-712a-4cda-8853-b6a81d533891.pdf",
   "photos": [
     {
-      "title": "Isle of Skye, Scotland",
+      "title": "O'ahu, Hawaii",
       "category": "Landscape",
       "ratio": 0.6666666666666666,
-      "trip": "trips2",
+      "trip": "trips0",
       "caption": "",
       "image": "uploads/706476ac-c01f-4fda-bd6d-15e5f7eba300.jpg",
       "thumb": "uploads/8f0c00d1-b6fd-48d9-9b83-61edefa47eba.jpg",
@@ -619,10 +637,26 @@ window.siteContent = {
       "id": "personal0",
       "darkImage": "uploads/9cb1547c-4bad-46d8-900d-a4a59f4233de.jpg",
       "image": "uploads/d2e31fba-456d-49cf-ae4b-18ac71294fa2.jpg",
-      "title": "Personal website",
+      "title": "Jerbrq - Personal website",
       "summary": "My first in-depth use of artificial intelligence to create and deploy code using ChatGPT 6.3-Astra.",
       "body": "",
       "tags": "Three.js · JavaScript · CSS",
+      "sample": false
+    },
+    {
+      "id": "1a1665b0-9b68-4f9d-9feb-302e6daca0a6",
+      "title": "Gimbl - Engineering Toolbox",
+      "summary": "Engineering Toolbox",
+      "body": "Engineering Toolbox",
+      "tags": "",
+      "sample": false
+    },
+    {
+      "id": "9708e93a-e1b1-45d6-b39b-bcbe4edf12df",
+      "title": "Novara - Video Game",
+      "summary": "",
+      "body": "",
+      "tags": "",
       "sample": false
     }
   ],
