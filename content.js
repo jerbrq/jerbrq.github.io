@@ -710,20 +710,6 @@ window.siteContent = {
       "sample": false
     },
     {
-      "title": "Jiufen, Taiwan",
-      "category": "Street",
-      "ratio": 0.67,
-      "trip": "trips1",
-      "caption": "",
-      "sample": false
-    },
-    {
-      "title": "Oʻahu, Hawaii",
-      "category": "Travel",
-      "ratio": 1.25,
-      "trip": "trips0"
-    },
-    {
       "title": "Portrait study",
       "category": "Portrait",
       "ratio": 0.6666666666666666,
@@ -732,18 +718,6 @@ window.siteContent = {
       "image": "uploads/c69b4ede-29a5-47a8-b34e-804df9ecad55.jpg",
       "thumb": "uploads/b92a7f48-c5eb-49aa-972b-e560161c57a1.jpg",
       "sample": false
-    },
-    {
-      "title": "Scotland",
-      "category": "Travel",
-      "ratio": 1.5,
-      "trip": "trips2"
-    },
-    {
-      "title": "Street study",
-      "category": "Street",
-      "ratio": 1,
-      "trip": ""
     }
   ],
   "professional": [
