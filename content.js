@@ -570,6 +570,46 @@ window.siteContent = {
   "resume": "uploads/a28b775a-712a-4cda-8853-b6a81d533891.pdf",
   "photos": [
     {
+      "ratio": 1.5,
+      "image": "uploads/9705e6d2-744c-48b8-835c-03c2b31d9343.jpg",
+      "thumb": "uploads/3d28cc41-e677-4ae3-b999-07c256cbe564.jpg",
+      "id": "cf39940f-3f1d-47eb-9d3d-8571e775bf4c",
+      "title": "Untitled",
+      "category": "Landscape",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 1.5,
+      "image": "uploads/3f488fac-993d-4f24-8975-9d3c8703cf92.jpg",
+      "thumb": "uploads/f4976dc3-ebe5-4d15-812d-caf22ddc30b5.jpg",
+      "id": "1f139305-78e5-4038-bab6-bc3cb90bab3a",
+      "title": "Untitled",
+      "category": "Landscape",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 0.6666666666666666,
+      "image": "uploads/550c1be9-c9e5-4b78-aedb-fa8f622206ed.jpg",
+      "thumb": "uploads/e1c75517-dafd-48a3-85ea-7ae959202013.jpg",
+      "id": "c9a5db9b-8a74-491e-ba00-43b8fb8e9d37",
+      "title": "Untitled",
+      "category": "Landscape",
+      "caption": "",
+      "sample": false
+    },
+    {
+      "ratio": 1.4956730769230768,
+      "image": "uploads/62f28e38-92df-442d-8407-833b4ff63f67.jpg",
+      "thumb": "uploads/07eb3daf-d08c-454c-a629-4b0001181da5.jpg",
+      "id": "27470cb2-1fad-48f1-86bb-af6b0b50c7a4",
+      "title": "Untitled",
+      "category": "Landscape",
+      "caption": "",
+      "sample": false
+    },
+    {
       "ratio": 1.4998756528226809,
       "image": "uploads/7b51b26c-fcfe-4024-bf6f-83d94f039ea5.jpg",
       "thumb": "uploads/a904f713-2cba-4216-bc9c-2ff8cca8d208.jpg",
