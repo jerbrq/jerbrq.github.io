@@ -1,5 +1,5 @@
 window.siteContent = {
-  "bio": "The goal of this website is to further document my life and centralize things I'm interested in and working on all into one place. This will consist of an Engineering Portfolio, Travel Blog, and Photography Portfolio. \n\n- The engineering portfolio will have details on my education, work experience, and personal projects I am working on.\n- The Travel Blog will consist of full on trip plans that I have completed and I am planning. \n- The photography page will consist of photos I've taken locally in Los Angeles or from my travels abroad.",
+  "bio": "The goal of this website is to further document my life and centralize things I'm interested in and working on all into one place. This will consist of an Engineering Portfolio, Travel Blog, and Photography Portfolio. \n\nEngineering: Education, work experience, and personal projects I am working on.\nTravel: Trip plans that I have completed and I am planning. \nPhotography: Photos I've taken locally in Los Angeles or during my travels abroad.",
   "education": [
     {
       "id": "a2406123-f445-43b7-92a7-59b11b655940",
@@ -7,9 +7,10 @@ window.siteContent = {
       "school": "West Lafayette, Main Campus",
       "ratio": 2.046908315565032,
       "image": "uploads/08a3898d-249f-4e6a-81ba-5befd6237555.jpg",
-      "thumb": "uploads/93bdd4ca-d354-4419-a0b4-ae8abade9413.jpg",
       "sample": false,
-      "description": "GPA: 3.77\nDean's List: 8x\nSemester Honors: 7x"
+      "description": "GPA: 3.77\nDean's List: 8x\nSemester Honors: 7x",
+      "thumb": "uploads/93bdd4ca-d354-4419-a0b4-ae8abade9413.jpg",
+      "pageWidth": 100
     },
     {
       "title": "B.S. in Mechanical Engineering",
@@ -17,7 +18,8 @@ window.siteContent = {
       "ratio": 3.964028776978417,
       "image": "uploads/0b262341-5eb4-4370-9c2d-3750f7c6c555.jpg",
       "thumb": "uploads/0b262341-5eb4-4370-9c2d-3750f7c6c555.jpg",
-      "description": "https://engineering.purdue.edu/ME"
+      "description": "https://engineering.purdue.edu/ME",
+      "pageWidth": 50
     },
     {
       "title": "Certificate in Entrepreneurship and Innovation",
@@ -25,7 +27,8 @@ window.siteContent = {
       "ratio": 3.3649635036496353,
       "image": "uploads/2ee01f7d-6822-4f19-bd95-16a4fc2f7a4b.jpg",
       "thumb": "uploads/2ee01f7d-6822-4f19-bd95-16a4fc2f7a4b.jpg",
-      "description": "https://www.purdue.edu/entr/"
+      "description": "https://www.purdue.edu/entr/",
+      "pageWidth": 51
     }
   ],
   "journal": [
@@ -36,15 +39,6 @@ window.siteContent = {
       "summary": "Test",
       "body": "Temp",
       "sample": false
-    },
-    {
-      "id": "dced7d69-ba96-42ca-b3c8-efba305134c4",
-      "title": "Test Entry 2",
-      "date": "2026-12-24",
-      "summary": "Test 2",
-      "body": "Test 2",
-      "sample": false,
-      "ratio": 1.5
     }
   ],
   "events": [
@@ -744,9 +738,12 @@ window.siteContent = {
     {
       "id": "1a1665b0-9b68-4f9d-9feb-302e6daca0a6",
       "title": "Gimbl - Engineering Toolbox",
-      "summary": "Engineering Toolbox",
-      "body": "Engineering Toolbox",
-      "tags": "",
+      "summary": "A mechanical engineering workbench for inspecting CAD models, checking tolerances and running preliminary stress analyses.",
+      "body": "I’m building Gimbl to answer the questions I ask when reviewing a mechanical assembly. Will the parts still fit at their tolerance limits? Where is the center of gravity? How does a load travel through the fasteners?\n\nI can import a STEP assembly, cut a section through it and select parallel edges to build a tolerance stack. Assigning materials to individual parts gives me a mass estimate and a center of gravity for the assembly.\n\nFor a first pass at finite element analysis, I can connect matching bolt holes with a rigid link, apply loads and constraints, and compare stress and displacement as I refine the mesh. These results guide design iterations and still need independent verification.",
+      "tags": "CAD · Tolerance analysis · FEA · Three.js · Open CASCADE",
+      "previewPhoto": {
+        "image": "uploads/33f979bb-4be8-43be-b5d3-b0c27b34f761.jpg"
+      },
       "sample": false
     },
     {
@@ -1822,17 +1819,230 @@ window.siteContent = {
     {
       "id": "1117cc25-08fa-43b2-9748-388d13a220c4",
       "title": "Japan & Hong Kong",
-      "summary": "Temp",
-      "body": "Temp",
+      "summary": "April 20 – May 6, 2023 · Tokyo, Osaka and Kyoto, then a week in Hong Kong.",
+      "body": "The plan starts with a camera in hand after dark in Tokyo. A bullet train west leads to family time in Osaka and an early morning at Fushimi Inari in Kyoto. Across the water in Hong Kong, the itinerary alternates between the harbor and the hiking trails above the city.",
       "sample": false,
-      "days": []
+      "days": [
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-20",
+          "date": "2023-04-20",
+          "title": "Day 1 · Across the Pacific",
+          "summary": "Los Angeles to Tokyo Haneda.",
+          "body": "Leave LAX in the morning for the roughly twelve-hour flight. Arrival in Tokyo falls on the following afternoon."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-21",
+          "date": "2023-04-21",
+          "title": "Day 2 · Ginza after dark",
+          "summary": "A first evening of street photography in Tokyo.",
+          "body": "Take the train from Haneda to Nihonbashi and drop off bags. Browse the Seiko and Moomin shops in Ginza, meet friends for dinner and photograph the lights in Ginza and Akihabara."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-22",
+          "date": "2023-04-22",
+          "title": "Day 3 · Narita by train",
+          "summary": "A day trip to Naritasan Shinshō-ji.",
+          "body": "Visit the temple for an omamori, then leave time for a walk and a meal before the train back to Tokyo."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-23",
+          "date": "2023-04-23",
+          "title": "Day 4 · Kappabashi and Asakusa",
+          "summary": "Kitchenware shops, Sensō-ji and an evening near Tokyo Skytree.",
+          "body": "Look for a Japanese knife and a Hasegawa cutting board in Kappabashi. Head to Asakusa for lunch and a visit to Sensō-ji, then walk around the base of Skytree before dinner."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-24",
+          "date": "2023-04-24",
+          "title": "Day 5 · Shibuya to the waterfront",
+          "summary": "Meiji Jingū, Shibuya Crossing and teamLab Planets.",
+          "body": "Start at Meiji Jingū and Yoyogi Park. The day’s wish list also includes Shinjuku Gyoen, Tsukiji and Odaiba, with a 5:30 p.m. visit to teamLab Planets."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-25",
+          "date": "2023-04-25",
+          "title": "Day 6 · The bullet train to Osaka",
+          "summary": "One last afternoon in Tokyo before heading west.",
+          "body": "Spend a few more hours in Ginza, with a possible return to Akihabara, then catch a late Shinkansen to Osaka."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-26",
+          "date": "2023-04-26",
+          "title": "Day 7 · Universal Studios Japan",
+          "summary": "A family day in Osaka.",
+          "body": "Set aside the whole day for Universal Studios Japan with the family."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-27",
+          "date": "2023-04-27",
+          "title": "Day 8 · Osaka with family",
+          "summary": "A second day together and a possible late train to Kyoto.",
+          "body": "Keep the day flexible in Osaka. The plan leaves the timing of the transfer to Kyoto open until evening or the next morning."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-28",
+          "date": "2023-04-28",
+          "title": "Day 9 · Arashiyama",
+          "summary": "Bamboo paths and the climb to Iwatayama.",
+          "body": "Explore the bamboo grove in western Kyoto and walk up to Arashiyama Monkey Park. An onsen is an option for the end of the day."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-29",
+          "date": "2023-04-29",
+          "title": "Day 10 · Fushimi Inari at sunrise",
+          "summary": "An early start among Kyoto’s torii gates.",
+          "body": "Aim for Fushimi Inari Taisha around 6 a.m., then slow down with a late morning at an onsen."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-30",
+          "date": "2023-04-30",
+          "title": "Day 11 · Osaka to Hong Kong",
+          "summary": "An afternoon arrival and a first look at Victoria Harbour.",
+          "body": "Fly from Kansai International Airport to Hong Kong. One option for the evening is a walk along the Tsim Sha Tsui waterfront and a Star Ferry crossing to Central."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-01",
+          "date": "2023-05-01",
+          "title": "Day 12 · Victoria Peak and the harbor",
+          "summary": "Central and Wan Chai by day, the skyline from the water by night.",
+          "body": "Explore Central, stop at the Wan Chai Computer Centre and hike up toward Victoria Peak. Finish with dinner and an evening harbor cruise."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-02",
+          "date": "2023-05-02",
+          "title": "Day 13 · Lantau Island",
+          "summary": "A cable car ride to the Big Buddha.",
+          "body": "Take the cable car to Ngong Ping and visit the Tian Tan Buddha. Leave Sunset Peak as an option if time and energy allow."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-03",
+          "date": "2023-05-03",
+          "title": "Day 14 · Dragon’s Back",
+          "summary": "A ridge hike and a search for dim sum.",
+          "body": "Head out on the Dragon’s Back trail. Back in town, the food list includes dim sum, soup dumplings and roast meats, with time for a possible photo walk."
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-04",
+          "date": "2023-05-04",
+          "title": "Day 15 · Hong Kong",
+          "summary": "An open day in the city.",
+          "body": ""
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-05",
+          "date": "2023-05-05",
+          "title": "Day 16 · One last day in Hong Kong",
+          "summary": "The final full day is free of scheduled activities.",
+          "body": ""
+        },
+        {
+          "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-06",
+          "date": "2023-05-06",
+          "title": "Day 17 · Departure from Hong Kong",
+          "summary": "An early start for Hong Kong International Airport.",
+          "body": "Leave time to explore the terminal and find dumplings before the flight."
+        }
+      ]
     },
     {
       "id": "52d02544-7db8-443a-9fcd-47676db53716",
       "title": "Europe Study Abroad",
-      "summary": "Temp",
-      "body": "Temp",
-      "sample": false
+      "summary": "May 7–19, 2018 · A Purdue transportation course in England, Germany and Austria.",
+      "body": "For thirteen days, our Purdue class studied how people and goods move through Europe. The itinerary took us from a narrowboat in Bath to the container terminals of Hamburg, with three airport tours and a visit to Airbus along the way.",
+      "sample": false,
+      "days": [
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-07",
+          "date": "2018-05-07",
+          "title": "Day 1 · London by bicycle",
+          "summary": "Buckingham Palace, Big Ben and Tower Bridge.",
+          "body": "Begin the course with a full day on bikes, breaking for lunch at Borough Market before an evening in smaller groups."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-08",
+          "date": "2018-05-08",
+          "title": "Day 2 · Westminster",
+          "summary": "Westminster Abbey and the Churchill War Rooms.",
+          "body": "Spend the morning at the abbey, then head underground to the wartime operations rooms. The afternoon is open for exploring London in small groups."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-09",
+          "date": "2018-05-09",
+          "title": "Day 3 · A narrowboat in Bath",
+          "summary": "Out by coach, onto the water and back by rail.",
+          "body": "Leave London early for a three-and-a-half-hour narrowboat trip. After some time in Bath, take the train from Bath Spa to London Paddington."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-10",
+          "date": "2018-05-10",
+          "title": "Day 4 · Two London airports",
+          "summary": "London City and Gatwick with Bechtel, then a flight to Munich.",
+          "body": "Tour London City Airport and meet the Bechtel team for lunch. Continue to Gatwick for a second airport visit before the evening flight to Germany."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-11",
+          "date": "2018-05-11",
+          "title": "Day 5 · Munich by Segway",
+          "summary": "A four-hour introduction to the city.",
+          "body": "The proposed route links Königsplatz and the museum district with the English Garden, the Eisbach and the old town. The afternoon is free for small-group exploring."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-12",
+          "date": "2018-05-12",
+          "title": "Day 6 · Munich Airport",
+          "summary": "A closer look at the third airport on the course.",
+          "body": "Travel from central Munich to the airport for a 90-minute group tour around midday, then return to the city for the afternoon."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-13",
+          "date": "2018-05-13",
+          "title": "Day 7 · Dachau",
+          "summary": "A visit to the Dachau Concentration Camp Memorial Site.",
+          "body": "Travel from Munich to the memorial site for a morning of remembrance and reflection."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-14",
+          "date": "2018-05-14",
+          "title": "Day 8 · Munich to Salzburg",
+          "summary": "A morning train to Austria and a Sound of Music bike tour.",
+          "body": "Arrive in Salzburg just before noon. After lunch and check-in, meet up for an afternoon ride to filming locations around the city."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-15",
+          "date": "2018-05-15",
+          "title": "Day 9 · Hallein’s salt mines",
+          "summary": "A day trip south of Salzburg.",
+          "body": "Take a guided tour underground at the Hallein salt mine. The ticket also includes the Celtic Village, with the afternoon open for small-group activities."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-16",
+          "date": "2018-05-16",
+          "title": "Day 10 · By rail to Hamburg",
+          "summary": "Two trains and an evening aboard Ferry 62.",
+          "body": "Leave Salzburg early and change trains in Munich for the long ride north. After arriving in Hamburg, head to the waterfront for street food and the evening ferry."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-17",
+          "date": "2018-05-17",
+          "title": "Day 11 · Hamburg by bicycle",
+          "summary": "A morning ride through the city.",
+          "body": "Join a three-and-a-half-hour bike tour, then split into smaller groups to explore Hamburg for the rest of the day."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-18",
+          "date": "2018-05-18",
+          "title": "Day 12 · Container ships and aircraft",
+          "summary": "Hamburg’s container harbor and the Airbus facility.",
+          "body": "Tour the port with a guide in the morning. After lunch at Bundt’s Gartenrestaurant, spend the afternoon at Airbus for the final technical visit of the course."
+        },
+        {
+          "id": "52d02544-7db8-443a-9fcd-47676db53716-2018-05-19",
+          "date": "2018-05-19",
+          "title": "Day 13 · Departure from Hamburg",
+          "summary": "The Purdue program ends in Hamburg.",
+          "body": "After twelve nights in Europe, the group parts ways for flights home or onward travel."
+        }
+      ]
     }
   ],
   "visitedPlaces": [

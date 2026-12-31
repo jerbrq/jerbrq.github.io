@@ -8,6 +8,7 @@
     const trip=siteContent.trips.findIndex(t=>t.id===link)
     const src=image||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+ratio*1200+'" height="1200"><rect width="100%" height="100%" fill="white"/></svg>')
     const button=document.createElement('button'), thumb=new Image()
+    pagePhotoSize(button,siteContent.photos[i])
     button.dataset.photo=i
     thumb.src=siteContent.photos[i].thumb||src
     thumb.alt=image?title:'Blank preview '+(i+1)+' — '+title

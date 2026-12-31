@@ -701,12 +701,15 @@ function buildStudio(root) {
      if(active)g.fillRect(x,372,width,5);
      x+=width+62
    });
-   const article=engineering.querySelector('article:not([hidden])');
+   const article=engineering.querySelector('article[role="tabpanel"]:not([hidden])');
+   const tab=engineering.querySelector('[role="tab"][aria-selected="true"]');
+   const heading=article?.querySelector('h2, .project-title')?.textContent || tab?.textContent || '';
+   const description=article?.querySelector('.project-description, .download, p')?.textContent || '';
    g.fillStyle=palette.text;g.font='bold 44px system-ui';
-   g.fillText(article.querySelector('h2, .project-title').textContent,88,490);
+   g.fillText(heading,88,490);
    g.font='30px system-ui';
    let line='',y=560;
-   for(const word of article.querySelector('p, .project-description').textContent.split(/\s+/)){
+   for(const word of description.split(/\s+/)){
      if(g.measureText(line+word).width>1050){g.fillText(line,88,y);y+=46;line=''}
      line+=word+' '
    }

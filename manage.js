@@ -59,7 +59,8 @@
   }
   function mediaItems(data){
     const records=['events','photos','trips','personal','professional','journal','education'].flatMap(key=>data[key].flatMap(item=>[item,...(item.days||[])]))
-    return [...(data.inserts||[]),...records.flatMap(item=>[item,item.previewPhoto,...(item.inserts||[]),...(item.outings||[]).flatMap(t=>t.inserts||[])].filter(Boolean))]
+    const items=[...(data.inserts||[]),...records.flatMap(item=>[item,item.previewPhoto,...(item.inserts||[]),...(item.outings||[]).flatMap(t=>t.inserts||[])].filter(Boolean))]
+    return items.flatMap(item=>[item,item.original,...(item.extraFrames||[]).map(frame=>frame?.original)].filter(Boolean))
   }
   function paths(data){
     const files=new Set()
@@ -78,7 +79,7 @@
     const view=structuredClone(draft)
     for(const item of mediaItems(view)){
       for(const field of ['extras','extraThumbs'])if(item[field])item[field]=item[field].map(path=>media.get(path)?.url||path)
-      for(const field of ['image','thumb'])if(media.has(item[field]))item[field]=media.get(item[field]).url
+      for(const field of ['image','thumb','darkImage'])if(media.has(item[field]))item[field]=media.get(item[field]).url
     }
     if(media.has(view.resume))view.resume=media.get(view.resume).url
     view.events.push(...structuredClone(privateDraft))
@@ -93,7 +94,7 @@
       else throw Error('Unknown event visibility.')
     }
     privateDraft=structuredClone(hidden)
-    draft=JSON.parse(JSON.stringify({...view,events:publicEvents},(k,v)=>['extras','extraThumbs'].includes(k)?v.map(url=>names.get(url)||url):['image','thumb','resume'].includes(k)&&names.has(v)?names.get(v):v))
+    draft=JSON.parse(JSON.stringify({...view,events:publicEvents},(k,v)=>['extras','extraThumbs'].includes(k)?v.map(url=>names.get(url)||url):['image','thumb','darkImage','resume'].includes(k)&&names.has(v)?names.get(v):v))
   }
   function upload(blob){
     const name='uploads/'+crypto.randomUUID()+(blob.type==='application/pdf'?'.pdf':'.jpg')

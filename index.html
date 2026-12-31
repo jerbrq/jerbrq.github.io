@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal Website</title>
-<link rel="stylesheet" href="style.css?v=hk1">
+<link rel="stylesheet" href="style.css?v=gimbl1">
 <script>
 if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   try{document.documentElement.classList.toggle('night',localStorage.getItem('jeremy-desk-light')==='true')}catch{}
@@ -56,10 +56,8 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
   <button role="tab" id="tab-personal" aria-controls="personal" aria-selected="false" tabindex="-1">Personal</button>
 </div>
 <article role="tabpanel" id="resume" aria-labelledby="tab-resume" tabindex="0">
-  <h2>Jeremy Bourque</h2>
-  <p>Resume placeholder</p>
-  <a class="download" href="resume.pdf" download="Jeremy-Bourque-Resume-Placeholder.pdf">↓ Download PDF</a>
-  <img src="resume-preview.png" alt="Jeremy Bourque resume placeholder. Experience, education, skills and projects coming soon.">
+  <img src="resume-preview.png" alt="Résumé preview">
+  <a class="download" href="resume.pdf" download="Jeremy-Bourque-Resume.pdf">↓ Download PDF</a>
 </article>
 <article role="tabpanel" id="education" aria-labelledby="tab-education" tabindex="0" hidden></article>
 <article role="tabpanel" id="professional" aria-labelledby="tab-professional" tabindex="0" hidden></article>
@@ -134,6 +132,13 @@ engineeringTabs.forEach((tab,i)=>{
 });
 function showPage(id = location.hash.slice(1)) {
   window.showTrip?.(id);
+  if(id==='engineering/gimbl'){
+    id='engineering';
+    selectTab(document.getElementById('tab-personal'));
+    const project=document.getElementById('gimbl');
+    if(project)project.open=true;
+    requestAnimationFrame(()=>document.getElementById('gimbl')?.scrollIntoView({block:'start'}));
+  }
   if(id.startsWith('travel/')) id='travel';
   const page = document.getElementById(id) || document.getElementById("desk");
   for (const section of document.querySelectorAll('section')) section.hidden = section !== page;
@@ -158,19 +163,19 @@ window.addEventListener("hashchange", event => {
 showPage();
 </script>
 <script src="world.js?v=visits1"></script>
-<script src="content.js?v=hk1"></script>
+<script src="content.js?v=gimbl1"></script>
 <script>
 if(parent!==window && new URLSearchParams(location.search).has('editing')){
   try{if(parent.websiteSession)window.siteContent=parent.websiteSession.read()}catch{}
 }
 </script>
-<script src="publish.js?v=hk1"></script>
+<script src="publish.js?v=gimbl1"></script>
 <script src="calendar.js?v=areas1"></script>
 <script src="three.min.js"></script>
-<script src="studio.js?v=areas1"></script>
-<script src="motion.js?v=visits1"></script>
-<script src="gallery.js?v=direct2"></script>
-<script src="fields.js?v=areas1"></script>
+<script src="studio.js?v=deskfix1"></script>
+<script src="motion.js?v=deskfix1"></script>
+<script src="gallery.js?v=photoedit1"></script>
+<script src="fields.js?v=photoedit1"></script>
 <script>
 if(window.localEditor){
   document.querySelector('.edit-site').remove()

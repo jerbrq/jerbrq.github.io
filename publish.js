@@ -1,3 +1,9 @@
+function pagePhotoSize(node,pic){
+  if(!pic?.pageWidth)return
+  node.style.width=Math.min(100,Math.max(10,pic.pageWidth))+'%'
+  node.style.marginInline='auto'
+  node.style.alignSelf='center'
+}
 (function render(data){
   const vehiclePaths={
     plane:'M21 3Q20 2 17 4L13 8 3 6 1 8 10 12 6 17 2 16 1 17 5 20 7 23 8 22 7 18 12 14 16 23 18 21 16 11 20 7Q22 4 21 3Z',
@@ -186,6 +192,7 @@
       b.type='button'
       const img=add(b,'img')
       img.loading='lazy'
+      pagePhotoSize(b,pic)
       img.src=pic.thumb||pic.image
       img.alt=post.title||'View photo'
       b.onclick=()=>openImage(img,pic.image,img.alt)
@@ -196,6 +203,8 @@
   function renderStory(parent,key,post,compact,planned=false){
       const trip=key==='trips'
       const item=add(parent,trip?'article':'details','','project')
+      const gimbl=key==='personal'&&post.id==='1a1665b0-9b68-4f9d-9feb-302e6daca0a6'
+      if(gimbl)item.id='gimbl'
       if(key==='days')item.dataset.dayId=post.id
       const summary=add(item,trip?'a':'summary')
       if(trip)summary.href='#travel/'+encodeURIComponent(post.id)
@@ -256,6 +265,7 @@
         if(post.image){
           const cover=add(panel,'img','','trip-cover')
           cover.loading='lazy'
+          pagePhotoSize(cover,post)
           cover.src=post.image
           cover.alt=post.title
         }
@@ -267,6 +277,17 @@
         return
       }
       const body=add(item,'div','','project-body')
+      if(gimbl){
+        if(location.hash==='#engineering/gimbl')item.open=true
+        const host=add(body,'div','','gimbl-preview')
+        const observer=new IntersectionObserver(entries=>{
+          if(!entries.some(entry=>entry.isIntersecting))return
+          observer.disconnect()
+          if(typeof T!=='undefined')mountGimbl(host)
+          else window.addEventListener('DOMContentLoaded',()=>mountGimbl(host),{once:true})
+        })
+        observer.observe(host)
+      }
       if(key==='days'&&post.image){
         const images=[post.image,...(post.extras||[])]
         const grid=add(body,'div','','day-gallery')
@@ -277,11 +298,13 @@
           const img=add(button,'img')
           img.loading='lazy'
           img.alt=post.title+' · Photo '+(i+1)
+          pagePhotoSize(button,i?post.extraFrames?.[i-1]:post)
           img.src=(i?post.extraThumbs?.[i-1]:post.thumb)||url
           button.onclick=()=>openImage(img,url,img.alt)
         })
       }else if(post.image){
         const large=add(body,'img')
+        pagePhotoSize(large,post)
         large.src=post.image
         if(!compact){
           large.alt=post.title
@@ -556,6 +579,7 @@
     const figure=add(photos,'figure')
     const open=add(figure,'button','','degree-open')
     open.ariaLabel=degree.title
+    pagePhotoSize(open,degree)
     if(degree.ratio)open.style.aspectRatio=degree.ratio
     const thumb=add(open,'img')
     thumb.src=degree.thumb||degree.image||blank
@@ -567,7 +591,6 @@
     photoArea(caption,degree,'description')
   }
   if(data.resume){
-    find('#resume p').textContent='Résumé'
     const link=find('#resume a')
     link.href=data.resume
     link.download='Jeremy-Bourque-Resume.pdf'
@@ -578,3 +601,149 @@
   }
   photoArea(find('#resume').lastElementChild,data,'resumeNotes')
 })(window.siteContent)
+
+// Lightweight version of Gimbl's bundled bearing support example.
+function gimblAssembly(T){
+ const model=new T.Group()
+ function part(geometry,name,color){
+   const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color,metalness:.22,roughness:.48,side:T.DoubleSide}))
+   mesh.name=name
+   mesh.position.y=-35
+   mesh.userData.finish=color
+   model.add(mesh)
+ }
+function circle(r,x=0,y=0){
+ const h=new T.Path()
+ h.absarc(x,y,r,0,2*Math.PI)
+ // Close sampled loops exactly so bevels have no near-zero seam segment.
+ const sample=h.getPoints.bind(h)
+ h.getPoints=n=>{const vertices=sample(n);vertices.at(-1).copy(vertices[0]);return vertices}
+ return h
+}
+function extrude(s,d){return new T.ExtrudeGeometry(s,{depth:d,curveSegments:32,bevelThickness:.55,bevelSize:.55,bevelSegments:3}).translate(0,0,-d/2)}
+function ring(r,h,d){
+ let s=new T.Shape();s.getPoints=circle(r).getPoints
+ if(h)s.holes.push(circle(h))
+ return extrude(s,d).translate(0,41,0)
+}
+ let s=new T.Shape()
+ s.moveTo(-74,-24);s.lineTo(74,-24);s.quadraticCurveTo(80,-24,80,-18);s.lineTo(80,18);s.quadraticCurveTo(80,24,74,24);s.lineTo(-74,24);s.quadraticCurveTo(-80,24,-80,18);s.lineTo(-80,-18);s.quadraticCurveTo(-80,-24,-74,-24)
+ for(let x of [-64,64])s.holes.push(circle(7,x))
+ part(extrude(s,11).rotateX(-Math.PI/2),'Mounting plate',0x477ba6)
+ s=new T.Shape();s.moveTo(-51,6.1);s.lineTo(-34,48);s.absarc(0,41,34.71,Math.PI-.204,.204,true);s.lineTo(51,6.1);s.closePath();s.holes.push(circle(24.6,0,41))
+ part(extrude(s,34),'Housing',0x366a96)
+ part(ring(23.5,16,41),'Bronze sleeve',0xd99948)
+ part(ring(15,0,107),'Shaft',0xb4c2cf)
+ return model
+}
+
+function mountGimbl(host){
+  function make(parent,tag,cls,label=''){
+    const node=document.createElement(tag)
+    node.className=cls
+    node.textContent=label
+    parent.append(node)
+    return node
+  }
+  const head=make(host,'div','gimbl-head')
+  make(head,'strong','','GIMBL')
+  make(head,'span','','Bearing support')
+  make(head,'small','','Geometry preview')
+  const stage=make(host,'div','gimbl-stage')
+  const canvas=make(stage,'canvas','')
+  canvas.tabIndex=0
+  canvas.setAttribute('aria-label','Bearing support. Drag or use arrow keys to rotate.')
+  const tip=make(stage,'div','gimbl-tip','Drag to rotate · Select a part below to isolate it')
+  const tools=make(host,'div','gimbl-tools')
+  const model=gimblAssembly(T)
+  const scene=new T.Scene(),cam=new T.OrthographicCamera(-100,100,100,-100,1,1200)
+  const light=new T.DirectionalLight(0xffffff,2.4)
+  light.position.set(3,6,5)
+  scene.add(model,light,new T.HemisphereLight(0xffffff,0xa3b5ce,2))
+  const gl=canvas.getContext('webgl2',{antialias:true,alpha:true})
+  const renderer=gl?new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true}):null
+  renderer?.setPixelRatio(Math.min(devicePixelRatio,2))
+  let yaw=.59,pitch=.38,active=-1
+  function draw(){
+    const w=stage.clientWidth,h=stage.clientHeight
+    if(!w||!h)return
+    const unit=Math.min(w/205,h/182)
+    model.rotation.set(pitch,-yaw,0,'XYZ')
+    if(renderer){
+      cam.position.z=450
+      cam.left=-(cam.right=w/(2*unit))
+      cam.bottom=-(cam.top=h/(2*unit))
+      cam.updateProjectionMatrix()
+      renderer.setSize(w,h,false)
+      renderer.render(scene,cam)
+    }else drawBearing2D(canvas,model,w,h,unit)
+  }
+  const buttons=['Assembly',...model.children.map(m=>m.name)].map((name,i)=>{
+    const button=make(tools,'button','',name)
+    button.type='button'
+    button.onclick=()=>select(i-1)
+    return button
+  })
+  function select(index){
+    active=index
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active+1)))
+    model.children.forEach((m,i)=>{
+      m.visible=active===-1||i===active
+      m.position.y=active===-1?-35:i===0?0:-41
+    })
+    draw()
+  }
+  const reset=make(tools,'button','','Reset view')
+  reset.type='button'
+  reset.onclick=()=>{yaw=.59;pitch=.38;select(-1)}
+  function rotate(x,y){
+    yaw-=x
+    pitch=Math.max(-1.57,Math.min(1.57,pitch+y))
+    draw()
+  }
+  canvas.onpointerdown=e=>{
+    if(!e.isPrimary)return
+    canvas.setPointerCapture(e.pointerId)
+    let x=e.clientX,y=e.clientY
+    canvas.onpointermove=m=>{
+      if(m.pointerId!==e.pointerId)return
+      rotate((m.clientX-x)*.012,(m.clientY-y)*.012)
+      x=m.clientX;y=m.clientY
+    }
+  }
+  canvas.onlostpointercapture=()=>{canvas.onpointermove=null}
+  canvas.onkeydown=e=>{
+    const delta={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key]
+    if(delta){e.preventDefault();rotate(...delta)}
+  }
+  select(-1)
+  new ResizeObserver(draw).observe(stage)
+}
+
+// Painter's algorithm for browsers where hardware acceleration is disabled.
+function drawBearing2D(canvas,model,w,h,unit){
+  const ctx=canvas.getContext('2d')
+  canvas.width=w*2;canvas.height=h*2
+  ctx.setTransform(2*unit,0,0,-2*unit,w,h)
+  model.updateMatrixWorld(true)
+  const faces=[]
+  for(const mesh of model.children){
+    if(!mesh.visible)continue
+    const points=mesh.geometry.attributes.position
+    const point=i=>new T.Vector3().fromBufferAttribute(points,i).applyMatrix4(mesh.matrixWorld)
+    for(let i=0;i<points.count;i+=3){
+      const a=point(i),b=point(i+1),c=point(i+2)
+      const n=b.clone().sub(a).cross(c.clone().sub(a)).normalize()
+      if(n.z<=0)continue
+      const shade=.66+.48*Math.max(0,.36*n.x+.72*n.y+.59*n.z)
+      const rgb=[16,8,0].map(k=>Math.round((mesh.userData.finish>>k&255)*shade))
+      faces.push({a,b,c,z:a.z+b.z+c.z,color:'rgb('+rgb+')'})
+    }
+  }
+  ctx.lineWidth=.55/unit
+  for(const {a,b,c,color} of faces.sort((a,b)=>a.z-b.z)){
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.closePath()
+    ctx.fillStyle=ctx.strokeStyle=color
+    ctx.fill();ctx.stroke()
+  }
+}

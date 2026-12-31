@@ -14,6 +14,7 @@ function restore(){
   stop();
   pose=null;
   scene.classList.remove('live');
+  scene.querySelector('canvas')?.remove();
   for(const [link,style] of fallback)link.style.cssText=style;
 }
 try{

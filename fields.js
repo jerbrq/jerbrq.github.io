@@ -42,10 +42,10 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
   document.addEventListener('click',e=>{trigger=e.target.closest('.edit-tools,.degree-open,.cms,.gallery button')},true)
   window.addEventListener('hashchange',()=>modal.close())
   const names={education:'education entry',photos:'photograph',trips:'trip',days:'day',events:'event',journal:'journal entry',personal:'personal project',professional:'professional project',resume:'résumé'}
-  async function upload(file){
+  async function upload(file,thumbnail=true){
     if(file.size>=40*1024*1024)throw Error('Choose a file smaller than 40 MB.')
     if(file.type==='application/pdf')return send('upload',file)
-    const bitmap=await createImageBitmap(file)
+    const bitmap=file instanceof HTMLCanvasElement?file:await createImageBitmap(file)
     const ratio=bitmap.width/bitmap.height
     async function jpeg(width,quality){
       const canvas=document.createElement('canvas')
@@ -59,12 +59,154 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     }
     try{
       const image=await jpeg(bitmap.width,.95)
-      return {ratio,image,thumb:bitmap.width>900?await jpeg(900,.84):image}
-    }finally{bitmap.close()}
+      return {ratio,image,thumb:thumbnail&&bitmap.width>900?await jpeg(900,.84):image}
+    }finally{bitmap.close?.()}
+  }
+  function replacePicture(target,pic){
+    delete target.thumb
+    delete target.original
+    delete target.crop
+    Object.assign(target,pic)
+  }
+  function photoControls(row,pic,commit=apply,resize=true){
+    if(!pic?.image)return
+    if(resize)button(row,'Resize',()=>adjustPhoto(pic,commit,false))
+    button(row,'Crop',()=>adjustPhoto(pic,commit,true))
+  }
+  function adjustPhoto(pic,commit,cropping){
+    const dialog=el(document.body,'dialog','','photo-adjust')
+    const source=pic.original||pic
+    const title=el(dialog,'h2',cropping?'Crop photo':'Resize on page')
+    dialog.setAttribute('aria-label',title.textContent)
+    el(dialog,'p',cropping?'Drag the corners to trim edges. Drag inside to move the crop.':'Choose how much of the available width this photo uses.')
+    if(cropping)el(dialog,'small','Reset restores the original. Publishing also makes the original file public.')
+    const stage=el(dialog,'div','','adjust-stage')
+    const frame=el(stage,'div','','adjust-frame')
+    const img=el(frame,'img')
+    img.draggable=false
+    img.alt='Photo preview'
+    const status=el(dialog,'output')
+    const controls=el(dialog,'div','','adjust-controls')
+    const actions=el(dialog,'div','','adjust-actions')
+    let width=pic.pageWidth||100
+    const full=[0,0,1,1], rect=[...(pic.crop||full)]
+    const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
+    let draw,reset
+    if(!cropping){
+      const range=el(controls,'input')
+      range.type='range';range.min=10;range.max=100;range.value=width
+      range.ariaLabel='Page width in percent'
+      draw=()=>{
+        range.value=width
+        frame.style.width=width+'%'
+        status.textContent=width+'% of available width'
+      }
+      range.oninput=()=>{width=Number(range.value);draw()}
+      reset=()=>{width=100;draw()}
+    }else{
+      const box=el(frame,'div','','crop-box')
+      for(const corner of ['lt','rt','lb','rb']){
+        const handle=el(box,'span','','crop-grip '+corner)
+        handle.dataset.corner=corner
+      }
+      const inputs=['Left','Top','Right','Bottom'].map((name,i)=>{
+        const label=el(controls,'label',name+' %')
+        const input=el(label,'input')
+        input.type='number';input.min=0;input.max=98;input.step=0.01
+        input.oninput=()=>{
+          if(input.value==='')return
+          setEdge(i,i<2?input.value/100:1-input.value/100)
+          draw(input)
+        }
+        input.onchange=()=>draw()
+        return input
+      })
+      function setEdge(i,v){
+        rect[i]=i<2?clamp(v,0,rect[i+2]-.02):clamp(v,rect[i-2]+.02,1)
+      }
+      draw=active=>{
+        const [l,t,r,b]=rect
+        box.style.inset=[t,1-r,1-b,l].map(v=>v*100+'%').join(' ')
+        inputs.forEach((input,i)=>{if(active!==input)input.value=+(100*(i<2?rect[i]:1-rect[i])).toFixed(2)})
+        status.textContent=Math.max(1,Math.round((r-l)*img.naturalWidth))+' × '+Math.max(1,Math.round((b-t)*img.naturalHeight))+' px'
+      }
+      box.onpointerdown=e=>{
+        if(!e.isPrimary||e.button!==0)return
+        e.preventDefault()
+        const corner=e.target.dataset.corner
+        const bounds=frame.getBoundingClientRect(),[l,t,r,b]=rect
+        box.setPointerCapture(e.pointerId)
+        box.onpointermove=event=>{
+          if(event.pointerId!==e.pointerId)return
+          const dx=(event.clientX-e.clientX)/bounds.width,dy=(event.clientY-e.clientY)/bounds.height
+          if(corner){
+            if(corner[0]==='l')setEdge(0,l+dx);else setEdge(2,r+dx)
+            if(corner[1]==='t')setEdge(1,t+dy);else setEdge(3,b+dy)
+          }else{
+            const x=clamp(dx,-l,1-r),y=clamp(dy,-t,1-b)
+            rect.splice(0,4,l+x,t+y,r+x,b+y)
+          }
+          draw()
+        }
+        box.onlostpointercapture=()=>{box.onpointermove=null}
+      }
+      reset=()=>{rect.splice(0,4,...full);draw()}
+    }
+    button(actions,'Reset',reset)
+    button(actions,'Cancel',()=>dialog.close())
+    async function cropImage(image,thumbnail=true){
+      const [l,t,r,b]=rect,w=image.naturalWidth,h=image.naturalHeight
+      const canvas=document.createElement('canvas')
+      canvas.width=Math.max(1,Math.round((r-l)*w))
+      canvas.height=Math.max(1,Math.round((b-t)*h))
+      canvas.getContext('2d').drawImage(image,l*w,t*h,(r-l)*w,(b-t)*h,0,0,canvas.width,canvas.height)
+      return upload(canvas,thumbnail)
+    }
+    const done=button(actions,'Apply',async()=>{
+      dialog.inert=true
+      try{
+        if(!cropping)pic.pageWidth=width
+        else if(rect.every((v,i)=>v===full[i])){
+          if(pic.original)replacePicture(pic,pic.original)
+        }else if(!pic.crop||rect.some((v,i)=>v!==pic.crop[i])){
+          status.textContent='Preparing crop…'
+          const result=await cropImage(img)
+          if(source.darkImage){
+            const dark=new Image()
+            dark.src=source.darkImage
+            await dark.decode()
+            result.darkImage=(await cropImage(dark,false)).image
+          }
+          pic.original={image:source.image,thumb:source.thumb,darkImage:source.darkImage,ratio:source.ratio||img.naturalWidth/img.naturalHeight}
+          pic.crop=rect
+          Object.assign(pic,result)
+        }
+        dialog.close()
+        commit()
+      }catch(err){status.textContent=err.message}
+      finally{dialog.inert=false}
+    },'accent')
+    done.disabled=true
+    img.onload=()=>{
+      if(cropping)frame.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight)
+      draw();done.disabled=false
+    }
+    img.onerror=()=>{status.textContent='Photo unavailable. Check the image and try again.'}
+    img.src=cropping?source.image:pic.thumb||pic.image
+    dialog.oncancel=e=>{if(dialog.inert)e.preventDefault()}
+    dialog.onclose=()=>dialog.remove()
+    dialog.showModal()
+  }
+
+  function dayPicture(post,i){
+    return i?{...post.extraFrames?.[i-1],image:post.extras[i-1],thumb:post.extraThumbs?.[i-1]}:post
+  }
+  function frameData({original,crop,pageWidth,ratio}={}){
+    return {original,crop,pageWidth,ratio}
   }
   function dayPhotos(form,day,trip){
     const pictures=[day.image,...(day.extras||[])].filter(Boolean).map((image,i)=>({
-      image,thumb:(i?day.extraThumbs?.[i-1]:day.thumb)||image
+      ...frameData(dayPicture(day,i)),image,thumb:(i?day.extraThumbs?.[i-1]:day.thumb)||image
     }))
     let primary=pictures[day.previewIndex||0]
     let cover=trip.previewDay===day.id?pictures[trip.previewIndex||0]:null
@@ -134,6 +276,8 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
         delete pic.file
         Object.assign(pic,result)
       }
+      Object.assign(day,frameData(pictures[0]))
+      day.extraFrames=pictures.slice(1).map(frameData)
       day.image=pictures[0]?.image
       day.thumb=pictures[0]?.thumb
       day.extras=pictures.slice(1).map(pic=>pic.image)
@@ -202,7 +346,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       const img=el(node,'img')
       img.src=pic.thumb||pic.image
       img.alt=''
-      reset.hidden=false
+      crop.hidden=reset.hidden=false
       changed()
     }
     const reset=button(node.parentElement,'×',e=>{
@@ -211,7 +355,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       if(custom)return apply()
       node.className=initial.className+' replace-photo'
       node.replaceChildren(...initial.cloneNode(true).childNodes)
-      reset.hidden=true
+      crop.hidden=reset.hidden=true
       changed()
     },'reset-preview')
     reset.title='Restore original preview'
@@ -221,6 +365,11 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     frame.className='preview-frame'
     node.before(frame)
     frame.append(node,reset)
+    const crop=button(frame,'Crop',e=>{
+      e.preventDefault();e.stopPropagation()
+      adjustPhoto(post.previewPhoto,apply,true)
+    },'crop-preview')
+    crop.hidden=!custom
     replaceOnClick(node,show)
     return show
   }
@@ -280,23 +429,25 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
         start=next.offset
         const box=el(block,'div','','editable-image')
         const image=el(box,'img')
+        pagePhotoSize(image,next)
         image.src=next.thumb||next.image
         image.alt=''
         replaceOnClick(image,pic=>{
-          Object.assign(next,pic)
+          replacePicture(next,pic)
           image.src=pic.thumb
           changed()
         })
         imageActions(box,()=>next,preview,cover,()=>{
           record.inserts.splice(record.inserts.indexOf(next),1)
           changed();paint()
-        })
+        },()=>{changed();paint()})
       }
     }
     paint()
   }
-  function imageActions(box,get,preview,cover,remove){
+  function imageActions(box,get,preview,cover,remove,commit=apply){
     const row=el(box,'div','','image-actions')
+    photoControls(row,get(),commit)
     if(preview)button(row,'Use as preview',()=>preview(get()))
     if(cover)button(row,'Trip cover',()=>cover(get()))
     button(row,'Remove',remove)
@@ -309,10 +460,12 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       box.className='editable-image'
       node.before(box)
       box.append(node)
-      const get=()=>i?{image:post.extras[i-1],thumb:post.extraThumbs?.[i-1]}:post
+      const current=dayPicture(post,i)
+      const get=()=>current
       replaceOnClick(node,pic=>{
-        if(!i){delete post.darkImage;Object.assign(post,pic)}
+        if(!i){delete post.darkImage;replacePicture(post,pic)}
         else{
+          if(post.extraFrames)post.extraFrames[i-1]={}
           post.extraThumbs??=[...post.extras]
           post.extras[i-1]=pic.image
           post.extraThumbs[i-1]=pic.thumb
@@ -322,6 +475,10 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       imageActions(box,get,preview,cover,()=>{
         const photos=[post.image,...(post.extras||[])]
         const thumbs=photos.map((src,j)=>(j?post.extraThumbs?.[j-1]:post.thumb)||src)
+        const frames=photos.map((_,j)=>frameData(dayPicture(post,j)))
+        frames.splice(i,1)
+        Object.assign(post,frameData(frames.shift()))
+        if(trip)post.extraFrames=frames
         photos.splice(i,1);thumbs.splice(i,1)
         const adjust=n=>n>i?n-1:n===i?0:n||0
         delete post.darkImage
@@ -334,6 +491,15 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
             trip.previewIndex=adjust(trip.previewIndex)
             if(!post.image)delete trip.previewDay
           }
+        }
+        apply()
+      },()=>{
+        if(i){
+          post.extraFrames??=[]
+          post.extraFrames[i-1]=frameData(current)
+          post.extraThumbs??=[...post.extras]
+          post.extras[i-1]=current.image
+          post.extraThumbs[i-1]=current.thumb||current.image
         }
         apply()
       })
@@ -451,7 +617,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       file=field(degree?'Credential photo':pdf?'PDF file':'Drop a photo here or choose a file','media','file',pdf||photo&&!old)
       file.accept=pdf?'application/pdf':'image/jpeg,image/png,image/webp'
       if(item.image&&!photo)button(form,degree?'Remove diploma':'Remove picture',e=>{
-        delete item.darkImage;delete item.extras;delete item.image;delete item.thumb;delete item.diplomaPDF;e.target.textContent=degree?'Diploma removed':'Picture removed'
+        delete item.darkImage;delete item.extras;delete item.image;delete item.thumb;delete item.original;delete item.crop;delete item.diplomaPDF;e.target.textContent=degree?'Diploma removed':'Picture removed'
       })
     }
     if(photo){
@@ -505,7 +671,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
           if(pdf!==(selected.type==='application/pdf'))throw Error('Choose the correct file type.')
           const result=await upload(selected)
           if(pdf)data.resume=result
-          else {delete item.extras;delete item.darkImage;Object.assign(item,result)}
+          else {delete item.extras;delete item.darkImage;replacePicture(item,result)}
         }
         if(!pdf){
           item.sample=false
@@ -657,9 +823,12 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     editArea(intro,trip,cover)
     const hero=panel.querySelector('.trip-cover')
     if(hero){
-      replaceOnClick(hero,pic=>{Object.assign(trip,pic);apply()})
-      const remove=button(panel,'Remove cover',()=>{delete trip.image;delete trip.thumb;apply()})
-      hero.after(remove)
+      replaceOnClick(hero,pic=>{replacePicture(trip,pic);apply()})
+      const remove=button(panel,'Remove cover',()=>{delete trip.image;delete trip.thumb;delete trip.original;delete trip.crop;apply()})
+      const tools=el(panel,'div','','image-actions')
+      hero.after(tools)
+      photoControls(tools,trip)
+      tools.append(remove)
     }
     const controls=el(panel,'div','','cms-row edit-tools')
     intro.after(controls)
@@ -687,6 +856,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     b.before(tile)
     tile.append(b)
     const actions=el(tile,'div','','image-actions')
+    photoControls(actions,data.photos[Number(b.dataset.photo)])
     button(actions,'Settings',()=>edit('photos',Number(b.dataset.photo)))
     button(actions,'Remove',()=>{
       if(!confirm('Remove this photograph from the portfolio?'))return
@@ -699,7 +869,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     if(!b)return
     e.stopPropagation()
     const i=Number(b.dataset.photo)
-    pickPhotos(b,([pic])=>{Object.assign(data.photos[i],pic,{sample:false});apply()})
+    pickPhotos(b,([pic])=>{replacePicture(data.photos[i],{...pic,sample:false});apply()})
   },true)
   const education=$('#education')
   education.prepend(tool(education,'plus','Add education',()=>edit('education')))
@@ -708,14 +878,16 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     inline(caption.querySelector('.project-title'),'title',data.education[i])
     inline(caption.querySelector('.project-description'),'school',data.education[i])
     editArea(tile.closest('figure').querySelector('.photo-area'),data.education[i])
+    photoControls(tile.parentElement,data.education[i])
     if(data.education[i].image)button(tile.parentElement,'Remove photo',()=>{
+      delete data.education[i].original;delete data.education[i].crop
       delete data.education[i].image
       delete data.education[i].thumb
       delete data.education[i].ratio
       apply()
     })
     tile.disabled=false
-    replaceOnClick(tile,pic=>{Object.assign(data.education[i],pic);apply()})
+    replaceOnClick(tile,pic=>{replacePicture(data.education[i],pic);apply()})
     tool(tile.parentElement,'settings','Settings',()=>edit('education',i))
     el(tile,'span',data.education[i].image?'Edit photo':'+ Upload photo')
   })
