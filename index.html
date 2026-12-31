@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal Website</title>
-<link rel="stylesheet" href="style.css?v=about1">
+<link rel="stylesheet" href="style.css?v=about3">
 <script>
 if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   try{document.documentElement.classList.toggle('night',localStorage.getItem('jeremy-desk-light')==='true')}catch{}
@@ -49,7 +49,7 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
   <a href="#engineering">
     <span class="about-icon"><img src="engineering-mini.png" width="216" height="162" alt=""></span>
     <h2>Engineering <span aria-hidden="true">↗</span></h2>
-    <ul><li>Résumé and education</li><li>Professional projects</li><li>Gimbl, my engineering app</li></ul>
+    <ul><li>Resume and education</li><li>Professional projects</li><li>Gimbl, my engineering app</li></ul>
   </a>
   <a href="#travel">
     <span class="about-icon"><img src="travel-mini.png" width="216" height="162" alt=""></span>
@@ -73,7 +73,7 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
   <button role="tab" id="tab-personal" aria-controls="personal" aria-selected="false" tabindex="-1">Personal</button>
 </div>
 <article role="tabpanel" id="resume" aria-labelledby="tab-resume" tabindex="0">
-  <img src="resume-preview.png" alt="Résumé preview">
+  <img src="resume-preview.png" alt="Resume preview">
   <a class="download" href="resume.pdf" download="Jeremy-Bourque-Resume.pdf">↓ Download PDF</a>
 </article>
 <article role="tabpanel" id="education" aria-labelledby="tab-education" tabindex="0" hidden></article>
@@ -180,19 +180,19 @@ window.addEventListener("hashchange", event => {
 showPage();
 </script>
 <script src="world.js?v=visits1"></script>
-<script src="content.js?v=about1"></script>
+<script src="content.js?v=about3"></script>
 <script>
 if(parent!==window && new URLSearchParams(location.search).has('editing')){
   try{if(parent.websiteSession)window.siteContent=parent.websiteSession.read()}catch{}
 }
 </script>
-<script src="publish.js?v=about1"></script>
+<script src="publish.js?v=about3"></script>
 <script src="calendar.js?v=areas1"></script>
 <script src="three.min.js"></script>
 <script src="studio.js?v=deskfix1"></script>
 <script src="motion.js?v=deskfix1"></script>
 <script src="gallery.js?v=mobilephotos1"></script>
-<script src="fields.js?v=resumedate1"></script>
+<script src="fields.js?v=3-resumedate1"></script>
 <script>
 if(window.localEditor){
   document.querySelector('.edit-site').remove()

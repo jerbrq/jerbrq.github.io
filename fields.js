@@ -1,7 +1,7 @@
 function editingFields({privateReady=false,data,el,button,apply,send,changed}){
   const $=s=>document.querySelector(s)
   const mirrors=new WeakMap()
-  const hints={deskNotes:'Optional note below the desk',description:'Add a note',resumeNotes:'Add a note below your résumé',engineeringIntro:'Introduce your engineering work',calendarIntro:'Add a calendar introduction',photoIntro:'Introduce your portfolio',travelIntro:'Introduce your trips',bio:'Write about yourself',contact:'Add your public contact details',title:'Title',summary:'Short preview',body:'Write here',tags:'Skills or tools',school:'School',notes:'Notes',status:'Timing',accommodations:'Where to stay',transportation:'Getting around'}
+  const hints={deskNotes:'Optional note below the desk',description:'Add a note',resumeNotes:'Add a note below your Resume',engineeringIntro:'Introduce your engineering work',calendarIntro:'Add a calendar introduction',photoIntro:'Introduce your portfolio',travelIntro:'Introduce your trips',bio:'Write about yourself',contact:'Add your public contact details',title:'Title',summary:'Short preview',body:'Write here',tags:'Skills or tools',school:'School',notes:'Notes',status:'Timing',accommodations:'Where to stay',transportation:'Getting around'}
   function inline(node,key,record=data){
     if(!node)return
     node.textContent=record[key]||''
@@ -41,7 +41,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
   let trigger
   document.addEventListener('click',e=>{trigger=e.target.closest('.edit-tools,.degree-open,.cms,.gallery button')},true)
   window.addEventListener('hashchange',()=>modal.close())
-  const names={education:'education entry',photos:'photograph',trips:'trip',days:'day',events:'event',journal:'journal entry',personal:'personal project',professional:'professional project',resume:'résumé'}
+  const names={education:'education entry',photos:'photograph',trips:'trip',days:'day',events:'event',journal:'journal entry',personal:'personal project',professional:'professional project',resume:'Resume'}
   const mobilePhotos=matchMedia('(pointer: coarse), (max-width: 800px)').matches
   async function encodePhoto(file,thumbnail=true){
     if(file.size>=40*1024*1024)throw Error('Choose a file smaller than 40 MB.')
@@ -822,7 +822,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     area.replaceChildren()
     photoText(el(area,'p'),record,area.dataset.area,preview)
   }
-  document.querySelectorAll('section > .photo-area,#resume > .photo-area').forEach(area=>editArea(area,data))
+  document.querySelectorAll('section > .photo-area,.about-intro > .photo-area,#resume > .photo-area').forEach(area=>editArea(area,data))
   function story(entry,post,key,settings,trip,cover){
     const body=entry.querySelector('.project-body')
     inline(entry.querySelector('.project-title'),'title',post)
@@ -908,7 +908,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       story(entry,trip.days[n],'days',()=>edit('days',n,'',trip.days,trip),trip,cover)
     })
   })
-  const resume=button($('#resume'),'Replace résumé PDF',()=>edit('resume'))
+  const resume=button($('#resume'),'Replace Resume PDF',()=>edit('resume'))
   $('#resume').prepend(resume)
   const addPhoto=tool($('#photography'),'photo','Add photos',()=>pickPhotos(addPhoto,pics=>{
     const category=$('.filters [aria-pressed=true]')?.textContent

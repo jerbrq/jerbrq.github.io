@@ -40,8 +40,8 @@ window.siteContent = {
       "id": "985bc9ba-69bc-429d-9ecb-a7b0f46d592e",
       "title": "Test Entry",
       "date": "2026-12-25",
-      "summary": "Test",
-      "body": "Temp",
+      "summary": "",
+      "body": "",
       "sample": false
     }
   ],

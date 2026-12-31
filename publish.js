@@ -51,6 +51,11 @@ function pagePhotoSize(node,pic){
   for(const [id,field] of Object.entries({life:'bio',contact:'contact',travel:'travelIntro',engineering:'engineeringIntro',timeline:'calendarIntro',photography:'photoIntro'})){
     photoArea(find('#'+id+'>h1'),data,field)
   }
+  const greeting=find('#life>h1')
+  const intro=document.createElement('div')
+  intro.className='about-intro'
+  greeting.before(intro)
+  intro.append(greeting,find('#life>.photo-area'))
   window.renderEventBody=(parent,event)=>storyText(parent,event,'body')
 
   const blank='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1000"><rect width="100%" height="100%" fill="white"/></svg>')
@@ -59,8 +64,7 @@ function pagePhotoSize(node,pic){
   }
   const routes=new Map()
   const journal=add(find('#life'),'div','','journal')
-  const editingJournal=window.localEditor||new URLSearchParams(location.search).has('editing')
-  const entries=data.journal.filter(post=>editingJournal||post.title!=='Test Entry'||post.body!=='Temp'||post.summary!=='Test')
+  const entries=data.journal
   if(entries.length)add(journal,'h2','Journal')
   for(const key of ['journal','trips','professional','personal']){
     const parent=key==='journal'?journal:find(key==='trips'?'.trips':'#'+key)
@@ -613,7 +617,7 @@ function pagePhotoSize(node,pic){
     if(data.resumePreview){
       preview.loading='lazy'
       preview.src=data.resumePreview
-      preview.alt='Jeremy Bourque — résumé. Download the PDF below for selectable text.'
+      preview.alt='Jeremy Bourque — Resume. Download the PDF below for selectable text.'
     }else preview.remove()
   }
   photoArea(find('#resume').lastElementChild,data,'resumeNotes')
