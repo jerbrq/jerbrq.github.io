@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal Website</title>
-<link rel="stylesheet" href="style.css?v=mobilephotos1">
+<link rel="stylesheet" href="style.css?v=about1">
 <script>
 if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   try{document.documentElement.classList.toggle('night',localStorage.getItem('jeremy-desk-light')==='true')}catch{}
@@ -45,6 +45,23 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
 <div class="section-row"><a class="back" href="#desk">← Back to desk<span class="mini-desk"><img src="desk-mini.png" width="54" height="36" alt=""><img src="desk-mini-night.png" width="54" height="36" alt=""></span></a><small>01 &nbsp; / &nbsp; About Me</small></div>
 <h1>Hi, I’m Jeremy.</h1>
 <p>This is where I share what I’m building, the places I’ve been, and the moments I’ve caught on camera.</p>
+<div class="about-links">
+  <a href="#engineering">
+    <span class="about-icon"><img src="engineering-mini.png" width="216" height="162" alt=""></span>
+    <h2>Engineering <span aria-hidden="true">↗</span></h2>
+    <ul><li>Résumé and education</li><li>Professional projects</li><li>Gimbl, my engineering app</li></ul>
+  </a>
+  <a href="#travel">
+    <span class="about-icon"><img src="travel-mini.png" width="216" height="162" alt=""></span>
+    <h2>Travel <span aria-hidden="true">↗</span></h2>
+    <ul><li>Places I’ve visited on the map</li><li>Day-by-day itineraries and photos</li><li>Trips I’m planning</li></ul>
+  </a>
+  <a href="#photography">
+    <span class="about-icon"><img src="photography-mini.png" width="216" height="162" alt=""></span>
+    <h2>Photography <span aria-hidden="true">↗</span></h2>
+    <ul><li>Street photography in Los Angeles</li><li>Landscapes and portraits</li><li>Photos from my travels</li></ul>
+  </a>
+</div>
 </section>
 <section id="engineering">
 <div class="section-row"><a class="back" href="#desk">← Back to desk<span class="mini-desk"><img src="desk-mini.png" width="54" height="36" alt=""><img src="desk-mini-night.png" width="54" height="36" alt=""></span></a><small>02 &nbsp; / &nbsp; Engineering</small></div>
@@ -163,19 +180,19 @@ window.addEventListener("hashchange", event => {
 showPage();
 </script>
 <script src="world.js?v=visits1"></script>
-<script src="content.js?v=gimbl1"></script>
+<script src="content.js?v=about1"></script>
 <script>
 if(parent!==window && new URLSearchParams(location.search).has('editing')){
   try{if(parent.websiteSession)window.siteContent=parent.websiteSession.read()}catch{}
 }
 </script>
-<script src="publish.js?v=mobilephotos1"></script>
+<script src="publish.js?v=about1"></script>
 <script src="calendar.js?v=areas1"></script>
 <script src="three.min.js"></script>
 <script src="studio.js?v=deskfix1"></script>
 <script src="motion.js?v=deskfix1"></script>
 <script src="gallery.js?v=mobilephotos1"></script>
-<script src="fields.js?v=mobilephotos1"></script>
+<script src="fields.js?v=resumedate1"></script>
 <script>
 if(window.localEditor){
   document.querySelector('.edit-site').remove()

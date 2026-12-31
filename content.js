@@ -1,5 +1,5 @@
 window.siteContent = {
-  "bio": "The goal of this website is to further document my life and centralize things I'm interested in and working on all into one place. This will consist of an Engineering Portfolio, Travel Blog, and Photography Portfolio. \n\nEngineering: Education, work experience, and personal projects I am working on.\nTravel: Trip plans that I have completed and I am planning. \nPhotography: Photos I've taken locally in Los Angeles or during my travels abroad.",
+  "bio": "The goal of this website is to further document my life and centralize things I'm interested in and working on all into one place. This will consist of an Engineering Portfolio, Travel Blog, and Photography Portfolio. ",
   "education": [
     {
       "id": "a2406123-f445-43b7-92a7-59b11b655940",
@@ -565,6 +565,7 @@ window.siteContent = {
     }
   ],
   "contact": "",
+  "resumeUpdated": "2024-04-15",
   "resumePreview": "uploads/0de2d792-b9e4-4514-b058-f591328113fd.jpg",
   "resume": "uploads/a28b775a-712a-4cda-8853-b6a81d533891.pdf",
   "photos": [
@@ -2073,5 +2074,16 @@ window.siteContent = {
     "US-UT",
     "US-VA",
     "US-WA"
+  ],
+  "inserts": [
+    {
+      "image": "uploads/87c0b3bd-b123-4553-8eff-1939891b80ac.jpg",
+      "thumb": "uploads/53b42347-a277-4f5d-9de1-1a6778c21198.jpg",
+      "ratio": 1.2014607425441266,
+      "field": "bio",
+      "offset": 218,
+      "pageWidth": 50,
+      "pageAlign": "left"
+    }
   ]
 };

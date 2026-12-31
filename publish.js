@@ -59,7 +59,9 @@ function pagePhotoSize(node,pic){
   }
   const routes=new Map()
   const journal=add(find('#life'),'div','','journal')
-  if(data.journal.length)add(journal,'h2','Journal')
+  const editingJournal=window.localEditor||new URLSearchParams(location.search).has('editing')
+  const entries=data.journal.filter(post=>editingJournal||post.title!=='Test Entry'||post.body!=='Temp'||post.summary!=='Test')
+  if(entries.length)add(journal,'h2','Journal')
   for(const key of ['journal','trips','professional','personal']){
     const parent=key==='journal'?journal:find(key==='trips'?'.trips':'#'+key)
     const compact=key==='trips'||key==='journal'
@@ -67,7 +69,7 @@ function pagePhotoSize(node,pic){
       add(parent,'h2','Projects')
       add(parent,'p','No projects yet.')
     }
-    for(const post of data[key])renderStory(parent,key,post,compact)
+    for(const post of (key==='journal'?entries:data[key]))renderStory(parent,key,post,compact)
   }
   function travelLeg(parent,from,to,leg,date,phase){
     if(window.localEditor?.travelBookings?.[leg.id])leg={...leg,...window.localEditor.travelBookings[leg.id]}
@@ -601,6 +603,13 @@ function pagePhotoSize(node,pic){
     link.href=data.resume
     link.download='Jeremy-Bourque-Resume.pdf'
     const preview=find('#resume img')
+    if(data.resumeUpdated){
+      const [year,month,day]=data.resumeUpdated.split('-')
+      const note=document.createElement('time')
+      note.dateTime=data.resumeUpdated
+      note.textContent='Last Updated: '+month+'/'+day+'/'+year
+      preview.before(note)
+    }
     if(data.resumePreview){
       preview.loading='lazy'
       preview.src=data.resumePreview

@@ -702,7 +702,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     if(old||pdf&&data.resume)button(row,pdf?'Restore placeholder':'Delete',()=>{
       if(!confirm('Remove this '+label+' from the website?'))return
       if(trip&&trip.previewDay===item.id){delete trip.previewDay;delete trip.previewIndex}
-      if(pdf){data.resume='';delete data.resumePreview}
+      if(pdf){data.resume='';delete data.resumePreview;delete data.resumeUpdated}
       else list.splice(index,1)
       apply()
     })
@@ -739,6 +739,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
             delete item.extras;delete item.darkImage;replacePicture(item,result)
           }
         }
+        if(pdf&&selected)delete data.resumeUpdated
         if(!pdf){
           item.sample=false
           if(old)list[index]=item
