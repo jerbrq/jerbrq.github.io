@@ -10,6 +10,8 @@
     const button=document.createElement('button'), thumb=new Image()
     pagePhotoSize(button,siteContent.photos[i])
     button.dataset.photo=i
+    thumb.loading='lazy'
+    thumb.style.aspectRatio=ratio
     thumb.src=siteContent.photos[i].thumb||src
     thumb.alt=image?title:'Blank preview '+(i+1)+' — '+title
     button.append(thumb)

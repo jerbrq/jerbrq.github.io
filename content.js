@@ -19,7 +19,9 @@ window.siteContent = {
       "image": "uploads/0b262341-5eb4-4370-9c2d-3750f7c6c555.jpg",
       "thumb": "uploads/0b262341-5eb4-4370-9c2d-3750f7c6c555.jpg",
       "description": "https://engineering.purdue.edu/ME",
-      "pageWidth": 50
+      "pageWidth": 50,
+      "pageAlign": "left",
+      "imageBelow": true
     },
     {
       "title": "Certificate in Entrepreneurship and Innovation",
@@ -28,7 +30,9 @@ window.siteContent = {
       "image": "uploads/2ee01f7d-6822-4f19-bd95-16a4fc2f7a4b.jpg",
       "thumb": "uploads/2ee01f7d-6822-4f19-bd95-16a4fc2f7a4b.jpg",
       "description": "https://www.purdue.edu/entr/",
-      "pageWidth": 51
+      "pageWidth": 51,
+      "pageAlign": "left",
+      "imageBelow": true
     }
   ],
   "journal": [
@@ -561,6 +565,7 @@ window.siteContent = {
     }
   ],
   "contact": "",
+  "resumePreview": "uploads/0de2d792-b9e4-4514-b058-f591328113fd.jpg",
   "resume": "uploads/a28b775a-712a-4cda-8853-b6a81d533891.pdf",
   "photos": [
     {
@@ -1611,85 +1616,80 @@ window.siteContent = {
         },
         {
           "id": "taiwan-1",
-          "image": "uploads/76a0b4f9-c277-4514-af59-9dc1e1bb3d3f.jpg",
-          "extras": [
-            "uploads/9de9c2b3-6bf8-4ab3-ab2b-b51748061afe.jpg",
-            "uploads/438eca39-5685-43ed-97ee-37260d633746.jpg",
-            "uploads/86c85607-f7c7-422e-bdb4-f96771c19cab.jpg"
-          ],
+          "image": "uploads/126fb827-9ac6-47fc-b600-202f35235e12.jpg",
+          "extras": [],
           "date": "2026-03-20",
           "title": "Day 1 · Ximending, Taipei",
           "summary": "A first walk through Ximending, then dinner at Ningxia Night Market.",
-          "body": "Morning — Pick up an EasyCard, get connected and drop off bags.\n\nAfternoon — Try Xing Fu Tang bubble tea and a crispy milk doughnut, browse the shops and visit Chiang Kai-shek Memorial Hall.\n\nEvening — Look for Ay-Chung rice noodles in Ximending, then head to Ningxia for an oyster omelet and a pepper pork bun."
+          "body": "Morning — Pick up an EasyCard, get connected and drop off bags.\n\nAfternoon — Try Xing Fu Tang bubble tea and a crispy milk doughnut, browse the shops and visit Chiang Kai-shek Memorial Hall.\n\nEvening — Look for Ay-Chung rice noodles in Ximending, then head to Ningxia for an oyster omelet and a pepper pork bun.",
+          "thumb": "uploads/81913953-c301-4607-94f3-0ea8455f4502.jpg",
+          "extraThumbs": []
         },
         {
           "id": "taiwan-2",
-          "image": "uploads/d928cfe8-4ab1-4a12-9ecf-b3505752c307.jpg",
-          "extras": [
-            "uploads/95e6e809-5108-4973-bec3-26470a597c47.jpg",
-            "uploads/48d164fe-d453-434e-b4fc-59ac3f6177c8.jpg"
-          ],
+          "image": "uploads/f6555b52-b720-41d0-863e-b18f7afc26de.jpg",
+          "extras": [],
           "date": "2026-03-21",
           "title": "Day 2 · Xinyi and Elephant Mountain",
           "summary": "Two views of Taipei, one from Taipei 101 and one looking back at it.",
-          "body": "Morning — Start with breakfast at Fuhang Soy Milk and head up to the Taipei 101 observatory.\n\nAfternoon — Browse the shops in Taipei 101, then climb Elephant Mountain before sunset.\n\nEvening — Stay for skyline photos after dark before heading to Raohe Night Market."
+          "body": "Morning — Start with breakfast at Fuhang Soy Milk and head up to the Taipei 101 observatory.\n\nAfternoon — Browse the shops in Taipei 101, then climb Elephant Mountain before sunset.\n\nEvening — Stay for skyline photos after dark before heading to Raohe Night Market.",
+          "thumb": "uploads/cea183bf-d684-4778-af64-612b8693aaee.jpg",
+          "extraThumbs": []
         },
         {
           "id": "taiwan-3",
-          "image": "uploads/4ecc5de0-0b97-4360-81e9-d6cf46acc87d.jpg",
-          "extras": [
-            "uploads/6af91cfb-acc0-49f4-95ea-26ddbe5f121d.jpg",
-            "uploads/bd408482-8985-45d2-8bc5-db92e1e0e282.jpg"
-          ],
+          "image": "uploads/b4d59ca1-1a8c-4f34-979c-0b1933342297.jpg",
+          "extras": [],
           "date": "2026-03-22",
           "title": "Day 3 · Beitou and Yangmingshan",
           "summary": "Hot springs, calla lilies and the grasslands above Taipei.",
-          "body": "Start in Beitou at the public library and Hot Spring Museum, then walk to Thermal Valley.\n\nContinue into Yangmingshan National Park for the March calla lilies at Zhuzihu, the steam vents at Xiaoyoukeng and the Qingtiangang grasslands. Finish at Shilin Night Market."
+          "body": "Start in Beitou at the public library and Hot Spring Museum, then walk to Thermal Valley.\n\nContinue into Yangmingshan National Park for the March calla lilies at Zhuzihu, the steam vents at Xiaoyoukeng and the Qingtiangang grasslands. Finish at Shilin Night Market.",
+          "thumb": "uploads/b4ed9f4f-8ca5-40d5-9864-51eab47d3751.jpg",
+          "extraThumbs": []
         },
         {
           "id": "taiwan-4",
-          "image": "uploads/5952bdcd-2dc5-4686-83a5-56aed73ccdac.jpg",
-          "extras": [
-            "uploads/a90f88d4-2424-4812-98eb-1343f77e3bd5.jpg",
-            "uploads/1c13cedd-051c-4e2d-80da-1d4ec6248729.jpg"
-          ],
+          "image": "uploads/7ed660cf-0e31-4d83-aa25-8a87bcc92824.jpg",
+          "extras": [],
           "date": "2026-03-23",
           "title": "Day 4 · The north coast and Jiufen",
           "summary": "From the rock formations at Yehliu to lanterns on Shifen Old Street.",
-          "body": "Follow the Tiaoshi coast to Yehliu Geopark, then stop in Shifen to release a sky lantern.\n\nVisit Golden Waterfall and look out over the Yin Yang Sea at Shuinandong. Spend the evening in Jiufen before returning to Taipei."
+          "body": "Follow the Tiaoshi coast to Yehliu Geopark, then stop in Shifen to release a sky lantern.\n\nVisit Golden Waterfall and look out over the Yin Yang Sea at Shuinandong. Spend the evening in Jiufen before returning to Taipei.",
+          "thumb": "uploads/fd699256-ca4f-41a4-988e-8a10e5a7a5b4.jpg",
+          "extraThumbs": []
         },
         {
           "id": "taiwan-5",
-          "image": "uploads/9af907cb-b0da-4e15-9997-371de8c2a648.jpg",
-          "extras": [
-            "uploads/7b323d13-5a91-401d-85c8-2b4683cb2841.jpg"
-          ],
+          "image": "uploads/15982d9c-ee69-42f0-a391-e993f2f2babc.jpg",
+          "extras": [],
           "date": "2026-03-24",
           "title": "Day 5 · Sun Moon Lake",
           "summary": "An early bus south and a sunset photo stop on the lake.",
-          "body": "Take the first 1833 bus from Taipei to Sun Moon Lake. Start at Xiangshan Visitor Center and use bus 6669 to explore the lakeshore.\n\nBrowse the shops in Ita Thao, visit Ci’en Pagoda and return to the water for sunset photos."
+          "body": "Take the first 1833 bus from Taipei to Sun Moon Lake. Start at Xiangshan Visitor Center and use bus 6669 to explore the lakeshore.\n\nBrowse the shops in Ita Thao, visit Ci’en Pagoda and return to the water for sunset photos.",
+          "thumb": "uploads/96cec43b-0f82-4c26-9e00-2949720efd24.jpg",
+          "extraThumbs": []
         },
         {
           "id": "taiwan-6",
-          "image": "uploads/15f1c2dd-9c39-4ca8-89b4-569dbf8ef289.jpg",
-          "extras": [
-            "uploads/7b323d13-5a91-401d-85c8-2b4683cb2841.jpg"
-          ],
+          "image": "uploads/3e9cd0f1-da66-4f13-88f1-c131c34ec287.jpg",
+          "extras": [],
           "date": "2026-03-25",
           "title": "Day 6 · Into Alishan",
           "summary": "Leave the lake for an afternoon in the mountain forest.",
-          "body": "Catch the 9:30 a.m. bus 6739 from Sun Moon Lake to Alishan. Spend the afternoon exploring the trails in the Alishan National Forest Recreation Area."
+          "body": "Catch the 9:30 a.m. bus 6739 from Sun Moon Lake to Alishan. Spend the afternoon exploring the trails in the Alishan National Forest Recreation Area.",
+          "thumb": "uploads/447bb1f1-a8dd-433c-8aff-4a20cf2bf1a0.jpg",
+          "extraThumbs": []
         },
         {
           "id": "taiwan-7",
-          "image": "uploads/b5e15bf1-a5e3-430a-b2a1-edcec3ac9388.jpg",
-          "extras": [
-            "uploads/15f1c2dd-9c39-4ca8-89b4-569dbf8ef289.jpg"
-          ],
+          "image": "uploads/389eaf52-d3e4-47f9-b8e4-5e7ab0bcd2e4.jpg",
+          "extras": [],
           "date": "2026-03-26",
           "title": "Day 7 · Sunrise in Alishan",
           "summary": "A full day in the mountains, from first light to sunset.",
-          "body": "Take the sunrise train early in the morning. Keep the afternoon open and stay in Alishan for sunset."
+          "body": "Take the sunrise train early in the morning. Keep the afternoon open and stay in Alishan for sunset.",
+          "thumb": "uploads/00071204-8815-4f76-98e0-2a3036d165b0.jpg",
+          "extraThumbs": []
         },
         {
           "id": "taiwan-8",
@@ -1704,26 +1704,25 @@ window.siteContent = {
         },
         {
           "id": "taiwan-9",
-          "image": "uploads/1d5297b1-7b35-4f6b-8154-c4668251fd2a.jpg",
-          "extras": [
-            "uploads/0959e8e4-7597-41f3-a57e-aaac3b5ff2d0.jpg"
-          ],
+          "image": "uploads/e5531138-f7b4-4d32-b72c-3879831a2ef2.jpg",
+          "extras": [],
           "date": "2026-03-28",
           "title": "Day 9 · Old streets of Tainan",
           "summary": "A morning in Anping and an afternoon on Shennong Street.",
-          "body": "Explore Anping Old Street, Anping Fort and the market in the morning. Leave the afternoon for a walk along Shennong Street."
+          "body": "Explore Anping Old Street, Anping Fort and the market in the morning. Leave the afternoon for a walk along Shennong Street.",
+          "thumb": "uploads/062034a5-f871-43cb-83a3-cf82c711896e.jpg",
+          "extraThumbs": []
         },
         {
           "id": "taiwan-10",
-          "image": "uploads/3d4fc308-6f5b-4b9b-9c4c-fa222e4d0d24.jpg",
-          "extras": [
-            "uploads/824418b0-01fa-4e27-92b4-20bd97cc8ade.jpg",
-            "uploads/66e357a4-156f-4476-8350-d13f361a93bf.jpg"
-          ],
+          "image": "uploads/43d8fd0e-3a07-4542-ac08-74da3d48e98d.jpg",
+          "extras": [],
           "date": "2026-03-29",
           "title": "Day 10 · Kaohsiung",
           "summary": "Harbor art, lakeside pagodas and lanterns after dark.",
-          "body": "Morning — Take an early train from Tainan, drop off bags and walk through Pier-2 Art Center.\n\nAfternoon — Visit the Dragon and Tiger Pagodas and the temples around Lotus Pond in Zuoying.\n\nEvening — Photograph the rows of glowing lanterns at Sanfeng Temple."
+          "body": "Morning — Take an early train from Tainan, drop off bags and walk through Pier-2 Art Center.\n\nAfternoon — Visit the Dragon and Tiger Pagodas and the temples around Lotus Pond in Zuoying.\n\nEvening — Photograph the rows of glowing lanterns at Sanfeng Temple.",
+          "thumb": "uploads/b58da1d6-081e-4287-bdb7-50c11a7ba492.jpg",
+          "extraThumbs": []
         },
         {
           "id": "taiwan-11",
@@ -1738,7 +1737,7 @@ window.siteContent = {
         }
       ],
       "id": "trips1",
-      "previewDay": "taiwan-4",
+      "previewDay": "taiwan-10",
       "title": "Taiwan",
       "summary": "Dusk falls over Jiufen. Red lanterns light the steep lanes above the sea.",
       "body": "As the last light fades over the sea, the tea houses glow one by one. A staircase threads between the balconies and disappears under the tiled roofs.",

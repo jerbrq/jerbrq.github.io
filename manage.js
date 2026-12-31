@@ -64,7 +64,7 @@
   }
   function paths(data){
     const files=new Set()
-    for(const name of [data.resume,...mediaItems(data).flatMap(item=>[item.flag,item.image,item.thumb,item.darkImage,...(item.extras||[]),...(item.extraThumbs||[])])]){
+    for(const name of [data.resume,data.resumePreview,...mediaItems(data).flatMap(item=>[item.flag,item.image,item.thumb,item.darkImage,...(item.extras||[]),...(item.extraThumbs||[])])]){
       if(!name)continue
       if(!/^uploads\/[a-f0-9-]{36}\.(jpg|pdf)$/.test(name))throw Error('Unexpected media path.')
       files.add(name)
@@ -81,6 +81,7 @@
       for(const field of ['extras','extraThumbs'])if(item[field])item[field]=item[field].map(path=>media.get(path)?.url||path)
       for(const field of ['image','thumb','darkImage'])if(media.has(item[field]))item[field]=media.get(item[field]).url
     }
+    if(media.has(view.resumePreview))view.resumePreview=media.get(view.resumePreview).url
     if(media.has(view.resume))view.resume=media.get(view.resume).url
     view.events.push(...structuredClone(privateDraft))
     return view
@@ -94,7 +95,7 @@
       else throw Error('Unknown event visibility.')
     }
     privateDraft=structuredClone(hidden)
-    draft=JSON.parse(JSON.stringify({...view,events:publicEvents},(k,v)=>['extras','extraThumbs'].includes(k)?v.map(url=>names.get(url)||url):['image','thumb','darkImage','resume'].includes(k)&&names.has(v)?names.get(v):v))
+    draft=JSON.parse(JSON.stringify({...view,events:publicEvents},(k,v)=>['extras','extraThumbs'].includes(k)?v.map(url=>names.get(url)||url):['image','thumb','darkImage','resume','resumePreview'].includes(k)&&names.has(v)?names.get(v):v))
   }
   function upload(blob){
     const name='uploads/'+crypto.randomUUID()+(blob.type==='application/pdf'?'.pdf':'.jpg')
@@ -144,8 +145,8 @@
     media.clear()
   }
   window.addEventListener('beforeunload',e=>{if(dirty()||busy){e.preventDefault();e.returnValue=true}})
-  window.addEventListener('pagehide',clear)
-  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+  // A frozen back/forward cache entry still owns its in-memory session.
+  window.addEventListener('pagehide',e=>{if(!e.persisted)clear()})
   form.onsubmit=async e=>{
     e.preventDefault()
     token=input.value.trim()

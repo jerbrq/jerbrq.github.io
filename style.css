@@ -96,7 +96,7 @@ header{padding-block:clamp(12px,2.4vh,24px)}
 #resume p{font-size:14px;margin:0}
 .download{justify-self:center;background:#aa4219;color:white;padding:9px 14px;border-radius:7px;font-size:14px}
 .download:hover{background:#843410;color:white}
-#resume>img{grid-column:1/-1;outline:1px solid #8885}
+#resume>img{grid-column:1/-1;width:100%;height:auto;box-shadow:0 3px 18px #0002}
 
 #engineering article:is(#personal,#professional):not([hidden]){
   max-width:none;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start
@@ -106,7 +106,7 @@ header{padding-block:clamp(12px,2.4vh,24px)}
 .project summary::-webkit-details-marker{display:none}
 .project summary:focus-visible{outline:2px solid #ce612b;outline-offset:-3px}
 #engineering .project summary{display:grid;grid-template-columns:clamp(84px,24vw,184px) minmax(0,1fr);column-gap:clamp(12px,3vw,24px);padding:clamp(12px,2vw,18px);align-items:center}
-.project-photo{width:100%;padding:0;cursor:zoom-in;grid-row:1/4;aspect-ratio:4/3;background:white;border:1px solid #8884;border-radius:8px;overflow:hidden}
+.project-photo{width:100%;padding:0;cursor:zoom-in;grid-row:1/4;aspect-ratio:4/3;background:transparent;border:1px solid #8884;border-radius:8px;overflow:hidden}
 #engineering .project summary span{margin:0;overflow-wrap:anywhere}
 #engineering .project .project-description{margin-top:5px}
 #engineering .project .project-toggle{margin-top:10px}
@@ -125,7 +125,7 @@ header{padding-block:clamp(12px,2.4vh,24px)}
 
 .trips:not([hidden]){display:grid;gap:10px}
 .trips article>a,.trips summary{display:grid;grid-template-columns:clamp(60px,18vw,96px) 1fr auto;align-items:center;gap:12px;padding:12px}
-.trip-photo{aspect-ratio:1;background:white;border:1px solid #8884;border-radius:8px;overflow:hidden}
+.trip-photo{aspect-ratio:1;background:transparent;border:1px solid #8884;border-radius:8px;overflow:hidden}
 .trip-photo img{width:100%;height:100%;object-fit:cover}
 .trip-preview{display:block;margin-top:4px;font-size:.875rem;line-height:1.4;opacity:.8}
 .trips .project-title{margin:0;font-size:1.125rem}
@@ -177,7 +177,7 @@ header{padding-block:clamp(12px,2.4vh,24px)}
 .night .gallery{background:#303338}
 .gallery>div{display:grid;gap:var(--gap)}
 .gallery button{min-width:0;overflow:hidden;transform-origin:top left}
-.gallery img{height:100%;object-fit:contain;background:white}
+.gallery img{height:100%;object-fit:contain;background:transparent}
 @media(prefers-reduced-motion:no-preference){
   .gallery img{transition:transform .45s;animation:develop .6s ease-out}
   .gallery button:hover img{transform:scale(1.035)}
@@ -192,7 +192,7 @@ html:has(#viewer[open]){overflow:hidden}
 #viewer{position:fixed;inset:0;border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#141619;color:white;overflow:hidden}
 #viewer::backdrop{background:#141619}
 .stage{position:absolute;inset:0;display:grid;place-items:center;touch-action:none}
-.stage img{background:white}
+.stage img{background:transparent}
 #viewer>*:not(.stage){position:absolute;transition:opacity .25s}
 #viewer.idle:not(:focus-visible)>*:not(.stage):not(:focus-visible):not(:focus-within){opacity:0}
 #viewer button{width:44px;height:44px;background:#16181bc9;border-radius:50%;font:28px/1 system-ui}
@@ -224,7 +224,6 @@ html:has(#viewer[open]){overflow:hidden}
 .journal .trip-photo{width:74px;flex:none}
 .journal summary span{margin:0}
 .journal .project-toggle{margin-left:auto}
-#resume iframe{grid-column:1/-1;width:100%;height:80vh;border:none}
 footer .edit-site{display:inline-flex;align-items:center;justify-content:center;background:#c34a0b;color:white;padding:7px 18px;border-radius:7px;font-size:14px;font-weight:600;line-height:1.5;transition:background-color .18s}
 footer .edit-site:is(:hover,:focus-visible){background:#a53b06;color:white}
 footer .edit-site:focus-visible{outline:2px solid #ed843e;outline-offset:3px}
@@ -287,10 +286,8 @@ footer .edit-site:focus-visible{outline:2px solid #ed843e;outline-offset:3px}
 #engineering #education:not([hidden]){display:grid;gap:14px;max-width:none}
 .degree-photos{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
 .degree-photos figure{margin:0}
-.degree-open{position:relative;width:100%;display:grid;place-items:center;aspect-ratio:1.45;background:white;border:5px solid #ebeae7;padding:0;cursor:zoom-in;overflow:hidden}
-.night .degree-open{border-color:#303338}
-
-.degree-open img{position:absolute;width:100%;height:100%;object-fit:contain}
+.degree-open{display:block;width:100%;background:transparent;border:0;padding:0;cursor:zoom-in}
+.degree-open img{width:100%;height:auto}
 .degree-open span{z-index:1;background:#ac4318;color:white;border-radius:8px;padding:10px 14px;cursor:pointer}
 .degree-photos .project-title{margin:12px 0 0;font-size:17px;line-height:1.35}
 .degree-photos .project-description{margin:4px 0 0;font-size:14px;opacity:.75}
@@ -598,3 +595,11 @@ body button.cms.insert-photo{margin:5px 0 9px;background:none;border:0;font-weig
 .gimbl-tools button[aria-pressed=true]{background:#245582;color:white;border-color:#245582}
 .gimbl-tools button:last-child{margin-left:auto}
 .gimbl-tip{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#40536a;font-size:12px;pointer-events:none}
+
+.degree-photos figcaption + .degree-open{margin-top:14px}
+.degree-open{position:relative}
+.degree-open span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.photo-alignment{display:flex;gap:6px;margin-top:12px}
+.photo-alignment button{flex:1}
+.photo-alignment button[aria-pressed=true]{background:#ba4b1d;color:white}
+.inserted-photo img,.editable-image img,.project-body img,.trip-cover{object-position:var(--photo-position,center)}

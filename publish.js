@@ -1,7 +1,9 @@
 function pagePhotoSize(node,pic){
-  if(!pic?.pageWidth)return
-  node.style.width=Math.min(100,Math.max(10,pic.pageWidth))+'%'
-  node.style.marginInline='auto'
+  if(!pic?.pageWidth&&!pic?.pageAlign)return
+  node.style.width=Math.min(100,Math.max(10,pic.pageWidth||100))+'%'
+  const align=pic.pageAlign||'center'
+  node.style.marginInline=align==='left'?'0 auto':align==='right'?'auto 0':'auto'
+  node.style.setProperty('--photo-position',align)
   node.style.alignSelf='center'
 }
 (function render(data){
@@ -214,6 +216,7 @@ function pagePhotoSize(node,pic){
           photo.type='button'
           photo.ariaLabel='Enlarge image for '+post.title
           const thumb=add(photo,'img')
+          thumb.loading='lazy'
           thumb.src=post.previewPhoto?.thumb||post.previewPhoto?.image||post.thumb||post.image||blank
           photo.onclick=e=>{
             e.preventDefault()
@@ -242,6 +245,7 @@ function pagePhotoSize(node,pic){
           if(preview){
             const img=add(photo,'img')
             img.alt=''
+            img.loading='lazy'
             img.src=(index>0&&(preview.extraThumbs?.[index-1]||preview.extras?.[index-1]))||preview.thumb||preview.image
           }
         }
@@ -305,6 +309,7 @@ function pagePhotoSize(node,pic){
       }else if(post.image){
         const large=add(body,'img')
         pagePhotoSize(large,post)
+        large.loading='lazy'
         large.src=post.image
         if(!compact){
           large.alt=post.title
@@ -580,8 +585,8 @@ function pagePhotoSize(node,pic){
     const open=add(figure,'button','','degree-open')
     open.ariaLabel=degree.title
     pagePhotoSize(open,degree)
-    if(degree.ratio)open.style.aspectRatio=degree.ratio
     const thumb=add(open,'img')
+    thumb.loading='lazy'
     thumb.src=degree.thumb||degree.image||blank
     thumb.alt=degree.title
     open.onclick=()=>openImage(thumb,degree.image||blank,degree.title)
@@ -589,15 +594,18 @@ function pagePhotoSize(node,pic){
     add(caption,'span',degree.title,'project-title')
     add(caption,'span',degree.school,'project-description')
     photoArea(caption,degree,'description')
+    if(degree.imageBelow)figure.append(open)
   }
   if(data.resume){
     const link=find('#resume a')
     link.href=data.resume
     link.download='Jeremy-Bourque-Resume.pdf'
-    const preview=document.createElement('iframe')
-    preview.title='Résumé'
-    preview.src=data.resume
-    find('#resume img').replaceWith(preview)
+    const preview=find('#resume img')
+    if(data.resumePreview){
+      preview.loading='lazy'
+      preview.src=data.resumePreview
+      preview.alt='Jeremy Bourque — résumé. Download the PDF below for selectable text.'
+    }else preview.remove()
   }
   photoArea(find('#resume').lastElementChild,data,'resumeNotes')
 })(window.siteContent)

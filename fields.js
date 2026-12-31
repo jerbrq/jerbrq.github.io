@@ -42,25 +42,42 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
   document.addEventListener('click',e=>{trigger=e.target.closest('.edit-tools,.degree-open,.cms,.gallery button')},true)
   window.addEventListener('hashchange',()=>modal.close())
   const names={education:'education entry',photos:'photograph',trips:'trip',days:'day',events:'event',journal:'journal entry',personal:'personal project',professional:'professional project',resume:'résumé'}
-  async function upload(file,thumbnail=true){
+  const mobilePhotos=matchMedia('(pointer: coarse), (max-width: 800px)').matches
+  async function encodePhoto(file,thumbnail=true){
     if(file.size>=40*1024*1024)throw Error('Choose a file smaller than 40 MB.')
-    if(file.type==='application/pdf')return send('upload',file)
-    const bitmap=file instanceof HTMLCanvasElement?file:await createImageBitmap(file)
+    const fromCanvas=file instanceof HTMLCanvasElement
+    const bitmap=fromCanvas?file:await createImageBitmap(file)
     const ratio=bitmap.width/bitmap.height
-    async function jpeg(width,quality){
+    const longest=Math.max(bitmap.width,bitmap.height)
+    async function jpeg(limit,quality){
+      const scale=Math.min(1,limit/longest)
       const canvas=document.createElement('canvas')
-      canvas.width=width;canvas.height=Math.round(width/ratio)
-      const ctx=canvas.getContext('2d')
-      ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height)
-      ctx.drawImage(bitmap,0,0,canvas.width,canvas.height)
-      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality))
-      if(!blob)throw Error('Unable to resize this picture.')
-      return send('upload',blob)
+      try{
+        canvas.width=Math.max(1,Math.round(bitmap.width*scale))
+        canvas.height=Math.max(1,Math.round(bitmap.height*scale))
+        const ctx=canvas.getContext('2d')
+        if(!ctx)throw Error('Not enough memory. Try a smaller photo.')
+        ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height)
+        ctx.drawImage(bitmap,0,0,canvas.width,canvas.height)
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality))
+        if(!blob)throw Error('Unable to resize this picture.')
+        return blob
+      }finally{canvas.width=canvas.height=0}
     }
     try{
-      const image=await jpeg(bitmap.width,.95)
-      return {ratio,image,thumb:thumbnail&&bitmap.width>900?await jpeg(900,.84):image}
-    }finally{bitmap.close?.()}
+      const image=await jpeg(mobilePhotos?2560:longest,mobilePhotos ? .90 : .95)
+      const thumb=thumbnail&&longest>900?await jpeg(900,.84):image
+      return {ratio,image,thumb}
+    }finally{if(!fromCanvas)bitmap.close()}
+  }
+  async function sendPhoto(photo){
+    const image=await send('upload',photo.image)
+    const thumb=photo.thumb===photo.image?image:await send('upload',photo.thumb)
+    return {image,thumb,ratio:photo.ratio}
+  }
+  async function upload(file,thumbnail=true){
+    if(file.type==='application/pdf')return send('upload',file)
+    return sendPhoto(await encodePhoto(file,thumbnail))
   }
   function replacePicture(target,pic){
     delete target.thumb
@@ -70,15 +87,15 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
   }
   function photoControls(row,pic,commit=apply,resize=true){
     if(!pic?.image)return
-    if(resize)button(row,'Resize',()=>adjustPhoto(pic,commit,false))
+    if(resize)button(row,'Resize & align',()=>adjustPhoto(pic,commit,false))
     button(row,'Crop',()=>adjustPhoto(pic,commit,true))
   }
   function adjustPhoto(pic,commit,cropping){
     const dialog=el(document.body,'dialog','','photo-adjust')
     const source=pic.original||pic
-    const title=el(dialog,'h2',cropping?'Crop photo':'Resize on page')
+    const title=el(dialog,'h2',cropping?'Crop photo':'Resize & align')
     dialog.setAttribute('aria-label',title.textContent)
-    el(dialog,'p',cropping?'Drag the corners to trim edges. Drag inside to move the crop.':'Choose how much of the available width this photo uses.')
+    el(dialog,'p',cropping?'Drag the corners to trim edges. Drag inside to move the crop.':'Choose a width and alignment. At full width, alignment is visible only if there’s space beside the photo.')
     if(cropping)el(dialog,'small','Reset restores the original. Publishing also makes the original file public.')
     const stage=el(dialog,'div','','adjust-stage')
     const frame=el(stage,'div','','adjust-frame')
@@ -88,21 +105,33 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     const status=el(dialog,'output')
     const controls=el(dialog,'div','','adjust-controls')
     const actions=el(dialog,'div','','adjust-actions')
-    let width=pic.pageWidth||100
+    let width=pic.pageWidth||100,align=pic.pageAlign||'center'
     const full=[0,0,1,1], rect=[...(pic.crop||full)]
     const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
     let draw,reset
     if(!cropping){
       const range=el(controls,'input')
+      const group=el(dialog,'div','','photo-alignment')
+      actions.before(group)
+      group.setAttribute('role','group')
+      group.setAttribute('aria-label','Photo alignment')
+      const options=['left','center','right'].map(value=>{
+        const choice=button(group,value[0].toUpperCase()+value.slice(1),()=>{align=value;draw()})
+        choice.value=value
+        return choice
+      })
       range.type='range';range.min=10;range.max=100;range.value=width
       range.ariaLabel='Page width in percent'
       draw=()=>{
         range.value=width
         frame.style.width=width+'%'
+        frame.style.justifySelf=align
+        img.style.objectPosition=align
+        options.forEach(choice=>choice.setAttribute('aria-pressed',String(choice.value===align)))
         status.textContent=width+'% of available width'
       }
       range.oninput=()=>{width=Number(range.value);draw()}
-      reset=()=>{width=100;draw()}
+      reset=()=>{width=100;align='center';draw()}
     }else{
       const box=el(frame,'div','','crop-box')
       for(const corner of ['lt','rt','lb','rb']){
@@ -165,7 +194,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     const done=button(actions,'Apply',async()=>{
       dialog.inert=true
       try{
-        if(!cropping)pic.pageWidth=width
+        if(!cropping)Object.assign(pic,{pageWidth:width,pageAlign:align})
         else if(rect.every((v,i)=>v===full[i])){
           if(pic.original)replacePicture(pic,pic.original)
         }else if(!pic.crop||rect.some((v,i)=>v!==pic.crop[i])){
@@ -201,8 +230,8 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
   function dayPicture(post,i){
     return i?{...post.extraFrames?.[i-1],image:post.extras[i-1],thumb:post.extraThumbs?.[i-1]}:post
   }
-  function frameData({original,crop,pageWidth,ratio}={}){
-    return {original,crop,pageWidth,ratio}
+  function frameData({original,crop,pageWidth,pageAlign,ratio}={}){
+    return {original,crop,pageWidth,pageAlign,ratio}
   }
   function dayPhotos(form,day,trip){
     const pictures=[day.image,...(day.extras||[])].filter(Boolean).map((image,i)=>({
@@ -230,7 +259,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
         tile.setAttribute('aria-pressed',String(selected===pic))
         const img=el(tile,'img')
         img.src=pic.thumb
-        img.alt=pic.file?.name||'Photo '+(i+1)
+        img.alt=pic.name||'Photo '+(i+1)
         const badges=[primary===pic&&label,cover===pic&&'Trip'].filter(Boolean)
         if(badges.length)el(tile,'span',badges.join(' + '))
         tile.onclick=()=>{selected=pic;render();grid.children[i].focus({preventScroll:true})}
@@ -250,30 +279,46 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
         pictures.splice(i,1)
         if(primary===selected)primary=pictures[0]
         if(cover===selected)cover=pictures[0]
-        if(selected.file)URL.revokeObjectURL(selected.thumb)
+        if(selected.pending)URL.revokeObjectURL(selected.thumb)
         selected=pictures[Math.min(i,pictures.length-1)]
         render()
       })
     }
-    file.onchange=()=>{
-      const start=pictures.length
-      for(const f of file.files)pictures.push({file:f,thumb:URL.createObjectURL(f)})
-      primary??=pictures[0]
-      selected=pictures[start]||selected
+    const progress=el(form,'small')
+    progress.role='status'
+    file.onchange=async()=>{
+      const files=Array.from(file.files)
       file.value=''
-      render()
+      const start=pictures.length
+      file.form.inert=true
+      let failed=0
+      try{
+        for(const [i,f] of files.entries()){
+          progress.textContent='Preparing photo '+(i+1)+' of '+files.length+'…'
+          try{
+            const pending=await encodePhoto(f)
+            if(!form.isConnected)return
+            pictures.push({pending,name:f.name,thumb:URL.createObjectURL(pending.thumb)})
+          }catch(error){failed++;progress.title=error.message}
+          if(!form.isConnected)return
+        }
+        primary??=pictures[0]
+        selected=pictures[start]||selected
+        progress.textContent=failed?failed+' photo(s) skipped. Try a smaller JPEG.':''
+        render()
+      }finally{if(file.form)file.form.inert=false}
     }
     modal.addEventListener('close',()=>{
-      for(const pic of pictures)if(pic.file)URL.revokeObjectURL(pic.thumb)
+      for(const pic of pictures)if(pic.pending)URL.revokeObjectURL(pic.thumb)
     },{once:true})
     render()
     return async message=>{
-      const pending=pictures.filter(pic=>pic.file)
+      const pending=pictures.filter(pic=>pic.pending)
       for(const [i,pic] of pending.entries()){
         message.textContent='Preparing photo '+(i+1)+' of '+pending.length+'…'
-        const result=await upload(pic.file)
+        const result=await sendPhoto(pic.pending)
         URL.revokeObjectURL(pic.thumb)
-        delete pic.file
+        delete pic.pending
         Object.assign(pic,result)
       }
       Object.assign(day,frameData(pictures[0]))
@@ -304,12 +349,19 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       const results=[]
       document.body.inert=true
       try{
+        const skipped=[]
+        let count=0
         for(const file of picker.files){
-          if(!file.type.startsWith('image/'))throw Error('Choose a photo.')
-          const result=await upload(file)
-          results.push(result)
+          status.textContent='Preparing photo '+(++count)+' of '+picker.files.length+'…'
+          try{
+            if(!file.type.startsWith('image/'))throw Error('Choose a photo.')
+            results.push(await upload(file))
+          }catch(error){
+            skipped.push(file.name+': '+error.message)
+          }
         }
-        commit(results)
+        if(skipped.length)alert('Skipped '+skipped.length+' file(s).\n'+skipped.slice(0,3).join('\n'))
+        if(results.length)commit(results)
       }catch(error){
         status.textContent=error.message
         setTimeout(()=>status.remove(),4500)
@@ -430,6 +482,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
         const box=el(block,'div','','editable-image')
         const image=el(box,'img')
         pagePhotoSize(image,next)
+        image.loading='lazy'
         image.src=next.thumb||next.image
         image.alt=''
         replaceOnClick(image,pic=>{
@@ -607,7 +660,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
       }else if(!direct)field(event?'Details':'Full text','body','area')
       if(!direct&&['personal','professional'].includes(key))field('Skills or tools','tags')
     }
-    let file,savePhotos
+    let file,savePhotos,previewFile
     if(key==='days'&&!old){
       const photos=el(form,'div','','media-controls')
       savePhotos=dayPhotos(photos,item,trip)
@@ -616,6 +669,11 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     else if(!event&&(!direct||degree||key==='trips')){
       file=field(degree?'Credential photo':pdf?'PDF file':'Drop a photo here or choose a file','media','file',pdf||photo&&!old)
       file.accept=pdf?'application/pdf':'image/jpeg,image/png,image/webp'
+      if(pdf&&!window.localEditor){
+        previewFile=field('First page preview (optional image)','resumePage','file')
+        previewFile.accept='image/jpeg,image/png,image/webp'
+        el(form,'small','Without a preview image, only the PDF download will appear.')
+      }
       if(item.image&&!photo)button(form,degree?'Remove diploma':'Remove picture',e=>{
         delete item.darkImage;delete item.extras;delete item.image;delete item.thumb;delete item.original;delete item.crop;delete item.diplomaPDF;e.target.textContent=degree?'Diploma removed':'Picture removed'
       })
@@ -644,7 +702,7 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
     if(old||pdf&&data.resume)button(row,pdf?'Restore placeholder':'Delete',()=>{
       if(!confirm('Remove this '+label+' from the website?'))return
       if(trip&&trip.previewDay===item.id){delete trip.previewDay;delete trip.previewIndex}
-      if(pdf)data.resume=''
+      if(pdf){data.resume='';delete data.resumePreview}
       else list.splice(index,1)
       apply()
     })
@@ -669,9 +727,17 @@ function editingFields({privateReady=false,data,el,button,apply,send,changed}){
         if(selected){
           if(key==='trips'){delete item.previewDay;delete item.previewIndex}
           if(pdf!==(selected.type==='application/pdf'))throw Error('Choose the correct file type.')
-          const result=await upload(selected)
-          if(pdf)data.resume=result
-          else {delete item.extras;delete item.darkImage;replacePicture(item,result)}
+          if(pdf&&window.localEditor){
+            Object.assign(data,JSON.parse(await send('resume-upload',selected)))
+          }else if(pdf){
+            const page=previewFile.files[0]
+            const preview=page?(await upload(page,false)).image:undefined
+            data.resume=await upload(selected)
+            data.resumePreview=preview
+          }else{
+            const result=await upload(selected)
+            delete item.extras;delete item.darkImage;replacePicture(item,result)
+          }
         }
         if(!pdf){
           item.sample=false
