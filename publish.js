@@ -426,7 +426,7 @@ function pagePhotoSize(node,pic){
       const land=svg(canvas,'g',{class:'land'})
       const pins=svg(canvas,'g',{})
       let selected
-      const places=us?window.stateLand:{...window.travelLand,VAT:{name:'Vatican City',d:''},HKG:{name:'Hong Kong',d:'',point:[114.17,22.32]}}
+      const places=us?window.stateLand:{...window.travelLand,VAT:{name:'Vatican City',d:''},HKG:{name:'Hong Kong',d:'',point:[114.17,22.32]},TCA:{name:'Turks and Caicos',d:'',point:[-71.8,21.75]}}
       for(const [code,{name,d,point}] of Object.entries(places)){
         // Small places need their own target even when a visit is unchecked.
         const path=point?svg(pins,'circle',{cx:500+point[0]*25/9,cy:(84-point[1])*25/9,r:mode===3?4:7}):svg(land,'path',{d})

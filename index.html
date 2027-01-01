@@ -67,18 +67,18 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
 <div class="section-row"><a class="back" href="#desk">← Back to desk<span class="mini-desk"><img src="desk-mini.png" width="54" height="36" alt=""><img src="desk-mini-night.png" width="54" height="36" alt=""></span></a><small>02 &nbsp; / &nbsp; Engineering</small></div>
 <h1>Engineering</h1>
 <div class="eng-tabs" role="tablist" aria-label="Engineering">
-  <button role="tab" id="tab-resume" aria-controls="resume" aria-selected="true">Resume</button>
+  <button role="tab" id="tab-personal" aria-controls="personal" aria-selected="true">Personal Projects</button>
   <button role="tab" id="tab-education" aria-controls="education" aria-selected="false" tabindex="-1">Education</button>
+  <button role="tab" id="tab-resume" aria-controls="resume" aria-selected="false" tabindex="-1">Resume</button>
   <button role="tab" id="tab-professional" aria-controls="professional" aria-selected="false" tabindex="-1">Professional</button>
-  <button role="tab" id="tab-personal" aria-controls="personal" aria-selected="false" tabindex="-1">Personal</button>
 </div>
-<article role="tabpanel" id="resume" aria-labelledby="tab-resume" tabindex="0">
+<article role="tabpanel" id="resume" aria-labelledby="tab-resume" tabindex="0" hidden>
   <img src="resume-preview.png" alt="Resume preview">
   <a class="download" href="resume.pdf" download="Jeremy-Bourque-Resume.pdf">↓ Download PDF</a>
 </article>
 <article role="tabpanel" id="education" aria-labelledby="tab-education" tabindex="0" hidden></article>
 <article role="tabpanel" id="professional" aria-labelledby="tab-professional" tabindex="0" hidden></article>
-<article role="tabpanel" id="personal" aria-labelledby="tab-personal" tabindex="0" hidden></article>
+<article role="tabpanel" id="personal" aria-labelledby="tab-personal" tabindex="0"></article>
 
 </section>
 <section id="photography">
@@ -180,13 +180,13 @@ window.addEventListener("hashchange", event => {
 showPage();
 </script>
 <script src="world.js?v=visits1"></script>
-<script src="content.js?v=travel5"></script>
+<script src="content.js?v=visits6"></script>
 <script>
 if(parent!==window && new URLSearchParams(location.search).has('editing')){
   try{if(parent.websiteSession)window.siteContent=parent.websiteSession.read()}catch{}
 }
 </script>
-<script src="publish.js?v=about3"></script>
+<script src="publish.js?v=visits6"></script>
 <script src="calendar.js?v=areas1"></script>
 <script src="three.min.js"></script>
 <script src="studio.js?v=deskfix1"></script>

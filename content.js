@@ -2121,6 +2121,8 @@ window.siteContent = {
     }
   ],
   "visitedPlaces": [
+    "CAN",
+    "TCA",
     "AUT",
     "BEL",
     "HKG",
