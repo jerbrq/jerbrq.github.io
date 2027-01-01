@@ -1407,7 +1407,7 @@ window.siteContent = {
           "title": "Los Angeles to Geneva",
           "summary": "Overnight flight from LAX and a late arrival in Switzerland.",
           "body": "Leave Los Angeles on Thursday evening. After landing in Geneva on Friday, take the airport shuttle into town for the first of two nights.",
-          "image": "uploads/10e4c6f4-ee21-4242-8b1f-2bc312d0f74b.jpg",
+          "image": "uploads/f6a637d0-7bc8-4342-934c-d951778376ec.jpg",
           "extras": []
         },
         {
@@ -1417,8 +1417,11 @@ window.siteContent = {
           "title": "Geneva on foot",
           "summary": "Lake Geneva, Old Town and blue hour at the Jet d’Eau.",
           "body": "Start at the Flower Clock in the Jardin Anglais and follow the waterfront toward the Jet d’Eau. In Old Town, climb the towers of St. Pierre Cathedral if the sky is clear.\n\nStop for fondue and Swiss chocolate before walking to Bains des Pâquis for sunset photos across the lake.",
-          "image": "uploads/10e4c6f4-ee21-4242-8b1f-2bc312d0f74b.jpg",
-          "extras": []
+          "image": "uploads/cddd79b3-f4ce-4043-a911-72fbb98f6462.jpg",
+          "extras": [
+            "uploads/3199ac4b-0dcf-4b4f-9b23-48b65b5ec3d0.jpg",
+            "uploads/741af509-f459-4785-be7f-e678b6bc6311.jpg"
+          ]
         },
         {
           "id": "ski-13",
@@ -1427,9 +1430,9 @@ window.siteContent = {
           "title": "Up to Val Thorens",
           "summary": "An early shuttle from Geneva to the French Alps.",
           "body": "Settle in at UCPA, pick up rental equipment and upgrade the lift pass to cover all of Les 3 Vallées.",
-          "image": "uploads/9f47958c-24ad-4fc7-aa38-c766a673b244.jpg",
+          "image": "uploads/ea264ae8-07ff-4b40-a6a1-7c8985ed2fa9.jpg",
           "extras": [
-            "uploads/d20e0762-120e-46a8-a55c-6a5cecf5a0a7.jpg"
+            "uploads/c44d2167-4dcf-4f22-ab7d-18e54a6c54c4.jpg"
           ]
         },
         {
@@ -1439,10 +1442,10 @@ window.siteContent = {
           "title": "Five days on skis",
           "summary": "Monday through Friday with the UCPA ski program in Val Thorens.",
           "body": "Join a group matched by skiing ability. Breakfast, snacks, lunch and dinner are included at the UCPA center.\n\nTwo possibilities for free time are the Bee zipline and a trip up to Cime de Caron for the mountain views.",
-          "image": "uploads/937feb3f-fba0-4019-a764-70f4cc1d5f38.jpg",
+          "image": "uploads/1395cb31-f73b-4da1-8d90-b6c36236e14f.jpg",
           "extras": [
-            "uploads/f5c582bd-c420-4af8-94f3-0b61b3473bf8.jpg",
-            "uploads/d20e0762-120e-46a8-a55c-6a5cecf5a0a7.jpg"
+            "uploads/3611722d-2190-4d48-b8be-dca62b68be76.jpg",
+            "uploads/92a5dcb1-d088-4d13-b16f-39360ec05fba.jpg"
           ]
         },
         {
@@ -1452,9 +1455,9 @@ window.siteContent = {
           "title": "One last run and the flight home",
           "summary": "A final morning on the slopes before heading back to Geneva.",
           "body": "Ski independently on Saturday morning, return the rentals by 1 p.m. and leave the village by 2 p.m. Spend the night in Geneva and catch the airport shuttle on Sunday for the flight to Los Angeles.",
-          "image": "uploads/9f47958c-24ad-4fc7-aa38-c766a673b244.jpg",
+          "image": "uploads/a6f1abbe-57fa-42d5-9a9b-7dafb1405714.jpg",
           "extras": [
-            "uploads/10e4c6f4-ee21-4242-8b1f-2bc312d0f74b.jpg"
+            "uploads/bbb619ff-e0cd-4fe1-84f2-e26ec7a5a561.jpg"
           ]
         }
       ],
@@ -1474,7 +1477,7 @@ window.siteContent = {
           "title": "Day 1 · Los Angeles to Edinburgh",
           "summary": "An overnight journey to Scotland.",
           "body": "Leave LAX just after noon, with arrival in Edinburgh scheduled for late the next morning.",
-          "image": "uploads/1cae3d23-56e2-4948-9474-7cc41b5a2b5e.jpg",
+          "image": "uploads/802eb86d-14e6-4b12-b334-33761024dfb1.jpg",
           "extras": []
         },
         {
@@ -1483,8 +1486,10 @@ window.siteContent = {
           "title": "Day 2 · The Royal Mile",
           "summary": "First afternoon in Edinburgh’s Old Town.",
           "body": "After the late-morning arrival, drop off bags and head out on foot along the Royal Mile to St Giles’ Cathedral.",
-          "image": "uploads/df477f27-2918-49e9-aa9d-bc35404f167f.jpg",
-          "extras": []
+          "image": "uploads/7436877c-3aa5-4472-91a4-a26ccbdffdc6.jpg",
+          "extras": [
+            "uploads/34eceaee-52f5-4e7f-9ed2-29ea78373786.jpg"
+          ]
         },
         {
           "id": "trips2-3",
@@ -1492,9 +1497,9 @@ window.siteContent = {
           "title": "Day 3 · Edinburgh on foot",
           "summary": "The National Museum of Scotland and Arthur’s Seat.",
           "body": "Set aside the day for a solo visit to the museum and a hike up Arthur’s Seat for a view across Edinburgh.",
-          "image": "uploads/183473b6-1413-4bdc-81e5-088ee9ea77fd.jpg",
+          "image": "uploads/82055d70-5ab1-4f22-a00b-00b4faf34d08.jpg",
           "extras": [
-            "uploads/df477f27-2918-49e9-aa9d-bc35404f167f.jpg"
+            "uploads/706f4326-1d47-4b84-8577-1a110aebfa06.jpg"
           ]
         },
         {
@@ -1503,8 +1508,10 @@ window.siteContent = {
           "title": "Day 4 · Edinburgh Castle",
           "summary": "A day with the family in Edinburgh.",
           "body": "Meet up with the family for a visit to Edinburgh Castle before heading north the next day.",
-          "image": "uploads/df477f27-2918-49e9-aa9d-bc35404f167f.jpg",
-          "extras": []
+          "image": "uploads/913744ab-5366-4e2a-99ff-3f7297ea06c9.jpg",
+          "extras": [
+            "uploads/4c3e55dc-638c-4ffb-94e9-750987492a1d.jpg"
+          ]
         },
         {
           "id": "trips2-5",
@@ -1512,7 +1519,7 @@ window.siteContent = {
           "title": "Day 5 · Inverness",
           "summary": "North to the Highlands.",
           "body": "Settle into Inverness for three nights ahead of the first two rounds of golf.",
-          "image": "uploads/1cae3d23-56e2-4948-9474-7cc41b5a2b5e.jpg",
+          "image": "uploads/4881f31e-c452-4905-b173-37652eac3db2.jpg",
           "extras": []
         },
         {
@@ -1521,9 +1528,9 @@ window.siteContent = {
           "title": "Day 6 · Cabot Highlands",
           "summary": "The first round of the trip.",
           "body": "A 9:24 a.m. tee time at Cabot Highlands starts the family golf itinerary near Inverness.",
-          "image": "uploads/0b81e337-04e1-43d8-8c51-8df7cd744bdf.jpg",
+          "image": "uploads/e98f8855-b6ce-4606-a979-e0bb3ec6f285.jpg",
           "extras": [
-            "uploads/35516f8c-f7d2-4483-87b3-e54c536863c8.jpg"
+            "uploads/08d9f988-5d20-4730-849a-7e528466c947.jpg"
           ]
         },
         {
@@ -1532,9 +1539,9 @@ window.siteContent = {
           "title": "Day 7 · Royal Dornoch",
           "summary": "A second Highlands round on the Championship Course.",
           "body": "Head to Dornoch for an 11:40 a.m. start. This is the last round before a day off from golf.",
-          "image": "uploads/280028e0-11b3-4e2b-aac9-1b96634b58b1.jpg",
+          "image": "uploads/ed7ccdf6-e24e-411b-a655-af564d417e6a.jpg",
           "extras": [
-            "uploads/887cbf76-e62f-4ce1-a226-0be055f1aeec.jpg"
+            "uploads/cb62e594-d7ca-4cea-89dd-00202556c66e.jpg"
           ]
         },
         {
@@ -1543,8 +1550,10 @@ window.siteContent = {
           "title": "Day 8 · Glasgow and the national parks",
           "summary": "A scenic day between rounds.",
           "body": "Leave Inverness and keep the day open for Glasgow and the national parks before the next stretch of golf in Fife.",
-          "image": "uploads/1cae3d23-56e2-4948-9474-7cc41b5a2b5e.jpg",
-          "extras": []
+          "image": "uploads/36aeb6fc-7c34-4657-b4c6-0448ed54eb64.jpg",
+          "extras": [
+            "uploads/6562a242-3d53-45c4-a97d-cb064111abd8.jpg"
+          ]
         },
         {
           "id": "trips2-9",
@@ -1552,9 +1561,9 @@ window.siteContent = {
           "title": "Day 9 · Dumbarnie Links",
           "summary": "Back on the coast for the first round in Fife.",
           "body": "Tee off at 9:20 a.m. at Dumbarnie Links, the first of four consecutive days of golf.",
-          "image": "uploads/6f7e7574-efde-4394-b2a2-55df17171112.jpg",
+          "image": "uploads/a2d0f4d1-979f-40b5-ab1f-d32ec0ac1103.jpg",
           "extras": [
-            "uploads/160d846e-d3af-4cdd-a7b7-f6d5a26e029e.jpg"
+            "uploads/773cd2a4-3cd2-4ec6-8bca-031844c76f53.jpg"
           ]
         },
         {
@@ -1563,9 +1572,9 @@ window.siteContent = {
           "title": "Day 10 · Kingsbarns Golf Links",
           "summary": "A late-morning round by the sea.",
           "body": "The 11:20 a.m. tee time at Kingsbarns falls between rounds at Dumbarnie and Carnoustie.",
-          "image": "uploads/137b6fc5-6029-482e-9218-8212a2f33328.jpg",
+          "image": "uploads/5e349e7f-c84a-46be-beaf-ba6fdcfea193.jpg",
           "extras": [
-            "uploads/e29847af-f026-4bec-8b49-36988aca284e.jpg"
+            "uploads/4e35c4f8-0899-4cab-b461-36159fd1ec35.jpg"
           ]
         },
         {
@@ -1574,9 +1583,9 @@ window.siteContent = {
           "title": "Day 11 · Carnoustie",
           "summary": "The Championship Course at Carnoustie.",
           "body": "An 11:10 a.m. start for the penultimate round, with St Andrews still to come.",
-          "image": "uploads/04a2f726-9eb5-4f6f-89f7-0d6c5005e13e.jpg",
+          "image": "uploads/6a050c02-0f97-40ee-a0af-f9039be2263d.jpg",
           "extras": [
-            "uploads/9899e669-d5b5-41b9-a868-be63090df4b8.jpg"
+            "uploads/1554275e-773b-4862-a525-783331fc2cd1.jpg"
           ]
         },
         {
@@ -1585,9 +1594,10 @@ window.siteContent = {
           "title": "Day 12 · St Andrews",
           "summary": "The final round, with the Castle Course on the schedule.",
           "body": "The plan lists a 10:30 a.m. tee time at the Castle Course. The Old Course is a possible alternative.",
-          "image": "uploads/559b08aa-2729-452b-b6cf-fc96cd1a698d.jpg",
+          "image": "uploads/e51315f6-4e9e-4c44-8b64-7f1cf0313a27.jpg",
           "extras": [
-            "uploads/42bad26a-f916-4d8c-92f3-fd95593119f1.jpg"
+            "uploads/0cdd6038-6bac-4687-a31b-5072e1866593.jpg",
+            "uploads/0d79ddfc-7b97-4a83-9e72-d13dea06ea2c.jpg"
           ]
         },
         {
@@ -1596,7 +1606,7 @@ window.siteContent = {
           "title": "Day 13 · Edinburgh to Los Angeles",
           "summary": "An early start for the flight home.",
           "body": "Drive back to Edinburgh Airport and return the rental car. If time allows, visit the lounge with the family before flying home. The scheduled arrival in Los Angeles is 5:20 p.m.",
-          "image": "uploads/59fa8f95-821f-4f77-ab43-39bcb538fd46.jpg",
+          "image": "uploads/48d14326-d70d-4026-b691-fc61b6d2429d.jpg",
           "extras": []
         }
       ],
@@ -1606,144 +1616,148 @@ window.siteContent = {
       "days": [
         {
           "id": "taiwan-0",
-          "image": "uploads/81dd917a-072c-4977-97b6-07affbf43fdd.jpg",
-          "extras": [
-            "uploads/c01b8b89-9c79-4c64-9c8d-860e16414740.jpg"
-          ],
           "date": "2026-03-19",
           "title": "Day 0 · Los Angeles to Taipei",
           "summary": "The overnight flight from LAX to Taiwan.",
-          "body": "The trip starts with a late evening at LAX for a 12:30 a.m. departure. The next stop is Taoyuan International Airport."
+          "body": "The trip starts with a late evening at LAX for a 12:30 a.m. departure. The next stop is Taoyuan International Airport.",
+          "image": "uploads/57d1a245-5745-489a-9919-bcdbee066fa4.jpg",
+          "extras": [
+            "uploads/77d70ba8-7f41-46e9-9079-f53bfcfbcf49.jpg"
+          ]
         },
         {
           "id": "taiwan-1",
-          "image": "uploads/126fb827-9ac6-47fc-b600-202f35235e12.jpg",
-          "extras": [],
           "date": "2026-03-20",
           "title": "Day 1 · Ximending, Taipei",
           "summary": "A first walk through Ximending, then dinner at Ningxia Night Market.",
           "body": "Morning — Pick up an EasyCard, get connected and drop off bags.\n\nAfternoon — Try Xing Fu Tang bubble tea and a crispy milk doughnut, browse the shops and visit Chiang Kai-shek Memorial Hall.\n\nEvening — Look for Ay-Chung rice noodles in Ximending, then head to Ningxia for an oyster omelet and a pepper pork bun.",
-          "thumb": "uploads/81913953-c301-4607-94f3-0ea8455f4502.jpg",
-          "extraThumbs": []
+          "image": "uploads/76d9986c-5b0a-4f14-8278-21a0ad2c0265.jpg",
+          "extras": [
+            "uploads/413aee5d-7137-4d41-8473-a96c8938b5ad.jpg",
+            "uploads/f99d43f2-1e0b-4dd6-a2ae-3f2ef8bb1905.jpg"
+          ]
         },
         {
           "id": "taiwan-2",
-          "image": "uploads/f6555b52-b720-41d0-863e-b18f7afc26de.jpg",
-          "extras": [],
           "date": "2026-03-21",
           "title": "Day 2 · Xinyi and Elephant Mountain",
           "summary": "Two views of Taipei, one from Taipei 101 and one looking back at it.",
           "body": "Morning — Start with breakfast at Fuhang Soy Milk and head up to the Taipei 101 observatory.\n\nAfternoon — Browse the shops in Taipei 101, then climb Elephant Mountain before sunset.\n\nEvening — Stay for skyline photos after dark before heading to Raohe Night Market.",
-          "thumb": "uploads/cea183bf-d684-4778-af64-612b8693aaee.jpg",
-          "extraThumbs": []
+          "image": "uploads/52926ad1-834e-407e-960a-1c362326df17.jpg",
+          "extras": [
+            "uploads/ef0a05e2-8a6d-4ae5-9bed-19773320d088.jpg",
+            "uploads/d73b9529-5421-4f1d-a127-17241bd80e7e.jpg"
+          ]
         },
         {
           "id": "taiwan-3",
-          "image": "uploads/b4d59ca1-1a8c-4f34-979c-0b1933342297.jpg",
-          "extras": [],
           "date": "2026-03-22",
           "title": "Day 3 · Beitou and Yangmingshan",
           "summary": "Hot springs, calla lilies and the grasslands above Taipei.",
           "body": "Start in Beitou at the public library and Hot Spring Museum, then walk to Thermal Valley.\n\nContinue into Yangmingshan National Park for the March calla lilies at Zhuzihu, the steam vents at Xiaoyoukeng and the Qingtiangang grasslands. Finish at Shilin Night Market.",
-          "thumb": "uploads/b4ed9f4f-8ca5-40d5-9864-51eab47d3751.jpg",
-          "extraThumbs": []
+          "image": "uploads/cfb71515-e5c8-46b5-a615-f4481cd8b465.jpg",
+          "extras": [
+            "uploads/88575458-d149-4889-97f3-c5f07b12c1ed.jpg"
+          ]
         },
         {
           "id": "taiwan-4",
-          "image": "uploads/7ed660cf-0e31-4d83-aa25-8a87bcc92824.jpg",
-          "extras": [],
           "date": "2026-03-23",
           "title": "Day 4 · The north coast and Jiufen",
           "summary": "From the rock formations at Yehliu to lanterns on Shifen Old Street.",
           "body": "Follow the Tiaoshi coast to Yehliu Geopark, then stop in Shifen to release a sky lantern.\n\nVisit Golden Waterfall and look out over the Yin Yang Sea at Shuinandong. Spend the evening in Jiufen before returning to Taipei.",
-          "thumb": "uploads/fd699256-ca4f-41a4-988e-8a10e5a7a5b4.jpg",
-          "extraThumbs": []
+          "image": "uploads/ff0368aa-9ec2-4bc4-b260-64661238994d.jpg",
+          "extras": [
+            "uploads/112fbfb1-3532-42b6-b527-043b68c5ca8d.jpg",
+            "uploads/b884ebc2-b244-4e78-a848-1e858b7ef7ab.jpg"
+          ]
         },
         {
           "id": "taiwan-5",
-          "image": "uploads/15982d9c-ee69-42f0-a391-e993f2f2babc.jpg",
-          "extras": [],
           "date": "2026-03-24",
           "title": "Day 5 · Sun Moon Lake",
           "summary": "An early bus south and a sunset photo stop on the lake.",
           "body": "Take the first 1833 bus from Taipei to Sun Moon Lake. Start at Xiangshan Visitor Center and use bus 6669 to explore the lakeshore.\n\nBrowse the shops in Ita Thao, visit Ci’en Pagoda and return to the water for sunset photos.",
-          "thumb": "uploads/96cec43b-0f82-4c26-9e00-2949720efd24.jpg",
-          "extraThumbs": []
+          "image": "uploads/4e65e441-5459-4f86-8e5b-78105110128b.jpg",
+          "extras": [
+            "uploads/2654471a-6451-42a6-8dc4-56a38e1e8dcf.jpg"
+          ]
         },
         {
           "id": "taiwan-6",
-          "image": "uploads/3e9cd0f1-da66-4f13-88f1-c131c34ec287.jpg",
-          "extras": [],
           "date": "2026-03-25",
           "title": "Day 6 · Into Alishan",
           "summary": "Leave the lake for an afternoon in the mountain forest.",
           "body": "Catch the 9:30 a.m. bus 6739 from Sun Moon Lake to Alishan. Spend the afternoon exploring the trails in the Alishan National Forest Recreation Area.",
-          "thumb": "uploads/447bb1f1-a8dd-433c-8aff-4a20cf2bf1a0.jpg",
-          "extraThumbs": []
+          "image": "uploads/afbf66d4-6d31-4005-bdfb-454d12341a66.jpg",
+          "extras": [
+            "uploads/91666ed1-c9dd-46d3-84ad-4d83799e81f3.jpg"
+          ]
         },
         {
           "id": "taiwan-7",
-          "image": "uploads/389eaf52-d3e4-47f9-b8e4-5e7ab0bcd2e4.jpg",
-          "extras": [],
           "date": "2026-03-26",
           "title": "Day 7 · Sunrise in Alishan",
           "summary": "A full day in the mountains, from first light to sunset.",
           "body": "Take the sunrise train early in the morning. Keep the afternoon open and stay in Alishan for sunset.",
-          "thumb": "uploads/00071204-8815-4f76-98e0-2a3036d165b0.jpg",
-          "extraThumbs": []
+          "image": "uploads/47f2fc5e-ef4c-4faa-af55-14d59edcd6a5.jpg",
+          "extras": [
+            "uploads/2195803f-0040-49af-b2c9-1590148b65ef.jpg"
+          ]
         },
         {
           "id": "taiwan-8",
-          "image": "uploads/ff0d924f-fe6b-46a3-bdd1-9e06524e0cca.jpg",
-          "extras": [
-            "uploads/0959e8e4-7597-41f3-a57e-aaac3b5ff2d0.jpg"
-          ],
           "date": "2026-03-27",
           "title": "Day 8 · Chiayi to Tainan",
           "summary": "Ride the forest railway down from Alishan and continue south.",
-          "body": "Take the morning train down to Chiayi and change trains there for Tainan. After checking in, head to Tainan Garden Night Market for dinner."
+          "body": "Take the morning train down to Chiayi and change trains there for Tainan. After checking in, head to Tainan Garden Night Market for dinner.",
+          "image": "uploads/76079bbe-4817-4c00-9364-60d0c0acc68a.jpg",
+          "extras": [
+            "uploads/740d9577-f8d9-4b81-9e94-81aa12698411.jpg"
+          ]
         },
         {
           "id": "taiwan-9",
-          "image": "uploads/e5531138-f7b4-4d32-b72c-3879831a2ef2.jpg",
-          "extras": [],
           "date": "2026-03-28",
           "title": "Day 9 · Old streets of Tainan",
           "summary": "A morning in Anping and an afternoon on Shennong Street.",
           "body": "Explore Anping Old Street, Anping Fort and the market in the morning. Leave the afternoon for a walk along Shennong Street.",
-          "thumb": "uploads/062034a5-f871-43cb-83a3-cf82c711896e.jpg",
-          "extraThumbs": []
+          "image": "uploads/c683eaeb-00a0-4412-b8f1-8c7502c9c70f.jpg",
+          "extras": [
+            "uploads/f6073e4f-64fa-4e6d-8f6a-7ae2f3074452.jpg"
+          ]
         },
         {
           "id": "taiwan-10",
-          "image": "uploads/43d8fd0e-3a07-4542-ac08-74da3d48e98d.jpg",
-          "extras": [],
           "date": "2026-03-29",
           "title": "Day 10 · Kaohsiung",
           "summary": "Harbor art, lakeside pagodas and lanterns after dark.",
           "body": "Morning — Take an early train from Tainan, drop off bags and walk through Pier-2 Art Center.\n\nAfternoon — Visit the Dragon and Tiger Pagodas and the temples around Lotus Pond in Zuoying.\n\nEvening — Photograph the rows of glowing lanterns at Sanfeng Temple.",
-          "thumb": "uploads/b58da1d6-081e-4287-bdb7-50c11a7ba492.jpg",
-          "extraThumbs": []
+          "image": "uploads/61ded4ec-9a01-493d-b676-683137696432.jpg",
+          "extras": [
+            "uploads/cbe01f18-b5a9-4adb-a0e1-65b826597a0b.jpg",
+            "uploads/da434416-c4bd-4c91-9eb8-d3231e361b28.jpg"
+          ]
         },
         {
           "id": "taiwan-11",
-          "image": "uploads/c01b8b89-9c79-4c64-9c8d-860e16414740.jpg",
-          "extras": [
-            "uploads/81dd917a-072c-4977-97b6-07affbf43fdd.jpg"
-          ],
           "date": "2026-03-30",
           "title": "Day 11 · Back to Taipei and LAX",
           "summary": "High-speed rail north for the flight home.",
-          "body": "After breakfast in Kaohsiung, take the afternoon high-speed train toward Taipei. Continue to Taoyuan International Airport for the evening flight back to Los Angeles."
+          "body": "After breakfast in Kaohsiung, take the afternoon high-speed train toward Taipei. Continue to Taoyuan International Airport for the evening flight back to Los Angeles.",
+          "image": "uploads/60e5604c-464d-43db-8517-2d80da4db368.jpg",
+          "extras": [
+            "uploads/d663ef20-68b0-48f9-a3c9-d178e63df47f.jpg"
+          ]
         }
       ],
       "id": "trips1",
-      "previewDay": "taiwan-10",
       "title": "Taiwan",
       "summary": "Dusk falls over Jiufen. Red lanterns light the steep lanes above the sea.",
       "body": "As the last light fades over the sea, the tea houses glow one by one. A staircase threads between the balconies and disappears under the tiled roofs.",
       "tags": "",
-      "sample": false
+      "sample": false,
+      "previewDay": "taiwan-4"
     },
     {
       "id": "trips0",
@@ -1759,9 +1773,9 @@ window.siteContent = {
           "title": "Day 1 · Landing in Waikīkī",
           "summary": "Los Angeles to Honolulu, a walk on the beach and loco moco for dinner.",
           "body": "Pick up a HOLO card at the Skyline station and take the W bus into Waikīkī. After dropping off bags, stop at Mitsuwa for snacks, walk along the beach and head to Island Vintage Coffee for dinner.",
-          "image": "uploads/6c7a4fc7-7b3c-4730-95ff-399bef8ee649.jpg",
+          "image": "uploads/e22d3c62-b7c8-48ae-bd24-486706525891.jpg",
           "extras": [
-            "uploads/b45611f0-de61-4372-b6cd-ab781749661b.jpg"
+            "uploads/d4d79c84-5c26-4e63-b254-81c4514cf00b.jpg"
           ]
         },
         {
@@ -1770,8 +1784,10 @@ window.siteContent = {
           "title": "Day 2 · Pearl Harbor and Honolulu",
           "summary": "A morning at the memorials, then shopping and poke at Ala Moana.",
           "body": "Start with a taro bagel and ube cream cheese. Take Route 42 to Pearl Harbor for the museum exhibits and memorials. Downtown and Chinatown are optional stops before browsing Ala Moana Center and picking up a poke bowl at Foodland.",
-          "image": "uploads/6c7a4fc7-7b3c-4730-95ff-399bef8ee649.jpg",
-          "extras": []
+          "image": "uploads/33808539-806a-48c0-972d-361409482fa7.jpg",
+          "extras": [
+            "uploads/1f96e963-b4e9-4f53-8d46-c6abce127688.jpg"
+          ]
         },
         {
           "id": "trips0-3",
@@ -1779,8 +1795,10 @@ window.siteContent = {
           "title": "Day 3 · Diamond Head and Mānoa Falls",
           "summary": "Two hikes with a farmers market breakfast in between.",
           "body": "The 8 a.m. Diamond Head reservation leaves time to walk across to the KCC Farmers Market. Look for the pineapple sausage with lilikoʻi jelly at Kukui Sausage. Head back through Waikīkī before the 1.7-mile round trip to Mānoa Falls.",
-          "image": "uploads/b45611f0-de61-4372-b6cd-ab781749661b.jpg",
-          "extras": []
+          "image": "uploads/61e28b9a-3454-4775-ae75-7c7dfff5c25b.jpg",
+          "extras": [
+            "uploads/5e07fd9d-b921-4f2b-b49e-a725a240906a.jpg"
+          ]
         },
         {
           "id": "trips0-4",
@@ -1788,10 +1806,8 @@ window.siteContent = {
           "title": "Day 4 · Mount Olympus",
           "summary": "An early start on Waʻahila Ridge and a bowl of udon back in town.",
           "body": "Begin at Waʻahila Ridge State Recreation Area. Morning dew makes the narrow trail muddy, and gloves were a standout in the packing notes. Leave time to rest in Waikīkī before joining the line at Marugame Udon.",
-          "image": "uploads/b40211ee-aabe-4b50-b617-6dc73558612e.jpg",
-          "extras": [
-            "uploads/b951e82b-e0e6-4d89-b5d2-a6b597332c5b.jpg"
-          ]
+          "image": "uploads/0672010a-cb72-4e1f-91ff-47463c5bd10b.jpg",
+          "extras": []
         },
         {
           "id": "trips0-5",
@@ -1799,9 +1815,10 @@ window.siteContent = {
           "title": "Day 5 · The island loop",
           "summary": "A counterclockwise drive toward the North Shore.",
           "body": "Possible stops along the way include Spitting Cave, Makapuʻu Lighthouse Trail, Waimānalo Beach, Lanikai Beach and Shark’s Cove. In Haleʻiwa, Snoopy’s Surf Shop had already closed by 5 p.m. Dinner was on the list at Seven Brothers before returning the car.",
-          "image": "uploads/b45611f0-de61-4372-b6cd-ab781749661b.jpg",
+          "image": "uploads/350b5175-c950-448a-b87b-16a98e993e9a.jpg",
           "extras": [
-            "uploads/6c7a4fc7-7b3c-4730-95ff-399bef8ee649.jpg"
+            "uploads/2f87433f-8f7c-4427-b1e4-c30277c73330.jpg",
+            "uploads/c9299dbb-698a-4aa1-bb1c-3f0c27d5fde4.jpg"
           ]
         },
         {
@@ -1810,11 +1827,11 @@ window.siteContent = {
           "title": "Day 6 · Back to Los Angeles",
           "summary": "One last breakfast in Waikīkī before the flight home.",
           "body": "Check out by 10 a.m., stop at Island Vintage Coffee for an açaí bowl and catch the W bus to Honolulu airport.",
-          "image": "uploads/6c7a4fc7-7b3c-4730-95ff-399bef8ee649.jpg",
+          "image": "uploads/e5aa36dd-865d-4a76-a4d9-4d11b92245e9.jpg",
           "extras": []
         }
       ],
-      "previewDay": "trips0-1"
+      "previewDay": "trips0-5"
     },
     {
       "id": "1117cc25-08fa-43b2-9748-388d13a220c4",
@@ -1828,121 +1845,179 @@ window.siteContent = {
           "date": "2023-04-20",
           "title": "Day 1 · Across the Pacific",
           "summary": "Los Angeles to Tokyo Haneda.",
-          "body": "Leave LAX in the morning for the roughly twelve-hour flight. Arrival in Tokyo falls on the following afternoon."
+          "body": "Leave LAX in the morning for the roughly twelve-hour flight. Arrival in Tokyo falls on the following afternoon.",
+          "image": "uploads/9150d0b2-04e7-43b5-aeb7-8e8aae2683c7.jpg",
+          "extras": []
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-21",
           "date": "2023-04-21",
           "title": "Day 2 · Ginza after dark",
           "summary": "A first evening of street photography in Tokyo.",
-          "body": "Take the train from Haneda to Nihonbashi and drop off bags. Browse the Seiko and Moomin shops in Ginza, meet friends for dinner and photograph the lights in Ginza and Akihabara."
+          "body": "Take the train from Haneda to Nihonbashi and drop off bags. Browse the Seiko and Moomin shops in Ginza, meet friends for dinner and photograph the lights in Ginza and Akihabara.",
+          "image": "uploads/ce9ae17e-709b-43e8-8cce-a6babe18f2c7.jpg",
+          "extras": []
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-22",
           "date": "2023-04-22",
           "title": "Day 3 · Narita by train",
           "summary": "A day trip to Naritasan Shinshō-ji.",
-          "body": "Visit the temple for an omamori, then leave time for a walk and a meal before the train back to Tokyo."
+          "body": "Visit the temple for an omamori, then leave time for a walk and a meal before the train back to Tokyo.",
+          "image": "uploads/07a1ba0c-fde5-42f4-948e-f1eab63e6a31.jpg",
+          "extras": []
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-23",
           "date": "2023-04-23",
           "title": "Day 4 · Kappabashi and Asakusa",
           "summary": "Kitchenware shops, Sensō-ji and an evening near Tokyo Skytree.",
-          "body": "Look for a Japanese knife and a Hasegawa cutting board in Kappabashi. Head to Asakusa for lunch and a visit to Sensō-ji, then walk around the base of Skytree before dinner."
+          "body": "Look for a Japanese knife and a Hasegawa cutting board in Kappabashi. Head to Asakusa for lunch and a visit to Sensō-ji, then walk around the base of Skytree before dinner.",
+          "image": "uploads/342059d0-5695-4495-b00c-0c26731ec69c.jpg",
+          "extras": [
+            "uploads/49903135-8037-47e0-a63e-4b6bbf67bf1d.jpg",
+            "uploads/935862bc-961e-48e3-957a-ade9bbaf2faa.jpg"
+          ]
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-24",
           "date": "2023-04-24",
           "title": "Day 5 · Shibuya to the waterfront",
           "summary": "Meiji Jingū, Shibuya Crossing and teamLab Planets.",
-          "body": "Start at Meiji Jingū and Yoyogi Park. The day’s wish list also includes Shinjuku Gyoen, Tsukiji and Odaiba, with a 5:30 p.m. visit to teamLab Planets."
+          "body": "Start at Meiji Jingū and Yoyogi Park. The day’s wish list also includes Shinjuku Gyoen, Tsukiji and Odaiba, with a 5:30 p.m. visit to teamLab Planets.",
+          "image": "uploads/cbd329e4-3ed9-45d7-8182-0d43d55c2244.jpg",
+          "extras": []
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-25",
           "date": "2023-04-25",
           "title": "Day 6 · The bullet train to Osaka",
           "summary": "One last afternoon in Tokyo before heading west.",
-          "body": "Spend a few more hours in Ginza, with a possible return to Akihabara, then catch a late Shinkansen to Osaka."
+          "body": "Spend a few more hours in Ginza, with a possible return to Akihabara, then catch a late Shinkansen to Osaka.",
+          "image": "uploads/48cd2d1b-3353-4dc7-aa64-b6aafd334ece.jpg",
+          "extras": []
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-26",
           "date": "2023-04-26",
           "title": "Day 7 · Universal Studios Japan",
           "summary": "A family day in Osaka.",
-          "body": "Set aside the whole day for Universal Studios Japan with the family."
+          "body": "Set aside the whole day for Universal Studios Japan with the family.",
+          "image": "uploads/be5c8bcf-7665-4405-8c89-2107c9d982b5.jpg",
+          "extras": []
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-27",
           "date": "2023-04-27",
           "title": "Day 8 · Osaka with family",
           "summary": "A second day together and a possible late train to Kyoto.",
-          "body": "Keep the day flexible in Osaka. The plan leaves the timing of the transfer to Kyoto open until evening or the next morning."
+          "body": "Keep the day flexible in Osaka. The plan leaves the timing of the transfer to Kyoto open until evening or the next morning.",
+          "image": "uploads/3a61288b-0d10-4821-a24a-7e7ae4348180.jpg",
+          "extras": [
+            "uploads/1f53101a-61da-4974-8b60-3fdda9af19a7.jpg"
+          ]
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-28",
           "date": "2023-04-28",
           "title": "Day 9 · Arashiyama",
           "summary": "Bamboo paths and the climb to Iwatayama.",
-          "body": "Explore the bamboo grove in western Kyoto and walk up to Arashiyama Monkey Park. An onsen is an option for the end of the day."
+          "body": "Explore the bamboo grove in western Kyoto and walk up to Arashiyama Monkey Park. An onsen is an option for the end of the day.",
+          "image": "uploads/2a76a49f-9c80-4bf6-adb3-f559f7b13a76.jpg",
+          "extras": [
+            "uploads/df47be56-1eea-4f07-8052-acf87bdf3d57.jpg",
+            "uploads/9e1c81ac-e12e-41d2-8c82-1661825e622e.jpg"
+          ]
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-29",
           "date": "2023-04-29",
           "title": "Day 10 · Fushimi Inari at sunrise",
           "summary": "An early start among Kyoto’s torii gates.",
-          "body": "Aim for Fushimi Inari Taisha around 6 a.m., then slow down with a late morning at an onsen."
+          "body": "Aim for Fushimi Inari Taisha around 6 a.m., then slow down with a late morning at an onsen.",
+          "image": "uploads/68915f2e-7bc0-410f-84db-54099b471c48.jpg",
+          "extras": [
+            "uploads/d1ddb0ed-ea52-4473-971f-fa8ed4396c81.jpg"
+          ]
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-30",
           "date": "2023-04-30",
           "title": "Day 11 · Osaka to Hong Kong",
           "summary": "An afternoon arrival and a first look at Victoria Harbour.",
-          "body": "Fly from Kansai International Airport to Hong Kong. One option for the evening is a walk along the Tsim Sha Tsui waterfront and a Star Ferry crossing to Central."
+          "body": "Fly from Kansai International Airport to Hong Kong. One option for the evening is a walk along the Tsim Sha Tsui waterfront and a Star Ferry crossing to Central.",
+          "image": "uploads/c16a49cf-82be-42b9-a6eb-f6b817744037.jpg",
+          "extras": [
+            "uploads/dae1cf0d-4042-45fe-8b44-c4a58c43b770.jpg"
+          ]
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-01",
           "date": "2023-05-01",
           "title": "Day 12 · Victoria Peak and the harbor",
           "summary": "Central and Wan Chai by day, the skyline from the water by night.",
-          "body": "Explore Central, stop at the Wan Chai Computer Centre and hike up toward Victoria Peak. Finish with dinner and an evening harbor cruise."
+          "body": "Explore Central, stop at the Wan Chai Computer Centre and hike up toward Victoria Peak. Finish with dinner and an evening harbor cruise.",
+          "image": "uploads/5beeeb85-bf99-4ac8-b8ff-7e6eb6c49553.jpg",
+          "extras": [
+            "uploads/6e06f048-ec53-4699-943f-961303fd4652.jpg",
+            "uploads/a03a11b6-2ffc-41eb-b98e-cb76eeaa2b9c.jpg"
+          ]
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-02",
           "date": "2023-05-02",
           "title": "Day 13 · Lantau Island",
           "summary": "A cable car ride to the Big Buddha.",
-          "body": "Take the cable car to Ngong Ping and visit the Tian Tan Buddha. Leave Sunset Peak as an option if time and energy allow."
+          "body": "Take the cable car to Ngong Ping and visit the Tian Tan Buddha. Leave Sunset Peak as an option if time and energy allow.",
+          "image": "uploads/44421e51-7ff8-4e58-b1a2-2f29db23b662.jpg",
+          "extras": [
+            "uploads/0b825449-f978-4b0a-ab37-798738851b10.jpg",
+            "uploads/834a6978-0ed9-4e5f-ab11-e7eebf9481d3.jpg"
+          ]
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-03",
           "date": "2023-05-03",
           "title": "Day 14 · Dragon’s Back",
           "summary": "A ridge hike and a search for dim sum.",
-          "body": "Head out on the Dragon’s Back trail. Back in town, the food list includes dim sum, soup dumplings and roast meats, with time for a possible photo walk."
+          "body": "Head out on the Dragon’s Back trail. Back in town, the food list includes dim sum, soup dumplings and roast meats, with time for a possible photo walk.",
+          "image": "uploads/598418c9-a44b-493e-9dff-daa1d3c2e860.jpg",
+          "extras": [
+            "uploads/4a00b4e4-0938-440d-abdd-5952df7a2965.jpg",
+            "uploads/e7265537-ef9d-4087-b225-e25b0c3c7ea8.jpg"
+          ]
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-04",
           "date": "2023-05-04",
           "title": "Day 15 · Hong Kong",
           "summary": "An open day in the city.",
-          "body": ""
+          "body": "",
+          "image": "uploads/b4299769-63fd-401e-be97-a1b27ed5d8dd.jpg",
+          "extras": []
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-05",
           "date": "2023-05-05",
           "title": "Day 16 · One last day in Hong Kong",
           "summary": "The final full day is free of scheduled activities.",
-          "body": ""
+          "body": "",
+          "image": "uploads/990617df-2262-46ab-b000-b5c5439bb186.jpg",
+          "extras": [
+            "uploads/ed2d1de3-2d27-4966-be68-90418f444777.jpg"
+          ]
         },
         {
           "id": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-05-06",
           "date": "2023-05-06",
           "title": "Day 17 · Departure from Hong Kong",
           "summary": "An early start for Hong Kong International Airport.",
-          "body": "Leave time to explore the terminal and find dumplings before the flight."
+          "body": "Leave time to explore the terminal and find dumplings before the flight.",
+          "image": "uploads/a80e5545-460b-4ab7-8d15-707b35a60380.jpg",
+          "extras": []
         }
-      ]
+      ],
+      "previewDay": "1117cc25-08fa-43b2-9748-388d13a220c4-2023-04-29"
     },
     {
       "id": "52d02544-7db8-443a-9fcd-47676db53716",

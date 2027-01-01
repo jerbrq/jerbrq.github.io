@@ -656,3 +656,7 @@ body button.cms.insert-photo{margin:5px 0 9px;background:none;border:0;font-weig
     margin:0 auto !important;
   }
 }
+
+/* Keep text-only days aligned when there is no photo to preview. */
+.trips :is(summary,article>a):has(> .trip-photo:empty){grid-template-columns:1fr auto}
+.trips :is(summary,article>a)>.trip-photo:empty{display:none}
