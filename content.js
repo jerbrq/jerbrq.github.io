@@ -1394,7 +1394,7 @@ window.siteContent = {
     {
       "id": "trips3",
       "title": "French Alps",
-      "summary": "December 10–20, 2026 · Geneva and a week of skiing in Val Thorens.",
+      "summary": "December 10–20, 2026 · 10 nights · 5 stops",
       "body": "December 10–20, 2026 · From the shores of Lake Geneva to Les 3 Vallées for five days of UCPA ski lessons and a final morning on the slopes.",
       "tags": "",
       "sample": false,
@@ -1466,7 +1466,7 @@ window.siteContent = {
     {
       "id": "trips2",
       "title": "Scotland",
-      "summary": "A family retirement trip through Edinburgh, the Highlands and Scotland’s coastal golf courses.",
+      "summary": "August 18–30, 2026 · 12 nights · 13 stops",
       "body": "August 18–30, 2026 · A few days exploring Edinburgh before joining the family for six rounds of golf, ending in St Andrews.",
       "tags": "",
       "sample": false,
@@ -1753,7 +1753,7 @@ window.siteContent = {
       ],
       "id": "trips1",
       "title": "Taiwan",
-      "summary": "Dusk falls over Jiufen. Red lanterns light the steep lanes above the sea.",
+      "summary": "March 19–30, 2026 · 11 nights · 12 stops",
       "body": "As the last light fades over the sea, the tea houses glow one by one. A staircase threads between the balconies and disappears under the tiled roofs.",
       "tags": "",
       "sample": false,
@@ -1762,7 +1762,7 @@ window.siteContent = {
     {
       "id": "trips0",
       "title": "Oʻahu, Hawaii",
-      "summary": "Six days on Oʻahu, from Waikīkī Beach to the muddy ridges above Honolulu.",
+      "summary": "January 29 – February 3, 2026 · 5 nights · 6 stops",
       "body": "January 29 – February 3, 2026 · A solo trip based in Waikīkī, with two days of hiking and a drive around the island.",
       "tags": "",
       "sample": false,
@@ -1836,7 +1836,7 @@ window.siteContent = {
     {
       "id": "1117cc25-08fa-43b2-9748-388d13a220c4",
       "title": "Japan & Hong Kong",
-      "summary": "April 20 – May 6, 2023 · Tokyo, Osaka and Kyoto, then a week in Hong Kong.",
+      "summary": "April 20 – May 6, 2023 · 16 nights · 17 stops",
       "body": "The plan starts with a camera in hand after dark in Tokyo. A bullet train west leads to family time in Osaka and an early morning at Fushimi Inari in Kyoto. Across the water in Hong Kong, the itinerary alternates between the harbor and the hiking trails above the city.",
       "sample": false,
       "days": [
@@ -2022,7 +2022,7 @@ window.siteContent = {
     {
       "id": "52d02544-7db8-443a-9fcd-47676db53716",
       "title": "Europe Study Abroad",
-      "summary": "May 7–19, 2018 · A Purdue transportation course in England, Germany and Austria.",
+      "summary": "May 7–19, 2018 · 12 nights · 13 stops",
       "body": "For thirteen days, our Purdue class studied how people and goods move through Europe. The itinerary took us from a narrowboat in Bath to the container terminals of Hamburg, with three airport tours and a visit to Airbus along the way.",
       "sample": false,
       "days": [
